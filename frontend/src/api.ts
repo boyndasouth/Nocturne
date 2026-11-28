@@ -25,6 +25,8 @@ export interface Note {
   recorded_at: string;
   version: number;
   source_count: number;
+  /** Never forgotten: a pinned document, or a fact drawn from one. */
+  pinned?: boolean;
 }
 
 export interface NotePage {
@@ -202,6 +204,20 @@ export interface Me {
   sleeps_per_day: number | null;
 }
 
+export interface Role {
+  id: string;
+  name: string;
+  instructions: string;
+  extraction_focus: string;
+  decay_multiplier: number;
+  archived: boolean;
+  created_at: string | null;
+}
+
+export type RoleFields = Pick<Role, "name" | "instructions" | "extraction_focus" | "decay_multiplier">;
+
+export const DEFAULT_ROLE = "default";
+
 // --- connection settings ------------------------------------------------------------------
 
 const KEY = "nocturne.connection";
@@ -251,7 +267,8 @@ export function explain(err: unknown, conn: Connection): string {
         ? "Your session has ended. Sign in again."
         : "The API key was refused. Enter the backend's API_KEY in Settings.";
     if (err.status === 403 || err.status === 429) return sentence(err.message);
-    if (err.status === 404) return "Not found. It may belong to a different database.";
+    if (err.status === 404) return "Not found. It may belong to a different role or database.";
+    if (err.status === 410) return sentence(err.message);
     if (err.status === 409) return sentence(err.message);
     if (err.status === 503) return sentence(err.message);
     if (err.status === 502) return `The backend couldn't reach its language model: ${err.message}`;
@@ -260,7 +277,8 @@ export function explain(err: unknown, conn: Connection): string {
   return `Can't reach the backend at ${conn.url}. Check the URL in Settings, that the server is running, and that CORS_ORIGINS includes ${window.location.origin}.`;
 }
 
-export function client(conn: Connection, onUnauthorized?: () => void) {
+/** `role`: whose memory every call reads and writes (the X-Nocturne-Role header). */
+export function client(conn: Connection, onUnauthorized?: () => void, role: string = DEFAULT_ROLE) {
   const base = conn.url.replace(/\/+$/, "");
 
   async function request<T>(path: string, init?: RequestInit): Promise<T> {
@@ -270,6 +288,7 @@ export function client(conn: Connection, onUnauthorized?: () => void) {
       if (token) headers.Authorization = `Bearer ${token}`;
       else if (demoActive()) headers["X-Nocturne-Demo"] = "1";
     } else if (conn.apiKey) headers["X-API-Key"] = conn.apiKey;
+    if (role !== DEFAULT_ROLE) headers["X-Nocturne-Role"] = role;
     if (init?.body) headers["Content-Type"] = "application/json";
     const res = await fetch(base + path, { ...init, headers });
     if (!res.ok) {
@@ -313,6 +332,18 @@ export function client(conn: Connection, onUnauthorized?: () => void) {
         body: JSON.stringify({ content }),
       }),
     forget: (id: string) => request<ForgetResult>(`/memory/notes/${id}/forget`, { method: "POST" }),
+    ingest: (text: string, opts: { source?: string; pinned?: boolean } = {}) =>
+      request<{ episode_ids: string[] }>("/ingest", {
+        method: "POST",
+        body: JSON.stringify({ text, source: opts.source || null, pinned: opts.pinned ?? false }),
+      }),
+    roles: (includeArchived = false) =>
+      request<Role[]>(`/roles${qs({ include_archived: includeArchived ? "true" : undefined })}`),
+    createRole: (fields: RoleFields) =>
+      request<Role>("/roles", { method: "POST", body: JSON.stringify(fields) }),
+    updateRole: (id: string, fields: Partial<RoleFields>) =>
+      request<Role>(`/roles/${id}`, { method: "PATCH", body: JSON.stringify(fields) }),
+    archiveRole: (id: string) => request<Role>(`/roles/${id}/archive`, { method: "POST" }),
   };
 }
 

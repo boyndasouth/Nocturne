@@ -28,7 +28,7 @@ from app.memory.models import (
 _COLUMNS = (
     "id", "tier", "content", "keywords", "strength", "access_count", "last_accessed",
     "valid_from", "valid_to", "recorded_at", "status", "source_episode_ids", "version",
-    "decay_tau_days",
+    "decay_tau_days", "pinned",
 )  # fmt: skip
 
 # Columns a sleep cycle may change. Every change goes through `edit_note`, which snapshots the
@@ -150,9 +150,11 @@ class MemoryStore:
                 f"""
                 insert into memory_notes
                     (id, tier, content, keywords, embedding, strength,
-                     valid_from, valid_to, recorded_at, status, source_episode_ids)
+                     valid_from, valid_to, recorded_at, status, source_episode_ids, pinned)
                 values (coalesce(%s, gen_random_uuid()), %s::note_tier, %s, %s, %s, %s,
-                        coalesce(%s, now()), %s, coalesce(%s, now()), %s::note_status, %s)
+                        coalesce(%s, now()), %s, coalesce(%s, now()), %s::note_status, %s,
+                        %s or exists (select 1 from memory_notes e
+                                      where e.id = any(%s::uuid[]) and e.pinned))
                 returning {NOTE_COLUMNS}
                 """,
                 (
@@ -166,6 +168,8 @@ class MemoryStore:
                     n.valid_to,
                     n.recorded_at,
                     n.status.value,
+                    n.source_episode_ids,
+                    n.pinned,
                     n.source_episode_ids,
                 ),
             )
@@ -506,18 +510,18 @@ class MemoryStore:
             rows = await cur.fetchall()
         return [_note(r) for r in rows]
 
-    async def pending_by_owner(self) -> dict[str, int]:
-        """Unconsolidated turns per owner, across every account (for the sleep trigger and
-        the cron). Uses an unscoped connection; nothing else should."""
+    async def pending_by_space(self) -> dict[tuple[str, str], int]:
+        """Unconsolidated turns per memory space (owner, role), across every account (for
+        the sleep trigger and the cron). Uses an unscoped connection; nothing else should."""
         admin = getattr(self._pool, "admin_connection", self._pool.connection)
         async with admin() as conn:
             cur = await conn.execute(
-                "select owner_id, count(*) as n from memory_notes"
+                "select owner_id, role_id, count(*) as n from memory_notes"
                 " where tier = 'episode' and consolidated_in is null and status = 'active'"
-                " group by owner_id order by owner_id"
+                " group by owner_id, role_id order by owner_id, role_id"
             )
             rows = await cur.fetchall()
-        return {r["owner_id"]: int(r["n"]) for r in rows}
+        return {(r["owner_id"], r["role_id"]): int(r["n"]) for r in rows}
 
     async def count_pending_episodes(self) -> int:
         async with self._pool.connection() as conn:

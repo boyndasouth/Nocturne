@@ -85,10 +85,16 @@ class EpisodeWriter:
         return note
 
     async def write_document(
-        self, text: str, *, source: str | None, occurred_at: datetime | None
+        self,
+        text: str,
+        *,
+        source: str | None,
+        occurred_at: datetime | None,
+        pinned: bool = False,
     ) -> list[MemoryNote]:
         """Ingested notes: valid time is when the material is from (e.g. lecture date) and
-        transaction time is now, when the system learned it."""
+        transaction time is now, when the system learned it. `pinned` documents (a role's
+        knowledge base) are never archived, nor are the facts sleep draws from them."""
         header = f"[Source: {source}]\n" if source else ""
         contents = [header + chunk for chunk in chunk_text(text)]
         if not contents:
@@ -96,7 +102,9 @@ class EpisodeWriter:
         vecs = await aembed_documents(self._embedder, contents)
         return await self._store.insert_notes(
             [
-                NewNote(tier=Tier.EPISODE, content=c, embedding=v, valid_from=occurred_at)
+                NewNote(
+                    tier=Tier.EPISODE, content=c, embedding=v, valid_from=occurred_at, pinned=pinned
+                )
                 for c, v in zip(contents, vecs, strict=True)
             ]
         )

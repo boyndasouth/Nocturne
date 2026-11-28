@@ -41,6 +41,9 @@ class Settings(BaseSettings):
     # Per account, applied only with accounts on: messages, and sleeps started by hand.
     limit_chats_per_day: int = Field(30, ge=0)
     limit_sleeps_per_day: int = Field(3, ge=0)
+    # Roles per account, counting Default (0 = no limit). Each role's text goes into every
+    # chat and sleep prompt of that role, and its memory into the free database tier.
+    max_roles: int = Field(5, ge=0)
     # Across everyone, per UTC day. Keep them under the providers' free quotas (Groq's is a
     # rolling 24h, so leave a margin). Past the answer budget, the sleep model answers.
     answer_tokens_per_day: int = Field(180_000, ge=0)

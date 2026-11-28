@@ -105,6 +105,13 @@ async def verify_schema(database_url: str, expected_dim: int) -> None:
             raise SchemaError(
                 "The database is missing migration 006 (accounts). Run `python -m scripts.migrate`."
             )
+        roles = await (
+            await conn.execute("select to_regclass('roles') is not null as ok")
+        ).fetchone()
+        if roles is None or not roles["ok"]:
+            raise SchemaError(
+                "The database is missing migration 008 (roles). Run `python -m scripts.migrate`."
+            )
         if row["dim"] != expected_dim:
             raise SchemaError(
                 f"memory_notes.embedding is vector({row['dim']}) but EMBEDDING_DIM={expected_dim}."

@@ -7,7 +7,7 @@ from typing import Literal
 from fastapi import APIRouter
 from pydantic import BaseModel
 
-from app.api.deps import ContainerDep, UserDep
+from app.api.deps import AccountDep, ContainerDep
 
 router = APIRouter(tags=["account"])
 
@@ -24,7 +24,7 @@ class Me(BaseModel):
 
 
 @router.get("/me", response_model=Me)
-async def me(principal: UserDep, c: ContainerDep) -> Me:
+async def me(principal: AccountDep, c: ContainerDep) -> Me:
     out = Me(
         auth_mode=c.settings.auth_mode,
         owner=principal.owner,

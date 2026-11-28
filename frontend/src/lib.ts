@@ -17,6 +17,8 @@ export interface AppCtx {
   me: Me | null;
   /** Exploring the read-only demo memory: no chat, sleep, correct or forget. */
   readOnly: boolean;
+  /** The selected role's id: every call reads and writes that role's memory. */
+  role: string;
 }
 
 export const Ctx = createContext<AppCtx | null>(null);

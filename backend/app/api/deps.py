@@ -19,8 +19,9 @@ from app.llm.embeddings import Embedder
 from app.llm.tracing import Tracer
 from app.memory.cycles import CycleStore
 from app.memory.retriever import HierarchicalRetriever
+from app.memory.roles import ROLE_ID_RE, Role, RoleStore
 from app.memory.store import MemoryStore
-from app.owner import LOCAL_OWNER, set_owner
+from app.owner import DEFAULT_ROLE, LOCAL_OWNER, set_owner, set_role
 from app.usage import Guard, UsageStore
 
 
@@ -38,6 +39,7 @@ class Container:
     cycles: CycleStore
     sleep_runner: SleepRunner
     activity: ActivityClock
+    roles: RoleStore
     verifier: SupabaseVerifier | None = None  # set when AUTH_MODE=supabase
     usage: UsageStore | None = None
     guard: Guard | None = None
@@ -104,11 +106,39 @@ async def authenticate(
     return principal
 
 
-async def require_user(principal: Annotated[Principal, Depends(authenticate)]) -> Principal:
-    """A person's memory: the service key can't use these endpoints (it has no owner)."""
+async def require_account(principal: Annotated[Principal, Depends(authenticate)]) -> Principal:
+    """A person, whatever role they have selected (managing roles, the account menu). The
+    service key can't use these endpoints (it has no owner)."""
     if principal.service:
         raise HTTPException(status.HTTP_403_FORBIDDEN, "the service key can't act as a user")
     return principal
+
+
+async def require_user(
+    request: Request,
+    container: ContainerDep,
+    principal: Annotated[Principal, Depends(require_account)],
+    x_nocturne_role: Annotated[str | None, Header()] = None,
+) -> Principal:
+    """A person's memory in one role: `X-Nocturne-Role` picks it (default 'default'). The
+    role must exist and not be archived; every connection this request uses then sees only
+    that role's memory."""
+    role_id = (x_nocturne_role or "").strip() or DEFAULT_ROLE
+    if not ROLE_ID_RE.match(role_id):
+        raise HTTPException(status.HTTP_400_BAD_REQUEST, "invalid X-Nocturne-Role")
+    set_role(role_id)  # set first: the lookup itself runs on a scoped connection
+    role = await container.roles.get(role_id)
+    if role is None:
+        raise HTTPException(status.HTTP_404_NOT_FOUND, f"no role {role_id!r}")
+    if role.archived:
+        raise HTTPException(status.HTTP_410_GONE, f"role {role_id!r} is archived")
+    request.state.role = role
+    return principal
+
+
+def get_role(request: Request, _: Annotated[Principal, Depends(require_user)]) -> Role:
+    """The active role of a request that passed require_user."""
+    return request.state.role
 
 
 async def require_service(principal: Annotated[Principal, Depends(authenticate)]) -> Principal:
@@ -119,3 +149,5 @@ async def require_service(principal: Annotated[Principal, Depends(authenticate)]
 
 
 UserDep = Annotated[Principal, Depends(require_user)]
+AccountDep = Annotated[Principal, Depends(require_account)]
+RoleDep = Annotated[Role, Depends(get_role)]

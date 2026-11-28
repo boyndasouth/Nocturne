@@ -159,12 +159,13 @@ def test_service_key_sleeps_every_account(accounts):
     assert again.json() == {"waiting": 0, "started": 0, "busy": 0, "failed": 0}
 
 
-async def test_idle_trigger_sleeps_each_account_separately(accounts):
+def test_idle_trigger_sleeps_each_account_separately(accounts):
     say(accounts, ALICE, "I live in Austin")
     say(accounts, BOB, "My exam is on Friday")
     c = accounts.app.state.container
     policy = TriggerPolicy(idle_seconds=0, idle_min_episodes=1, backlog_episodes=99)
-    ran = await IdleTrigger(c.sleep_runner, c.store, c.activity, policy).tick()
+    trigger = IdleTrigger(c.sleep_runner, c.store, c.activity, policy)
+    ran = accounts.portal.call(trigger.tick)  # on the app's event loop, where its pool lives
     assert ran
     assert facts(accounts, ALICE) == ["The user lives in Austin."]
     assert facts(accounts, BOB) == ["The user's linear algebra exam is on Friday."]

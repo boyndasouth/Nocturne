@@ -28,8 +28,9 @@ from app.llm.client import LLMClient
 from app.llm.embeddings import Embedder
 from app.llm.tracing import Tracer
 from app.memory.cycles import CycleStore, SleepBusy, SleepCycle
+from app.memory.roles import RoleStore
 from app.memory.store import MemoryStore
-from app.owner import current_owner
+from app.owner import Space, current_role, current_space
 from app.usage import SLEEP, UsageStore
 
 log = logging.getLogger("nocturne.sleep")
@@ -78,8 +79,10 @@ class SleepRunner:
         limits: RunnerLimits,
         tracer: Tracer | None = None,
         usage: UsageStore | None = None,
+        roles: RoleStore | None = None,
     ) -> None:
         self._store = store
+        self._roles = roles  # for the role's extraction focus; None (eval): no role text
         self._usage = usage  # counts each cycle's model calls against the daily budget
         self._cycles = cycles
         self._embedder = embedder
@@ -89,12 +92,12 @@ class SleepRunner:
         self._config = config
         self._limits = limits
         self._tracer = tracer or Tracer()
-        self._busy: set[str] = set()  # owners with a cycle in this process
+        self._busy: set[Space] = set()  # memory spaces with a cycle in this process
 
     @property
     def busy(self) -> bool:
-        """Whether the current owner has a cycle running in this process."""
-        return current_owner() in self._busy
+        """Whether the current memory space (owner, role) has a cycle running here."""
+        return current_space() in self._busy
 
     def _get_llm(self) -> LLMClient:
         if self._llm is None:
@@ -109,10 +112,10 @@ class SleepRunner:
         """Claim work. Returns None when there's nothing to consolidate. Raises SleepBusy if a
         cycle is already running, here or in another process. `clock` (benchmark replay) sets
         the cycle's notion of now; a resumed cycle keeps its original clock."""
-        owner = current_owner()
-        if owner in self._busy:
+        space = current_space()
+        if space in self._busy:
             raise SleepBusy("a sleep cycle is already running in this process")
-        self._busy.add(owner)
+        self._busy.add(space)
         try:
             self._get_llm()  # fail before claiming anything if the sleep LLM isn't configured
             stale = self._limits.stale_after
@@ -129,24 +132,35 @@ class SleepRunner:
                 before=now, limit=self._limits.max_episodes
             )
             if not episodes:
-                self._busy.discard(owner)
+                self._busy.discard(space)
                 return None
             cycle = await self._cycles.create([e.id for e in episodes], now)
             return PreparedCycle(cycle, resumed=False)
         except BaseException:
-            self._busy.discard(owner)
+            self._busy.discard(space)
             raise
+
+    async def _extraction_focus(self) -> str:
+        if self._roles is None:
+            return ""
+        role = await self._roles.get(current_role())
+        return role.extraction_focus if role is not None else ""
 
     async def execute(self, prepared: PreparedCycle) -> SleepCycle:
         """Run the graph for a cycle from `begin`. On error the cycle is marked failed (with
         its checkpoint kept for resume) and the error is re-raised."""
         cycle = prepared.cycle
         cycle_id = cycle.cycle_id
-        owner = current_owner()
+        space = current_space()
         config: dict[str, Any] = {
             "configurable": {"thread_id": str(cycle_id)},
             "recursion_limit": self._limits.recursion_limit,
         }
+        try:
+            focus = await self._extraction_focus()
+        except BaseException:
+            self._busy.discard(space)
+            raise
         deps = SleepDeps(
             store=self._store,
             cycles=self._cycles,
@@ -154,6 +168,7 @@ class SleepRunner:
             llm=self._get_llm(),
             tracer=self._tracer,
             config=self._config,
+            extraction_focus=focus,
         )
         try:
             with self._tracer.observe(
@@ -185,7 +200,7 @@ class SleepRunner:
                 log.exception("could not mark cycle %s failed", cycle_id)
             raise
         finally:
-            self._busy.discard(owner)
+            self._busy.discard(space)
             self._tracer.flush()
             await self._record_usage(cycle)
         done = await self._cycles.get(cycle_id)
