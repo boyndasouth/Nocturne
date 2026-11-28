@@ -6,7 +6,7 @@ from uuid import UUID
 from fastapi import APIRouter, Depends, HTTPException, status
 from pydantic import AwareDatetime, BaseModel, Field
 
-from app.api.deps import ContainerDep, require_user
+from app.api.deps import ContainerDep, RoleDep, require_user
 from app.llm.client import LLMError, QuotaExhaustedError
 from app.memory.models import Status, Tier
 from app.usage import ANSWER, SLEEP
@@ -86,7 +86,7 @@ class ChatResponse(BaseModel):
 
 
 @router.post("/chat", response_model=ChatResponse)
-async def chat(req: ChatRequest, c: ContainerDep) -> ChatResponse:
+async def chat(req: ChatRequest, c: ContainerDep, role: RoleDep) -> ChatResponse:
     c.activity.touch()
     prefer_fallback = False
     if c.guard is not None:
@@ -101,7 +101,10 @@ async def chat(req: ChatRequest, c: ContainerDep) -> ChatResponse:
             raise HTTPException(status.HTTP_503_SERVICE_UNAVAILABLE, QUOTA_SPENT)
     try:
         result = await c.responder.respond(
-            req.message, occurred_at=req.occurred_at, prefer_fallback=prefer_fallback
+            req.message,
+            occurred_at=req.occurred_at,
+            prefer_fallback=prefer_fallback,
+            role_instructions=role.instructions,
         )
     except QuotaExhaustedError as exc:
         raise HTTPException(status.HTTP_503_SERVICE_UNAVAILABLE, QUOTA_SPENT) from exc

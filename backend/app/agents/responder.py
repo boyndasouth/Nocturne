@@ -159,7 +159,8 @@ class Responder:
         fallback: Callable[[], LLMClient] | None = None,
     ) -> None:
         """`fallback` builds (lazily) a second model that answers when this one can't."""
-        self._system = responder_system(prompt)
+        self._prompt = prompt
+        self._system = responder_system(prompt)  # no role: the built-in identity
         self._temperature = temperature
         self._budget = context_budget_chars
         self._item_max = context_item_max_chars
@@ -191,13 +192,22 @@ class Responder:
         occurred_at: datetime | None = None,
         remember: bool = True,
         prefer_fallback: bool = False,
+        role_instructions: str = "",
     ) -> ChatResult:
         """`remember=False` answers without side effects: no episode is written and no note
         is reinforced. The eval harness uses it so benchmark questions don't become memories
         (LoCoMo asks ~200 questions per conversation) or shift strength-based scoring.
 
         With a fallback model configured, it answers when the chat model fails (quota, outage)
-        or when `prefer_fallback` says the chat model's daily budget is spent."""
+        or when `prefer_fallback` says the chat model's daily budget is spent.
+
+        `role_instructions`: the active role's persona and scope, built into the system
+        prompt for this request (after the core rules)."""
+        system = (
+            responder_system(self._prompt, role=role_instructions)
+            if role_instructions.strip()
+            else self._system
+        )
         now = occurred_at or datetime.now(UTC)
         with self._tracer.observe("chat", as_type="agent", input={"message": message}) as obs:
             retrieved = await self._retriever.retrieve(message, now=now, as_of=occurred_at)
@@ -219,7 +229,7 @@ class Responder:
             )
 
             messages: list[ChatMessage] = [
-                {"role": "system", "content": self._system},
+                {"role": "system", "content": system},
                 {
                     "role": "user",
                     "content": RESPONDER_USER.format(

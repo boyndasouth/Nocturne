@@ -40,6 +40,7 @@ class NoteOut(BaseModel):
     recorded_at: datetime
     version: int
     source_count: int
+    pinned: bool = False
 
     @classmethod
     def of(cls, n: MemoryNote) -> NoteOut:

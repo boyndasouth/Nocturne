@@ -8,6 +8,10 @@ an owner filter, and a connection with no owner sees nothing.
 
 With accounts off, the same happens for the single account 'local'. Only the eval harness
 uses unscoped connections (MEMORY_ISOLATION=false).
+
+Each owner's memory is further split by role (migration 008): a second context variable,
+set from the X-Nocturne-Role header, tags every connection with `nocturne.role`. A memory
+"space" is the pair (owner, role); with no role set it is the owner's 'default' role.
 """
 
 from __future__ import annotations
@@ -20,9 +24,13 @@ import psycopg
 from psycopg_pool import AsyncConnectionPool
 
 LOCAL_OWNER = "local"
-APP_ROLE = "nocturne_app"
+DEFAULT_ROLE = "default"
+APP_ROLE = "nocturne_app"  # the Postgres role, not a Nocturne role
 
 _owner: ContextVar[str | None] = ContextVar("nocturne_owner", default=None)
+_role: ContextVar[str | None] = ContextVar("nocturne_role", default=None)
+
+Space = tuple[str, str]  # (owner, role): one isolated memory
 
 
 class OwnerMissing(RuntimeError):
@@ -46,6 +54,32 @@ def owner_scope(owner: str) -> Iterator[None]:
 def set_owner(owner: str) -> None:
     """For the request dependency: the request's context is discarded afterwards."""
     _owner.set(owner)
+
+
+def current_role() -> str:
+    """The role this code is acting for; 'default' when none was chosen."""
+    return _role.get() or DEFAULT_ROLE
+
+
+def set_role(role: str) -> None:
+    """For the request dependency, like set_owner."""
+    _role.set(role)
+
+
+def current_space() -> Space:
+    return (current_owner(), current_role())
+
+
+@contextmanager
+def space_scope(owner: str, role: str) -> Iterator[None]:
+    """Act for one memory space (background jobs: the sleep trigger and the cron)."""
+    owner_token = _owner.set(owner)
+    role_token = _role.set(role)
+    try:
+        yield
+    finally:
+        _role.reset(role_token)
+        _owner.reset(owner_token)
 
 
 class ScopedPool(AsyncConnectionPool):
@@ -75,8 +109,9 @@ class ScopedPool(AsyncConnectionPool):
                 if not owner:
                     raise OwnerMissing("no owner in context for a scoped connection")
                 await conn.execute(
-                    "select set_config('role', %s, false), set_config('nocturne.owner', %s, false)",
-                    (APP_ROLE, owner),
+                    "select set_config('role', %s, false), set_config('nocturne.owner', %s, false),"
+                    " set_config('nocturne.role', %s, false)",
+                    (APP_ROLE, owner, current_role()),
                 )
             yield conn
 
@@ -91,6 +126,7 @@ class ScopedPool(AsyncConnectionPool):
             if self.scoped:
                 await conn.execute(
                     "select set_config('role', 'none', false),"
-                    " set_config('nocturne.owner', '', false)"
+                    " set_config('nocturne.owner', '', false),"
+                    " set_config('nocturne.role', '', false)"
                 )
             yield conn

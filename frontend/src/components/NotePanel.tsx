@@ -80,6 +80,7 @@ export function NotePanel(props: {
             {data.note.tier !== "episode" && data.note.source_count > 0 && (
               <li>From {plural(data.note.source_count, "conversation turn")}</li>
             )}
+            {data.note.pinned && <li>Pinned: never forgotten</li>}
             {data.note.access_count > 0 && (
               <li>Used in {plural(data.note.access_count, "answer")}</li>
             )}

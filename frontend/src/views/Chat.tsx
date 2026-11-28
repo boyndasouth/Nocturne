@@ -4,7 +4,7 @@ import remarkGfm from "remark-gfm";
 import remarkMath from "remark-math";
 import rehypeKatex from "rehype-katex";
 import "katex/dist/katex.min.css";
-import { explain, type AnswerTrace, type ChatResponse } from "../api";
+import { DEFAULT_ROLE, explain, type AnswerTrace, type ChatResponse } from "../api";
 import { day, episodeQuote, plural, store, stored, tierName, useApp, useLoad, useText } from "../lib";
 import { NotePanel } from "../components/NotePanel";
 
@@ -13,11 +13,12 @@ type Msg =
   | { role: "assistant"; res: ChatResponse }
   | { role: "error"; text: string };
 
-const STORE = "nocturne.chat";
+/** Each role keeps its own conversation on screen, like its own memory. */
+const storeKey = (role: string) => (role === DEFAULT_ROLE ? "nocturne.chat" : `nocturne.chat.${role}`);
 
-function loadMsgs(): Msg[] {
+function loadMsgs(role: string): Msg[] {
   try {
-    return JSON.parse(sessionStorage.getItem(STORE) ?? "[]") as Msg[];
+    return JSON.parse(sessionStorage.getItem(storeKey(role)) ?? "[]") as Msg[];
   } catch {
     return [];
   }
@@ -26,11 +27,11 @@ function loadMsgs(): Msg[] {
 const SUGGESTIONS = ["Where do I live?", "What am I training for?", "What did I get on my midterm?"];
 
 export function Chat() {
-  const { api, conn, bump, me, readOnly, go } = useApp();
+  const { api, conn, bump, me, readOnly, go, role } = useApp();
   const [chatsLeft, setChatsLeft] = useState<number | null>(null);
   useEffect(() => setChatsLeft(me?.chats_left ?? null), [me]);
   const outOfMessages = chatsLeft === 0;
-  const [msgs, setMsgs] = useState<Msg[]>(loadMsgs);
+  const [msgs, setMsgs] = useState<Msg[]>(() => loadMsgs(role));
   const [draft, setDraft] = useState("");
   const [busy, setBusy] = useState(false);
   const [open, setOpen] = useState<string | null>(null);
@@ -38,12 +39,12 @@ export function Chat() {
 
   useEffect(() => {
     try {
-      sessionStorage.setItem(STORE, JSON.stringify(msgs.slice(-60)));
+      sessionStorage.setItem(storeKey(role), JSON.stringify(msgs.slice(-60)));
     } catch {
       // not kept across reloads
     }
     end.current?.scrollIntoView({ block: "end" });
-  }, [msgs]);
+  }, [msgs, role]);
 
   async function send(text: string) {
     const t = text.trim();

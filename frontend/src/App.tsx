@@ -1,9 +1,10 @@
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { authEnabled, demoActive, setDemo, supabase, type Session } from "./auth";
 import { SignIn } from "./components/SignIn";
-import { client, loadConnection, saveConnection, type Connection } from "./api";
+import { ApiError, client, DEFAULT_ROLE, loadConnection, saveConnection, type Connection } from "./api";
 import { Ctx, plural, store, stored, useHashRoute, useLoad } from "./lib";
 import { Settings } from "./components/Settings";
+import { RoleEditor, RoleSwitcher } from "./components/Roles";
 import { Chat } from "./views/Chat";
 import { MemoryView } from "./views/Memory";
 import { Nights } from "./views/Nights";
@@ -45,9 +46,12 @@ export default function App() {
   return <Workspace key={session?.user.id ?? "local"} email={session?.user.email ?? null} />;
 }
 
+const ROLE_KEY = "nocturne.role";
+
 async function signOut() {
   try {
-    sessionStorage.removeItem("nocturne.chat");
+    for (const k of Object.keys(sessionStorage))
+      if (k === "nocturne.chat" || k.startsWith("nocturne.chat.")) sessionStorage.removeItem(k);
   } catch {
     // nothing stored
   }
@@ -59,21 +63,40 @@ function Workspace({ email, demo = false }: { email: string | null; demo?: boole
   const [settingsOpen, setSettingsOpen] = useState(false);
   const [refreshKey, setRefreshKey] = useState(0);
   const [dev, setDev] = useState(() => stored("nocturne.dev") === "1");
+  const [role, setRoleState] = useState(() => (demo ? DEFAULT_ROLE : stored(ROLE_KEY) || DEFAULT_ROLE));
+  const [rolesOpen, setRolesOpen] = useState(false);
   const [parts, go] = useHashRoute();
-  const api = useMemo(() => client(conn, () => void signOut()), [conn]);
+  const account = useMemo(() => client(conn, () => void signOut()), [conn]);
+  const api = useMemo(() => client(conn, () => void signOut(), role), [conn, role]);
   const section = parts[0] ?? "chat";
+  const setRole = useCallback(
+    (id: string) => {
+      setRoleState(id);
+      if (!demo) store(ROLE_KEY, id);
+    },
+    [demo],
+  );
 
   const openNote = useCallback((id: string) => go(`memory/${id}`), [go]);
   const bump = useCallback(() => setRefreshKey((k) => k + 1), []);
-  const me = useLoad(() => api.me(), [api, refreshKey]);
+  const me = useLoad(() => account.me(), [account, refreshKey]);
   const readOnly = demo || (me.data?.demo ?? false);
+  const [rolesKey, setRolesKey] = useState(0);
+  const roles = useLoad(() => account.roles(), [account, rolesKey]);
   const ctx = useMemo(
-    () => ({ api, conn, go, openNote, refreshKey, bump, dev, me: me.data, readOnly }),
-    [api, conn, go, openNote, refreshKey, bump, dev, me.data, readOnly],
+    () => ({ api, conn, go, openNote, refreshKey, bump, dev, me: me.data, readOnly, role }),
+    [api, conn, go, openNote, refreshKey, bump, dev, me.data, readOnly, role],
   );
 
   const stats = useLoad(() => api.stats(), [api, refreshKey]);
   const s = stats.data;
+
+  // A stored role that was archived (or belongs to another backend): back to Default.
+  // The backend's answer decides, not the role list: a role just created isn't in it yet.
+  useEffect(() => {
+    const gone = stats.error instanceof ApiError && [404, 410].includes(stats.error.status);
+    if (role !== DEFAULT_ROLE && gone) setRole(DEFAULT_ROLE);
+  }, [stats.error, role, setRole]);
 
   return (
     <Ctx.Provider value={ctx}>
@@ -85,6 +108,15 @@ function Workspace({ email, demo = false }: { email: string | null; demo?: boole
             </svg>
             Nocturne
           </a>
+          {roles.data && (
+            <RoleSwitcher
+              roles={roles.data}
+              current={role}
+              onChange={setRole}
+              onManage={() => setRolesOpen(true)}
+              readOnly={readOnly}
+            />
+          )}
           <nav aria-label="Sections">
             {NAV.map((n) => (
               <a
@@ -161,7 +193,8 @@ function Workspace({ email, demo = false }: { email: string | null; demo?: boole
               </button>
             </div>
           )}
-          <div className="stage-view">
+          {/* Remount per role: nothing on screen carries over from another role's memory. */}
+          <div className="stage-view" key={role}>
             {section === "memory" ? (
               <MemoryView selected={parts[1] ?? null} />
             ) : section === "nights" ? (
@@ -172,6 +205,17 @@ function Workspace({ email, demo = false }: { email: string | null; demo?: boole
           </div>
         </main>
       </div>
+      {rolesOpen && roles.data && (
+        <RoleEditor
+          roles={roles.data}
+          current={role}
+          onClose={() => setRolesOpen(false)}
+          onChanged={(select) => {
+            setRolesKey((k) => k + 1);
+            if (select) setRole(select);
+          }}
+        />
+      )}
       {settingsOpen && (
         <Settings
           value={conn}

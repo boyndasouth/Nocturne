@@ -144,6 +144,7 @@ class SleepDeps:
     llm: LLMClient
     tracer: Tracer
     config: SleepConfig
+    extraction_focus: str = ""  # the role's; only the Extractor sees it
 
 
 def initial_state(cycle_id: UUID, clock: datetime, episodes: list[EpisodeIn]) -> SleepState:
@@ -216,6 +217,7 @@ def build_sleep_graph(
                 max_tokens=cfg.max_tokens,
                 assistant_chars=cfg.extract_assistant_chars,
                 prompt=cfg.extract_prompt,
+                focus=deps.extraction_focus,
             )
         except InvalidJSONError as exc:
             if len(plan[cursor]) < 2:

@@ -108,6 +108,7 @@ them into themes, forgets what has decayed, and audits its own decisions.
 | Versioned edits: full-row JSON snapshot before every change; `supersedes` links; valid time vs. transaction time | `backend/app/memory/store.py`, `migrations/002_sleep_cycle.sql` |
 | `POST /sleep`, `GET /sleep/cycles[/{id}]`, idle/backlog trigger, GitHub Actions cron | `backend/app/api/sleep.py`, `backend/app/agents/sleep/trigger.py`, `.github/workflows/sleep-cron.yml` |
 | Responder sees current facts, plus the older facts they replaced, with dates | `backend/app/agents/responder.py` |
+| Roles: named configurations, each with its own memory (`X-Nocturne-Role` header, RLS on owner and role), instructions for the Responder, an extraction focus for the Extractor, a decay multiplier, and pinned seed documents (`POST /ingest` with `pinned: true`) the Forgetter never archives | `backend/app/api/roles.py`, `backend/app/memory/roles.py`, `migrations/008_roles.sql` |
 | Eval harness: LongMemEval + LoCoMo loaders, 4 systems, official LongMemEval judge rubrics, resumable runs, LLM response cache, CSV reports | `eval/` |
 
 ## Setup (Windows, PowerShell)

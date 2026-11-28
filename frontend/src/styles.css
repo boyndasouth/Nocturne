@@ -1482,6 +1482,88 @@ details.read .quotes {
   margin-top: 1.25rem;
 }
 
+/* --- roles ----------------------------------------------------------------------------- */
+.role-switch {
+  display: grid;
+  gap: 0.35rem;
+  margin-top: -1rem;
+}
+.role-switch label {
+  display: grid;
+  gap: 0.25rem;
+}
+.role-switch select,
+.dialog input[type="text"],
+.dialog select {
+  background: var(--night);
+  color: var(--moon);
+  border: 1px solid var(--line);
+  border-radius: var(--r);
+  padding: 0.45rem 0.6rem;
+  font: inherit;
+  font-size: var(--t-s);
+}
+.role-switch .link-button {
+  justify-self: start;
+}
+.dialog-wide {
+  width: min(36rem, calc(100vw - 2rem));
+  max-height: calc(100vh - 2rem);
+}
+.dialog textarea {
+  color: var(--moon);
+  font: inherit;
+  font-size: var(--t-s);
+  resize: vertical;
+}
+.dialog input[type="range"] {
+  accent-color: var(--fact);
+}
+.role-intro {
+  margin: -0.75rem 0 1rem;
+}
+.role-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  margin-bottom: 1.25rem;
+}
+.role-tab {
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  padding: 0.3rem 0.8rem;
+  font-size: var(--t-xs);
+  color: var(--mist);
+}
+.role-tab[aria-selected="true"] {
+  border-color: var(--moon);
+  color: var(--moon);
+  background: var(--night-3);
+}
+.dialog-actions .spacer {
+  flex: 1;
+}
+.role-archive {
+  color: var(--wrong);
+}
+.add-doc {
+  margin-top: 1.5rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--line);
+}
+.add-doc h3 {
+  font: 500 var(--t-m) / 1.3 var(--serif);
+  margin-bottom: 0.75rem;
+}
+.add-doc-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.5rem;
+  margin-bottom: 1rem;
+  font-size: var(--t-xs);
+  color: var(--mist);
+}
+
 /* --- small screens ---------------------------------------------------------------------- */
 @media (max-width: 820px) {
   .shell {

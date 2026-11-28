@@ -170,13 +170,18 @@ async def extract_batch(
     max_tokens: int,
     assistant_chars: int = 0,
     prompt: str = "v1",
+    focus: str = "",
 ) -> tuple[list[FactCandidate], Usage]:
+    """`focus`: the role's extraction focus, added after the core rules (none: the prompt is
+    unchanged byte for byte)."""
     output, usage = await chat_json(
         llm,
         [
             {
                 "role": "system",
-                "content": extractor_system(trimmed=assistant_chars > 0, version=prompt),
+                "content": extractor_system(
+                    trimmed=assistant_chars > 0, version=prompt, focus=focus
+                ),
             },
             {
                 "role": "user",

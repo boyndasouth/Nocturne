@@ -27,7 +27,7 @@ from app.agents.sleep.runner import (
     postgres_checkpointer,
 )
 from app.agents.sleep.trigger import ActivityClock, IdleTrigger, TriggerPolicy
-from app.api import account, chat, health, ingest, memory, sleep
+from app.api import account, chat, health, ingest, memory, roles, sleep
 from app.api.deps import Container
 from app.auth import SupabaseVerifier
 from app.config import Settings, get_settings
@@ -39,6 +39,7 @@ from app.llm.providers import ConfigError, build_online_client, build_sleep_clie
 from app.llm.tracing import Tracer, build_tracer
 from app.memory.cycles import CycleStore
 from app.memory.retriever import HierarchicalRetriever
+from app.memory.roles import RoleStore
 from app.memory.store import MemoryStore
 from app.usage import Guard, Limits, UsageStore
 
@@ -128,6 +129,7 @@ def create_app(
             fallback=sleep_factory if settings.answer_fallback else None,
         )
         cycles = CycleStore(pool)
+        role_store = RoleStore(pool)
         activity = ActivityClock()
         runner = SleepRunner(
             store=store,
@@ -144,6 +146,7 @@ def create_app(
             ),
             tracer=tracer_,
             usage=usage,
+            roles=role_store,
         )
         trigger = IdleTrigger(
             runner,
@@ -171,6 +174,7 @@ def create_app(
             cycles=cycles,
             sleep_runner=runner,
             activity=activity,
+            roles=role_store,
             verifier=verifier if settings.auth_mode == "supabase" else None,
             usage=usage,
             guard=guard,
@@ -207,14 +211,21 @@ def create_app(
     app.include_router(sleep.service_router)
     app.include_router(memory.router)
     app.include_router(account.router)
+    app.include_router(roles.router)
     origins = [o.strip().rstrip("/") for o in settings.cors_origins.split(",") if o.strip()]
     if origins:
         app.add_middleware(
             CORSMiddleware,
             allow_origins=origins,
-            allow_methods=["GET", "POST"],
+            allow_methods=["GET", "POST", "PATCH"],
             # Every header the frontend sends; a missing one fails the browser's preflight.
-            allow_headers=["Content-Type", "X-API-Key", "Authorization", "X-Nocturne-Demo"],
+            allow_headers=[
+                "Content-Type",
+                "X-API-Key",
+                "Authorization",
+                "X-Nocturne-Demo",
+                "X-Nocturne-Role",
+            ],  # fmt: skip
             max_age=600,
         )
     return app

@@ -16,6 +16,10 @@ class IngestRequest(BaseModel):
     occurred_at: AwareDatetime | None = Field(
         None, description="When the material is from (valid time). Defaults to now."
     )
+    pinned: bool = Field(
+        False,
+        description="Never forget this document or the facts drawn from it (a knowledge base).",
+    )
 
 
 class IngestResponse(BaseModel):
@@ -25,5 +29,7 @@ class IngestResponse(BaseModel):
 @router.post("/ingest", response_model=IngestResponse)
 async def ingest(req: IngestRequest, c: ContainerDep) -> IngestResponse:
     c.activity.touch()
-    notes = await c.writer.write_document(req.text, source=req.source, occurred_at=req.occurred_at)
+    notes = await c.writer.write_document(
+        req.text, source=req.source, occurred_at=req.occurred_at, pinned=req.pinned
+    )
     return IngestResponse(episode_ids=[n.id for n in notes])

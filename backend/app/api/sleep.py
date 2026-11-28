@@ -12,7 +12,7 @@ from pydantic import AwareDatetime, BaseModel, Field
 from app.api.deps import Container, ContainerDep, require_service, require_user
 from app.llm.providers import ConfigError
 from app.memory.cycles import SleepBusy, SleepCycle
-from app.owner import owner_scope
+from app.owner import Space, space_scope
 
 log = logging.getLogger("nocturne.sleep")
 
@@ -142,18 +142,20 @@ service_router = APIRouter(tags=["sleep"])
 
 
 class SleepAllResponse(BaseModel):
-    waiting: int = Field(0, description="Accounts with conversation turns waiting for sleep")
-    started: int = Field(description="Accounts whose sleep cycle ran (wait=true)")
-    busy: int = Field(description="Accounts already sleeping")
-    failed: int = Field(description="Accounts whose cycle couldn't start (see the server log)")
+    waiting: int = Field(
+        0, description="Memory spaces (account and role) with turns waiting for sleep"
+    )
+    started: int = Field(description="Spaces whose sleep cycle ran (wait=true)")
+    busy: int = Field(description="Spaces already sleeping")
+    failed: int = Field(description="Spaces whose cycle couldn't start (see the server log)")
 
 
-async def _sleep_owners(c: Container, owners: list[str]) -> SleepAllResponse:
-    out = SleepAllResponse(waiting=len(owners), started=0, busy=0, failed=0)
-    for owner in owners:
+async def _sleep_spaces(c: Container, spaces: list[Space]) -> SleepAllResponse:
+    out = SleepAllResponse(waiting=len(spaces), started=0, busy=0, failed=0)
+    for space in spaces:
         if c.guard is not None and await c.guard.sleep_spent():
             break  # the rest wait for tomorrow's budget
-        with owner_scope(owner):
+        with space_scope(*space):
             try:
                 prepared = await c.sleep_runner.begin()
             except SleepBusy:
@@ -184,18 +186,19 @@ async def sleep_all(
     response: Response,
     wait: bool = Query(False, description="Run every cycle before responding (tests)."),
 ) -> SleepAllResponse:
-    """Sleep every account that has conversation turns waiting, one after another. For the
-    scheduled job, with the service key (X-API-Key). By default it starts in the background
-    and answers 202 at once, so a host's request timeout can't cut it short."""
+    """Sleep every memory space (each account's roles) that has conversation turns waiting,
+    one after another. For the scheduled job, with the service key (X-API-Key). By default
+    it starts in the background and answers 202 at once, so a host's request timeout can't
+    cut it short."""
     if c.guard is not None and await c.guard.sleep_spent():
         return SleepAllResponse(waiting=0, started=0, busy=0, failed=0)
-    owners = sorted(await c.store.pending_by_owner())
+    spaces = sorted(await c.store.pending_by_space())
     if wait:
-        return await _sleep_owners(c, owners)
-    if owners:
-        task = asyncio.create_task(_sleep_owners(c, owners))
+        return await _sleep_spaces(c, spaces)
+    if spaces:
+        task = asyncio.create_task(_sleep_spaces(c, spaces))
         _background.add(task)
         task.add_done_callback(_background.discard)
         task.add_done_callback(lambda t: t.cancelled() or t.exception())
         response.status_code = status.HTTP_202_ACCEPTED
-    return SleepAllResponse(waiting=len(owners), started=0, busy=0, failed=0)
+    return SleepAllResponse(waiting=len(spaces), started=0, busy=0, failed=0)

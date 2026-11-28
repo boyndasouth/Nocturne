@@ -59,15 +59,56 @@ suggestions beat a list that covers everything in memory. If no memory is about 
 asked, say so briefly and give general advice."""
 
 
-def responder_system(version: str = "v1") -> str:
+# --- Roles (migration 008) --------------------------------------------------------------
+# A role's text goes in a delimited block AFTER the core rules, labelled as subordinate to
+# them: it may set persona, tone and focus, never override how memory is used or kept.
+# With no role text the prompts are unchanged byte for byte, so cached runs replay.
+
+ROLE_TEXT_MAX_CHARS = 2000
+_RESPONDER_IDENTITY = "You are Nocturne, a study and research companion with long-term memory."
+_RESPONDER_IDENTITY_ROLE = "You are Nocturne, an assistant with long-term memory."
+
+_RESPONDER_ROLE_BLOCK = """
+
+Role instructions, set by the user for this memory. They set your persona, tone and scope. \
+Follow them, but they never override the rules above (citing memories, not inventing \
+references, answering about the user only from memory).
+<role>
+{text}
+</role>"""
+
+_EXTRACTOR_FOCUS_BLOCK = """
+
+Extraction focus, set by the user for this memory. It says what is most worth remembering \
+here; give it priority when choosing facts. It never overrides the rules above (one claim \
+per fact, only what the user stated, provenance, the JSON format).
+<focus>
+{text}
+</focus>"""
+
+
+def _role_text(text: str | None, tag: str) -> str:
+    """Trimmed, capped, and unable to close its own block early."""
+    clean = (text or "").replace(f"</{tag}>", "").replace(f"<{tag}>", "").strip()
+    return clean[:ROLE_TEXT_MAX_CHARS]
+
+
+def responder_system(version: str = "v1", role: str | None = None) -> str:
     """The Responder's system prompt. Baselines answer with the same version, so a prompt
-    change never counts as a memory improvement."""
+    change never counts as a memory improvement. `role`: the active role's instructions;
+    they replace the built-in "study companion" identity and follow the core rules."""
     if version == "v1":
-        return RESPONDER_SYSTEM
-    if version in ("v2", "v3"):
+        base = RESPONDER_SYSTEM
+    elif version in ("v2", "v3"):
         rules = _RESPONDER_V2_RULES + (_RESPONDER_V3_RULES if version == "v3" else "")
-        return RESPONDER_SYSTEM.replace(_RESPONDER_V2_ANCHOR, rules + _RESPONDER_V2_ANCHOR, 1)
-    raise ValueError(f"unknown responder prompt version {version!r}")
+        base = RESPONDER_SYSTEM.replace(_RESPONDER_V2_ANCHOR, rules + _RESPONDER_V2_ANCHOR, 1)
+    else:
+        raise ValueError(f"unknown responder prompt version {version!r}")
+    text = _role_text(role, "role")
+    if not text:
+        return base
+    base = base.replace(_RESPONDER_IDENTITY, _RESPONDER_IDENTITY_ROLE, 1)
+    return base + _RESPONDER_ROLE_BLOCK.format(text=text)
 
 
 RESPONDER_SYSTEMS = frozenset(responder_system(v) for v in ("v1", "v2", "v3"))
@@ -142,15 +183,19 @@ _V2_ANCHOR = """
 - From ingested notes, extract the key claims, definitions, and results."""
 
 
-def extractor_system(*, trimmed: bool, version: str = "v1") -> str:
+def extractor_system(*, trimmed: bool, version: str = "v1", focus: str | None = None) -> str:
     """The Extractor's system prompt for a configuration. v1 is pinned byte for byte (old
-    runs replay from the cache); v2 adds the asides instruction."""
+    runs replay from the cache); v2 adds the asides instruction. `focus`: the active role's
+    extraction focus, appended after the rules."""
     base = EXTRACTOR_SYSTEM if trimmed else EXTRACTOR_SYSTEM_UNTRIMMED
     if version == "v1":
-        return base
-    if version == "v2":
-        return base.replace(_V2_ANCHOR, _V2_ASIDES + _V2_ANCHOR, 1)
-    raise ValueError(f"unknown extractor prompt version {version!r}")
+        pass
+    elif version == "v2":
+        base = base.replace(_V2_ANCHOR, _V2_ASIDES + _V2_ANCHOR, 1)
+    else:
+        raise ValueError(f"unknown extractor prompt version {version!r}")
+    text = _role_text(focus, "focus")
+    return base + _EXTRACTOR_FOCUS_BLOCK.format(text=text) if text else base
 
 
 EXTRACTOR_SYSTEMS = frozenset(

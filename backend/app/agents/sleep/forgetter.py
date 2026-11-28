@@ -16,7 +16,8 @@ What gets archived, and why the rules are conservative:
               still searched by the same fallback, so forgetting lowers clutter in the main
               search without making anything unrecoverable.
 
-Exempt (spec §5): themes, superseded facts (they're history), episodes not consolidated yet.
+Exempt (spec §5): themes, superseded facts (they're history), episodes not consolidated yet,
+and pinned notes (seed documents uploaded as pinned, and the facts drawn from them).
 
 No LLM. It runs inside the apply transaction, after this cycle's facts and themes are
 written, so a fact that just joined a theme is already protected. Archiving is a status
@@ -59,6 +60,7 @@ with decayed as (
            ) as current
     from memory_notes n
     where n.status = 'active'
+      and not n.pinned
       and n.recorded_at <= %(clock)s::timestamptz
       and (
         (n.tier = 'episode' and n.consolidated_in is not null)
