@@ -27,6 +27,9 @@ themes built. Your agent adds no LLM calls to its answer path; `recall` is one H
 - **`recall(query, top_k=, session_id=, recent_turns=, now=, as_of=)`**: ranked memories
   (`.memories`), a context block (`.context`), how to read it (`.guide`) and the role's
   instructions. `.system_prompt(base)` puts them together for your model.
+  To ask about the past, put the time in the query ("where did I live in March?", "5 days
+  ago"): facts superseded since come back for that time. `as_of` is for replaying recorded
+  conversations; it hides newer records but doesn't restore superseded facts.
 - **`remember(turns, session_id=)`**: `Turn` objects, `(role, content)` pairs or
   OpenAI-style messages. One episode per exchange (a user turn and the replies after it);
   system and tool turns are skipped. With a `session_id`, exchanges already remembered for
@@ -51,4 +54,5 @@ Errors raise `NocturneError` (`.status`, `.detail`); `RateLimited` for 429 (a da
 per-account limit) and `NotFound` for 404 (e.g. a role that doesn't exist; an archived one
 answers 410).
 
-See [examples/agent_loop.py](examples/agent_loop.py) for a complete chat agent.
+See [examples/](examples/README.md) for demo agents: a knowledge-update walkthrough, a study
+buddy with pinned notes, a support bot, a tool-calling agent and a transcript importer.

@@ -59,7 +59,9 @@ class RecallRequest(BaseModel):
     )
     as_of: AwareDatetime | None = Field(
         None,
-        description="Only what the memory knew by then (replaying a past conversation).",
+        description="For replaying recorded conversations (benchmarks): hide what was "
+        "recorded after this time. It doesn't restore facts superseded since; to ask about "
+        "the past, put the time in the query ('where did I live in March?').",
     )
     budget_chars: int = Field(
         12_000, ge=500, le=40_000, description="Size limit of the `context` block"
