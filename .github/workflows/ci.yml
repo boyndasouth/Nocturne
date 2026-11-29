@@ -36,13 +36,15 @@ jobs:
           python-version: "3.11"
           cache: pip
           cache-dependency-path: backend/pyproject.toml
-      - run: pip install -e ".[dev]"
+      - run: pip install -e ".[dev]" -e ../sdk/python
       - run: ruff check . && ruff format --check .
-      - run: pytest -q
+      - run: pytest -q  # includes the SDK end-to-end test against the real API
       # Eval harness (repo root: ruff.toml + pytest.ini), incl. an offline end-to-end run.
       - run: ruff check . && ruff format --check .
         working-directory: .
       - run: pytest -q eval/tests
+        working-directory: .
+      - run: pytest -q sdk/python/tests
         working-directory: .
 
   frontend:
@@ -74,7 +76,7 @@ jobs:
           python-version: "3.12"
           cache: pip
           cache-dependency-path: backend/pyproject.toml
-      - run: pip install -e ".[dev]"
+      - run: pip install -e ".[dev]" -e ../sdk/python
       - run: pytest -q tests/unit
       - run: pytest -q eval/tests  # end-to-end test skips without a database
         working-directory: .

@@ -44,6 +44,10 @@ class Settings(BaseSettings):
     # Roles per account, counting Default (0 = no limit). Each role's text goes into every
     # chat and sleep prompt of that role, and its memory into the free database tier.
     max_roles: int = Field(5, ge=0)
+    # Exchanges (a user turn and its replies) other agents store with POST /remember; each
+    # is consolidated by the sleep model later. Repeats of a session's turns don't count.
+    limit_turns_per_day: int = Field(300, ge=0)
+    max_api_keys: int = Field(10, ge=0)  # active account API keys (0 = no limit)
     # Across everyone, per UTC day. Keep them under the providers' free quotas (Groq's is a
     # rolling 24h, so leave a margin). Past the answer budget, the sleep model answers.
     answer_tokens_per_day: int = Field(180_000, ge=0)

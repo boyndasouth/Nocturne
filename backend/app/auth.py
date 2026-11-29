@@ -31,6 +31,8 @@ class Principal:
     email: str | None = None
     service: bool = False  # the cron's service key: may act across accounts
     read_only: bool = False  # a visitor exploring the demo memory
+    via: str = "session"  # session (signed in) | key (an account API key) | local | service
+    key_role: str | None = None  # an API key made for one role acts only in that role
 
 
 class SupabaseVerifier:

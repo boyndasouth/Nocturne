@@ -146,37 +146,71 @@ class MemoryStore:
     ) -> list[MemoryNote]:
         out: list[MemoryNote] = []
         for n in notes:
-            cur = await conn.execute(
-                f"""
-                insert into memory_notes
-                    (id, tier, content, keywords, embedding, strength,
-                     valid_from, valid_to, recorded_at, status, source_episode_ids, pinned)
-                values (coalesce(%s, gen_random_uuid()), %s::note_tier, %s, %s, %s, %s,
-                        coalesce(%s, now()), %s, coalesce(%s, now()), %s::note_status, %s,
-                        %s or exists (select 1 from memory_notes e
-                                      where e.id = any(%s::uuid[]) and e.pinned))
-                returning {NOTE_COLUMNS}
-                """,
-                (
-                    n.id,
-                    n.tier.value,
-                    n.content,
-                    n.keywords,
-                    _vec(n.embedding),
-                    n.strength,
-                    n.valid_from,
-                    n.valid_to,
-                    n.recorded_at,
-                    n.status.value,
-                    n.source_episode_ids,
-                    n.pinned,
-                    n.source_episode_ids,
-                ),
-            )
-            row = await cur.fetchone()
-            assert row is not None
-            out.append(_note(row))
+            note = await self._insert_one(conn, n)
+            if note is None:
+                raise LookupError(f"duplicate ext_key {n.ext_key!r}")
+            out.append(note)
         return out
+
+    async def insert_new_episodes(self, notes: Sequence[NewNote]) -> list[MemoryNote]:
+        """Insert episodes, skipping any whose `ext_key` this memory space already has
+        (a transcript sent twice). Returns only the notes actually written."""
+        if not notes:
+            return []
+        out: list[MemoryNote] = []
+        async with self.transaction() as conn:
+            for n in notes:
+                note = await self._insert_one(conn, n)
+                if note is not None:
+                    out.append(note)
+        return out
+
+    async def existing_ext_keys(self, keys: Sequence[str]) -> set[str]:
+        if not keys:
+            return set()
+        async with self._pool.connection() as conn:
+            cur = await conn.execute(
+                "select ext_key from memory_notes where ext_key = any(%s)", (list(keys),)
+            )
+            return {r["ext_key"] for r in await cur.fetchall()}
+
+    async def _insert_one(self, conn: psycopg.AsyncConnection, n: NewNote) -> MemoryNote | None:
+        """None when a note with the same ext_key exists already. A note drawn from a pinned
+        episode is pinned too."""
+        cur = await conn.execute(
+            f"""
+            insert into memory_notes
+                (id, tier, content, keywords, embedding, strength,
+                 valid_from, valid_to, recorded_at, status, source_episode_ids, pinned,
+                 session_id, ext_key)
+            values (coalesce(%s, gen_random_uuid()), %s::note_tier, %s, %s, %s, %s,
+                    coalesce(%s, now()), %s, coalesce(%s, now()), %s::note_status, %s,
+                    %s or exists (select 1 from memory_notes e
+                                  where e.id = any(%s::uuid[]) and e.pinned),
+                    %s, %s)
+            on conflict (owner_id, role_id, ext_key) where ext_key is not null do nothing
+            returning {NOTE_COLUMNS}
+            """,
+            (
+                n.id,
+                n.tier.value,
+                n.content,
+                n.keywords,
+                _vec(n.embedding),
+                n.strength,
+                n.valid_from,
+                n.valid_to,
+                n.recorded_at,
+                n.status.value,
+                n.source_episode_ids,
+                n.pinned,
+                n.source_episode_ids,
+                n.session_id,
+                n.ext_key,
+            ),
+        )
+        row = await cur.fetchone()
+        return _note(row) if row else None
 
     async def get_note(self, note_id: UUID) -> MemoryNote | None:
         async with self._pool.connection() as conn:
@@ -186,8 +220,10 @@ class MemoryStore:
             row = await cur.fetchone()
         return _note(row) if row else None
 
-    async def recent_episodes(self, limit: int, before: datetime | None = None) -> list[MemoryNote]:
-        """Most recent active episodes, returned oldest first."""
+    async def recent_episodes(
+        self, limit: int, before: datetime | None = None, *, session_id: str | None = None
+    ) -> list[MemoryNote]:
+        """Most recent active episodes (of one session, if given), returned oldest first."""
         if limit <= 0:
             return []
         async with self._pool.connection() as conn:
@@ -196,10 +232,11 @@ class MemoryStore:
                 select {NOTE_COLUMNS} from memory_notes
                 where tier = 'episode' and status = 'active'
                   and (%(before)s::timestamptz is null or recorded_at <= %(before)s)
+                  and (%(session)s::text is null or session_id = %(session)s)
                 order by valid_from desc, recorded_at desc
                 limit %(limit)s
                 """,
-                {"limit": limit, "before": before},
+                {"limit": limit, "before": before, "session": session_id},
             )
             rows = await cur.fetchall()
         return [_note(r) for r in reversed(rows)]
@@ -284,13 +321,14 @@ class MemoryStore:
         eta: float,
         kappa: float = 1.5,
         max_tau_days: float = 365.0,
-    ) -> None:
+    ) -> int:
         """Access reinforcement (spec §3.1, §5): strength_0 moves towards 1 and τ grows by κ
         (spacing effect), capped. Access metadata isn't a content edit, so `version` isn't
-        bumped and no memory_versions snapshot is written."""
+        bumped and no memory_versions snapshot is written. Returns how many notes were
+        reinforced (ids not in this memory space are ignored)."""
         ids = list(dict.fromkeys(note_ids))
         if not ids:
-            return
+            return 0
         async with self._pool.connection() as conn, conn.transaction():
             cur = await conn.execute(
                 "select id, strength from memory_notes where id = any(%s) for update", (ids,)
@@ -306,6 +344,7 @@ class MemoryStore:
                         for r in rows
                     ],
                 )
+        return len(rows)
 
     # --- Versioned edits (spec §3.2 design rule, §4.3) ----------------------------------------
 

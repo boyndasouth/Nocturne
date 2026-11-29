@@ -152,5 +152,7 @@ If something fails, the page and the Render log usually say which setting is wro
 - **GitHub or Google sign-in.** Enable the provider in **Authentication → Sign In / Providers**
   and set `VITE_AUTH_PROVIDERS=github` (comma-separated) in Vercel.
 - **Different limits.** Change `LIMIT_CHATS_PER_DAY`, `LIMIT_SLEEPS_PER_DAY`,
-  `ANSWER_TOKENS_PER_DAY` and `SLEEP_REQUESTS_PER_DAY` in Render (0 = no limit). Keep the two
+  `LIMIT_TURNS_PER_DAY`, `MAX_ROLES`, `MAX_API_KEYS`, `ANSWER_TOKENS_PER_DAY` and
+  `SLEEP_REQUESTS_PER_DAY` in Render (0 = no limit). Each role is consolidated separately,
+  so more roles means more sleep-model requests. Keep the two
   budgets under your providers' free quotas; Groq's is a rolling 24 hours, so leave a margin.

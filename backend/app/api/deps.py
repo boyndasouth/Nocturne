@@ -17,6 +17,7 @@ from app.config import Settings
 from app.llm.client import LLMClient
 from app.llm.embeddings import Embedder
 from app.llm.tracing import Tracer
+from app.memory.apikeys import ApiKeyStore, is_api_key
 from app.memory.cycles import CycleStore
 from app.memory.retriever import HierarchicalRetriever
 from app.memory.roles import ROLE_ID_RE, Role, RoleStore
@@ -43,6 +44,7 @@ class Container:
     verifier: SupabaseVerifier | None = None  # set when AUTH_MODE=supabase
     usage: UsageStore | None = None
     guard: Guard | None = None
+    keys: ApiKeyStore | None = None  # set when AUTH_MODE=supabase
 
 
 def get_container(request: Request) -> Container:
@@ -72,14 +74,17 @@ async def authenticate(
     AUTH_MODE=supabase: a Supabase access token (Authorization: Bearer) selects the user's
     own memory. The service key (X-API-Key = API_KEY) is accepted only where an endpoint
     asks for it (the cron's POST /sleep/all). With DEMO_OWNER set, `X-Nocturne-Demo: 1` and
-    no token reads that memory, read-only.
+    no token reads that memory, read-only. An account API key (`nk_...`, as Bearer or
+    X-API-Key) acts for the account that made it.
     """
     s = container.settings
     if s.auth_mode == "none":
         expected = s.api_key
         if expected is not None and not _key_matches(x_api_key, expected.get_secret_value()):
             raise HTTPException(status.HTTP_401_UNAUTHORIZED, "invalid or missing X-API-Key")
-        principal = Principal(owner=LOCAL_OWNER)
+        principal = Principal(owner=LOCAL_OWNER, via="local")
+    elif bearer is not None and is_api_key(bearer.credentials):
+        principal = await _key_principal(container, bearer.credentials)
     elif bearer is not None and container.verifier is not None:
         try:
             principal = await container.verifier.verify(bearer.credentials)
@@ -88,7 +93,9 @@ async def authenticate(
                 status.HTTP_401_UNAUTHORIZED, str(exc), headers={"WWW-Authenticate": "Bearer"}
             ) from exc
     elif s.api_key is not None and _key_matches(x_api_key, s.api_key.get_secret_value()):
-        principal = Principal(owner="", service=True)
+        principal = Principal(owner="", service=True, via="service")
+    elif is_api_key(x_api_key):
+        principal = await _key_principal(container, x_api_key or "")
     elif x_nocturne_demo == "1" and s.demo_owner:
         principal = Principal(owner=s.demo_owner, read_only=True)
     else:
@@ -104,6 +111,17 @@ async def authenticate(
         set_owner(principal.owner)  # scopes every connection this request (and its tasks) use
     request.state.principal = principal
     return principal
+
+
+async def _key_principal(container: Container, key: str) -> Principal:
+    found = await container.keys.lookup(key) if container.keys is not None else None
+    if found is None:
+        raise HTTPException(
+            status.HTTP_401_UNAUTHORIZED,
+            "invalid or revoked API key",
+            headers={"WWW-Authenticate": "Bearer"},
+        )
+    return Principal(owner=found.owner_id, via="key", key_role=found.role_id)
 
 
 async def require_account(principal: Annotated[Principal, Depends(authenticate)]) -> Principal:
@@ -122,8 +140,13 @@ async def require_user(
 ) -> Principal:
     """A person's memory in one role: `X-Nocturne-Role` picks it (default 'default'). The
     role must exist and not be archived; every connection this request uses then sees only
-    that role's memory."""
-    role_id = (x_nocturne_role or "").strip() or DEFAULT_ROLE
+    that role's memory. An API key made for one role works only there, and picks it
+    without the header."""
+    role_id = (x_nocturne_role or "").strip() or principal.key_role or DEFAULT_ROLE
+    if principal.key_role is not None and role_id != principal.key_role:
+        raise HTTPException(
+            status.HTTP_403_FORBIDDEN, f"this API key only works in role {principal.key_role!r}"
+        )
     if not ROLE_ID_RE.match(role_id):
         raise HTTPException(status.HTTP_400_BAD_REQUEST, "invalid X-Nocturne-Role")
     set_role(role_id)  # set first: the lookup itself runs on a scoped connection
@@ -145,6 +168,13 @@ async def require_service(principal: Annotated[Principal, Depends(authenticate)]
     """Jobs across accounts. With accounts off, the local caller is the only account."""
     if not principal.service and principal.owner != LOCAL_OWNER:
         raise HTTPException(status.HTTP_403_FORBIDDEN, "needs the service key")
+    return principal
+
+
+async def require_session(principal: Annotated[Principal, Depends(require_account)]) -> Principal:
+    """Signed in as a person: managing API keys can't be done with an API key."""
+    if principal.via != "session" or principal.read_only:
+        raise HTTPException(status.HTTP_403_FORBIDDEN, "sign in to manage API keys")
     return principal
 
 

@@ -77,6 +77,8 @@ class NewNote(BaseModel):
     # Never archived. A note is also pinned when any of its source episodes is, so facts
     # drawn from a pinned seed document inherit it.
     pinned: bool = False
+    session_id: str | None = None  # the conversation a turn came from (/remember)
+    ext_key: str | None = None  # dedup key: a repeat with the same key is skipped
 
 
 class Candidate(BaseModel):
