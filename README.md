@@ -110,6 +110,42 @@ them into themes, forgets what has decayed, and audits its own decisions.
 | Responder sees current facts, plus the older facts they replaced, with dates | `backend/app/agents/responder.py` |
 | Roles: named configurations, each with its own memory (`X-Nocturne-Role` header, RLS on owner and role), instructions for the Responder, an extraction focus for the Extractor, a decay multiplier, and pinned seed documents (`POST /ingest` with `pinned: true`) the Forgetter never archives | `backend/app/api/roles.py`, `backend/app/memory/roles.py`, `migrations/008_roles.sql` |
 | Eval harness: LongMemEval + LoCoMo loaders, 4 systems, official LongMemEval judge rubrics, resumable runs, LLM response cache, CSV reports | `eval/` |
+| Memory layer for other agents: `POST /recall` (no LLM call), `/remember` (whole transcripts, repeats skipped), `/feedback`; account API keys | `backend/app/api/layer.py`, `backend/app/api/keys.py`, `migrations/009_memory_layer.sql` |
+| Python SDK (sync + async) with a runnable agent example | `sdk/python/` |
+
+## Roles and the memory layer
+
+**Roles** work like Claude Projects for memory. Each role is a separate memory space with:
+
+- **instructions** for the assistant (persona, tone, scope), added to the Responder's prompt;
+- an **extraction focus** for the sleep agent ("stated preferences as standalone facts",
+  "customer setup and resolutions"), added to the Extractor's prompt;
+- a **decay multiplier**: how long its new memories last unused before the Forgetter
+  archives them.
+
+Pick one with the `X-Nocturne-Role` header (or the switcher in the UI); without it, requests
+use `default`, the account's memory as it always was. Role text never reaches dedup,
+contradiction resolution or the Auditor, so a role changes what gets noticed and how answers
+sound, not how memory is merged or superseded. Documents ingested with `"pinned": true` (a
+role's knowledge base), and facts drawn from them, are never archived.
+
+**The memory layer** lets another agent keep its own model and use Nocturne only to remember.
+None of these calls an LLM; the sleep cycle consolidates remembered turns like `/chat` turns.
+
+```python
+from nocturne_client import Nocturne  # pip install -e sdk/python
+
+mem = Nocturne("https://your-backend.onrender.com", api_key="nk_...", role="support-bot")
+recalled = mem.recall(user_message)  # ranked memories + context block
+reply = my_llm(system=recalled.system_prompt("You are SupportBot."), user=user_message)
+mem.remember([("user", user_message), ("assistant", reply)], session_id=ticket_id)
+mem.feedback(recalled.ref_ids(reply))  # reinforce what the answer cited
+```
+
+`/remember` takes whole transcripts: one episode per exchange, system and tool turns skipped,
+and with a `session_id` exchanges already remembered are skipped, so a client can re-send the
+full history every time. Account API keys (`/keys`, or Settings in the UI) act for one account,
+optionally in one role. See [sdk/python/README.md](sdk/python/README.md).
 
 ## Setup (Windows, PowerShell)
 
