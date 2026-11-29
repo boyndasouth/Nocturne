@@ -91,8 +91,8 @@ def test_invalid_role_ids(bad):
 def test_space_scope_and_default_role():
     assert current_role() == "default"
     with space_scope("alice", "support"):
-        assert current_space() == ("alice", "support")
-    assert current_space() == ("local", "default")
+        assert current_space() == ("alice", "support", "")
+    assert current_space() == ("local", "default", "")
 
 
 def test_activity_clock_is_per_space():
@@ -102,8 +102,8 @@ def test_activity_clock_is_per_space():
     with space_scope("alice", "study"):
         clock.touch()
     now[0] = 200.0
-    assert clock.idle_seconds(("alice", "study")) == 40.0
-    assert clock.idle_seconds(("alice", "support")) == 100.0  # untouched: idle since start
+    assert clock.idle_seconds(("alice", "study", "")) == 40.0
+    assert clock.idle_seconds(("alice", "support", "")) == 100.0  # untouched: idle since start
 
 
 def test_forgetter_skips_pinned_notes():

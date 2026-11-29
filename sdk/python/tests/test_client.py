@@ -48,6 +48,15 @@ class Server:
             return httpx.Response(
                 200, json={"reinforced": len(json.loads(request.content)["used"])}
             )
+        if path == "/users" and request.method == "GET":
+            return httpx.Response(
+                200,
+                json={"users": [{"id": "u1", "notes": 3, "facts": 1, "pending": 2,
+                                 "created_at": "2026-01-10T09:00:00Z", "last_at": None}],
+                      "limit": 50},
+            )  # fmt: skip
+        if path.startswith("/users/") and request.method == "DELETE":
+            return httpx.Response(200, json={"id": path[7:], "deleted_notes": 4})
         if path.startswith("/roles/gone"):
             return httpx.Response(404, json={"detail": "role 'gone' not found"})
         if path == "/ingest":
@@ -82,6 +91,35 @@ def test_auth_and_role_headers(server):
     client(server, token="jwt").in_role("study").recall("hi")
     h = server.requests[-1].headers
     assert h["authorization"] == "Bearer jwt" and h["x-nocturne-role"] == "study"
+
+
+def test_end_user_header_and_helpers(server):
+    app = client(server, api_key="nk_abc", role="bot")
+    app.for_user("cust-42").recall("hi")
+    h = server.requests[-1].headers
+    assert h["x-nocturne-user"] == "cust-42" and h["x-nocturne-role"] == "bot"
+    app.for_user("cust-42").in_role("study").recall("hi")  # in_role keeps the end user
+    h = server.requests[-1].headers
+    assert h["x-nocturne-user"] == "cust-42" and h["x-nocturne-role"] == "study"
+    app.for_user("cust-42").for_user(None).recall("hi")  # back to the shared memory
+    assert "x-nocturne-user" not in server.requests[-1].headers
+
+    [u] = app.users()
+    assert (u.id, u.notes, u.facts, u.pending) == ("u1", 3, 1, 2)
+    assert u.created_at == datetime(2026, 1, 10, 9, tzinfo=UTC) and u.last_at is None
+    assert app.forget_user("u1") == 4
+    assert server.requests[-1].method == "DELETE"
+    assert str(server.requests[-1].url) == "https://mem.example/users/u1"
+
+
+async def test_async_end_user_helpers(server):
+    mem = AsyncNocturne(
+        "https://mem.example", http=httpx.AsyncClient(transport=httpx.MockTransport(server))
+    )
+    await mem.for_user("u1").recall("hi")
+    assert server.requests[-1].headers["x-nocturne-user"] == "u1"
+    assert [u.id for u in await mem.users()] == ["u1"]
+    assert await mem.forget_user("u1") == 4
 
 
 def test_recall_builds_a_system_prompt_and_finds_cited_ids(server):

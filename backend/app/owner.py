@@ -10,8 +10,14 @@ With accounts off, the same happens for the single account 'local'. Only the eva
 uses unscoped connections (MEMORY_ISOLATION=false).
 
 Each owner's memory is further split by role (migration 008): a second context variable,
-set from the X-Nocturne-Role header, tags every connection with `nocturne.role`. A memory
-"space" is the pair (owner, role); with no role set it is the owner's 'default' role.
+set from the X-Nocturne-Role header, tags every connection with `nocturne.role`, and each
+role's memory by end user (migration 010): a third, set from X-Nocturne-User, tags it with
+`nocturne.end_user`. A memory "space" is the triple (owner, role, end user); with no role
+set it is the owner's 'default' role, and with no end user ('') the role's shared memory.
+
+Retrieval for an end user also reads the role's shared memory: inside `shared_reads()`,
+connections set `nocturne.shared`, which the read-only policy `shared_read` checks. Only
+the retriever uses it, so nothing that writes (the sleep agent above all) sees shared rows.
 """
 
 from __future__ import annotations
@@ -25,12 +31,15 @@ from psycopg_pool import AsyncConnectionPool
 
 LOCAL_OWNER = "local"
 DEFAULT_ROLE = "default"
+SHARED = ""  # the end user of a role's shared memory (no X-Nocturne-User)
 APP_ROLE = "nocturne_app"  # the Postgres role, not a Nocturne role
 
 _owner: ContextVar[str | None] = ContextVar("nocturne_owner", default=None)
 _role: ContextVar[str | None] = ContextVar("nocturne_role", default=None)
+_end_user: ContextVar[str] = ContextVar("nocturne_end_user", default=SHARED)
+_shared: ContextVar[bool] = ContextVar("nocturne_shared", default=False)
 
-Space = tuple[str, str]  # (owner, role): one isolated memory
+Space = tuple[str, str, str]  # (owner, role, end user): one isolated memory
 
 
 class OwnerMissing(RuntimeError):
@@ -66,20 +75,43 @@ def set_role(role: str) -> None:
     _role.set(role)
 
 
+def current_end_user() -> str:
+    """The end user this code is acting for; '' (SHARED) for the role's shared memory."""
+    return _end_user.get()
+
+
+def set_end_user(end_user: str) -> None:
+    """For the request dependency, like set_owner."""
+    _end_user.set(end_user)
+
+
 def current_space() -> Space:
-    return (current_owner(), current_role())
+    return (current_owner(), current_role(), current_end_user())
 
 
 @contextmanager
-def space_scope(owner: str, role: str) -> Iterator[None]:
+def space_scope(owner: str, role: str, end_user: str = SHARED) -> Iterator[None]:
     """Act for one memory space (background jobs: the sleep trigger and the cron)."""
     owner_token = _owner.set(owner)
     role_token = _role.set(role)
+    user_token = _end_user.set(end_user)
     try:
         yield
     finally:
+        _end_user.reset(user_token)
         _role.reset(role_token)
         _owner.reset(owner_token)
+
+
+@contextmanager
+def shared_reads() -> Iterator[None]:
+    """Connections taken inside also see the role's shared memory (read only) when acting
+    for an end user. For retrieval only: never wrap code that writes or consolidates."""
+    token = _shared.set(True)
+    try:
+        yield
+    finally:
+        _shared.reset(token)
 
 
 class ScopedPool(AsyncConnectionPool):
@@ -110,9 +142,12 @@ class ScopedPool(AsyncConnectionPool):
                     raise OwnerMissing("no owner in context for a scoped connection")
                 await conn.execute(
                     "select set_config('role', %s, false), set_config('nocturne.owner', %s, false),"
-                    " set_config('nocturne.role', %s, false)",
-                    (APP_ROLE, owner, current_role()),
-                )
+                    " set_config('nocturne.role', %s, false),"
+                    " set_config('nocturne.end_user', %s, false),"
+                    " set_config('nocturne.shared', %s, false)",
+                    (APP_ROLE, owner, current_role(), current_end_user(),
+                     "on" if _shared.get() else "off"),
+                )  # fmt: skip
             yield conn
 
     @asynccontextmanager
@@ -127,6 +162,8 @@ class ScopedPool(AsyncConnectionPool):
                 await conn.execute(
                     "select set_config('role', 'none', false),"
                     " set_config('nocturne.owner', '', false),"
-                    " set_config('nocturne.role', '', false)"
+                    " set_config('nocturne.role', '', false),"
+                    " set_config('nocturne.end_user', '', false),"
+                    " set_config('nocturne.shared', 'off', false)"
                 )
             yield conn

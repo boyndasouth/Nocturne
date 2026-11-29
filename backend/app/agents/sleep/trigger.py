@@ -38,7 +38,7 @@ def should_sleep(pending: int, idle_seconds: float, p: TriggerPolicy) -> bool:
 
 
 class ActivityClock:
-    """Last time each memory space (owner, role) was used. Updated by /chat and /ingest.
+    """Last time each memory space (owner, role, end user) was used. Updated by /chat and /ingest.
     A space this process hasn't seen counts as idle since it started."""
 
     def __init__(self, clock: Callable[[], float] = time.monotonic) -> None:
@@ -85,7 +85,7 @@ class IdleTrigger:
             self._task = None
 
     async def tick(self) -> bool:
-        """One check across every memory space (owner, role) with waiting turns, one cycle
+        """One check across every memory space (owner, role, end user) with waiting turns, one cycle
         at a time. Returns True if a cycle ran (successfully or not). Nothing runs once
         today's sleep budget is spent."""
         if self._guard is not None and await self._guard.sleep_spent():

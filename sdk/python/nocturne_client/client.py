@@ -3,6 +3,7 @@
 from nocturne_client import Nocturne
 
 mem = Nocturne("https://your-nocturne.onrender.com", api_key="nk_...", role="support-bot")
+mem = mem.for_user(customer_id)  # an app with many users: each one's own memory
 r = mem.recall(user_message)
 reply = my_llm(system=r.system_prompt("You are SupportBot."), user=user_message)
 mem.remember([("user", user_message), ("assistant", reply)], session_id=conversation_id)
@@ -16,7 +17,7 @@ from typing import Any
 
 import httpx
 
-from nocturne_client.types import Recall, Remembered, Role, TurnLike, to_turn_json
+from nocturne_client.types import EndUser, Recall, Remembered, Role, TurnLike, to_turn_json
 
 DEFAULT_TIMEOUT = 30.0
 
@@ -67,14 +68,18 @@ class _Base:
         api_key: str | None = None,
         token: str | None = None,
         role: str | None = None,
+        user: str | None = None,
     ) -> None:
         """`api_key`: an account key (nk_...) or, for a server with accounts off, its
         API_KEY. `token`: a Supabase access token instead. `role`: the memory space to use
-        (X-Nocturne-Role); None is the account's default role."""
+        (X-Nocturne-Role); None is the account's default role. `user`: an end user of your
+        app (X-Nocturne-User), whose own memory to use inside the role; recall also reads
+        the role's shared memory. None is the role's shared memory itself."""
         self.base_url = base_url.rstrip("/")
         self._api_key = api_key
         self._token = token
         self.role = role
+        self.user = user
 
     def _headers(self) -> dict[str, str]:
         h: dict[str, str] = {}
@@ -86,6 +91,8 @@ class _Base:
             h["X-API-Key"] = self._api_key
         if self.role:
             h["X-Nocturne-Role"] = self.role
+        if self.user:
+            h["X-Nocturne-User"] = self.user
         return h
 
     @staticmethod
@@ -127,10 +134,11 @@ class Nocturne(_Base):
         api_key: str | None = None,
         token: str | None = None,
         role: str | None = None,
+        user: str | None = None,
         timeout: float = DEFAULT_TIMEOUT,
         http: httpx.Client | None = None,
     ) -> None:
-        super().__init__(base_url, api_key=api_key, token=token, role=role)
+        super().__init__(base_url, api_key=api_key, token=token, role=role, user=user)
         self._http = http or httpx.Client(timeout=timeout)
         self._owns_http = http is None
 
@@ -145,11 +153,19 @@ class Nocturne(_Base):
         self.close()
 
     def in_role(self, role: str | None) -> Nocturne:
-        """The same connection, acting in another memory space."""
-        other = Nocturne(
-            self.base_url, api_key=self._api_key, token=self._token, role=role, http=self._http
-        )
-        return other
+        """The same connection, acting in another role (for the same end user, if any)."""
+        return self._copy(role=role, user=self.user)
+
+    def for_user(self, user: str | None) -> Nocturne:
+        """The same connection, acting for one end user of your app (None: the role's
+        shared memory). Cheap: make one per request."""
+        return self._copy(role=self.role, user=user)
+
+    def _copy(self, *, role: str | None, user: str | None) -> Nocturne:
+        return Nocturne(
+            self.base_url, api_key=self._api_key, token=self._token, role=role, user=user,
+            http=self._http,
+        )  # fmt: skip
 
     def _request(self, method: str, path: str, **kw: Any) -> Any:
         resp = self._http.request(method, self.base_url + path, headers=self._headers(), **kw)
@@ -247,6 +263,17 @@ class Nocturne(_Base):
     def archive_role(self, role_id: str) -> Role:
         return Role.from_json(self._request("POST", f"/roles/{role_id}/archive"))
 
+    # --- end users --------------------------------------------------------------------------
+
+    def users(self) -> list[EndUser]:
+        """The role's end users, most recently active first."""
+        return [EndUser.from_json(u) for u in self._request("GET", "/users")["users"]]
+
+    def forget_user(self, user: str) -> int:
+        """Permanently delete an end user's memory in this role (e.g. when they delete
+        their account in your app). Returns the number of notes deleted; can't be undone."""
+        return int(self._request("DELETE", f"/users/{user}")["deleted_notes"])
+
 
 class AsyncNocturne(_Base):
     """Asynchronous client, same methods as Nocturne (the memory layer ones)."""
@@ -258,10 +285,11 @@ class AsyncNocturne(_Base):
         api_key: str | None = None,
         token: str | None = None,
         role: str | None = None,
+        user: str | None = None,
         timeout: float = DEFAULT_TIMEOUT,
         http: httpx.AsyncClient | None = None,
     ) -> None:
-        super().__init__(base_url, api_key=api_key, token=token, role=role)
+        super().__init__(base_url, api_key=api_key, token=token, role=role, user=user)
         self._http = http or httpx.AsyncClient(timeout=timeout)
         self._owns_http = http is None
 
@@ -276,9 +304,16 @@ class AsyncNocturne(_Base):
         await self.aclose()
 
     def in_role(self, role: str | None) -> AsyncNocturne:
+        return self._copy(role=role, user=self.user)
+
+    def for_user(self, user: str | None) -> AsyncNocturne:
+        return self._copy(role=self.role, user=user)
+
+    def _copy(self, *, role: str | None, user: str | None) -> AsyncNocturne:
         return AsyncNocturne(
-            self.base_url, api_key=self._api_key, token=self._token, role=role, http=self._http
-        )
+            self.base_url, api_key=self._api_key, token=self._token, role=role, user=user,
+            http=self._http,
+        )  # fmt: skip
 
     async def _request(self, method: str, path: str, **kw: Any) -> Any:
         resp = await self._http.request(method, self.base_url + path, headers=self._headers(), **kw)
@@ -332,3 +367,9 @@ class AsyncNocturne(_Base):
             {"text": text, "source": source, "occurred_at": _iso(occurred_at), "pinned": pinned}
         )
         return list((await self._request("POST", "/ingest", json=body))["episode_ids"])
+
+    async def users(self) -> list[EndUser]:
+        return [EndUser.from_json(u) for u in (await self._request("GET", "/users"))["users"]]
+
+    async def forget_user(self, user: str) -> int:
+        return int((await self._request("DELETE", f"/users/{user}"))["deleted_notes"])

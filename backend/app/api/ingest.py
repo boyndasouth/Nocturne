@@ -5,7 +5,7 @@ from uuid import UUID
 from fastapi import APIRouter, Depends
 from pydantic import AwareDatetime, BaseModel, Field
 
-from app.api.deps import ContainerDep, require_user
+from app.api.deps import ContainerDep, register_end_user, require_user
 
 router = APIRouter(tags=["ingest"], dependencies=[Depends(require_user)])
 
@@ -26,7 +26,7 @@ class IngestResponse(BaseModel):
     episode_ids: list[UUID]
 
 
-@router.post("/ingest", response_model=IngestResponse)
+@router.post("/ingest", response_model=IngestResponse, dependencies=[Depends(register_end_user)])
 async def ingest(req: IngestRequest, c: ContainerDep) -> IngestResponse:
     c.activity.touch()
     notes = await c.writer.write_document(

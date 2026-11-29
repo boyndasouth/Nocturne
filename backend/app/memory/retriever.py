@@ -45,6 +45,7 @@ from app.memory.models import Candidate, LinkType, ScoredNote, Status, Tier
 from app.memory.scoring import ScoreWeights, rank_candidates
 from app.memory.store import MemoryStore
 from app.memory.temporal import TimeWindow, parse_time_window
+from app.owner import shared_reads
 
 EXPANSION_LINKS = (
     LinkType.RELATED,
@@ -270,11 +271,17 @@ class HierarchicalRetriever:
     ) -> list[ScoredNote]:
         """`now` drives recency scoring and resolves relative time phrases. `as_of`, used
         only for simulated time in benchmark replay, hides notes recorded later. Live mode
-        leaves it None so app/DB clock skew can't hide a note that was just written."""
+        leaves it None so app/DB clock skew can't hide a note that was just written.
+
+        Acting for an end user, this also searches the role's shared memory (read only),
+        so what's ranked is their own notes and the shared ones together."""
         cfg = self._cfg
         k = top_k or cfg.top_k
         now = now or datetime.now(UTC)
-        with self._tracer.observe("retrieve", as_type="retriever", input={"query": query}) as obs:
+        with (
+            shared_reads(),  # an end user's memory plus the role's shared memory
+            self._tracer.observe("retrieve", as_type="retriever", input={"query": query}) as obs,
+        ):
             window = parse_time_window(query, now) if cfg.temporal else None
             self.last_window = window
             text = without_time_phrase(query, window) if cfg.strip_time_phrase else query

@@ -111,6 +111,7 @@ them into themes, forgets what has decayed, and audits its own decisions.
 | Roles: named configurations, each with its own memory (`X-Nocturne-Role` header, RLS on owner and role), instructions for the Responder, an extraction focus for the Extractor, a decay multiplier, and pinned seed documents (`POST /ingest` with `pinned: true`) the Forgetter never archives | `backend/app/api/roles.py`, `backend/app/memory/roles.py`, `migrations/008_roles.sql` |
 | Eval harness: LongMemEval + LoCoMo loaders, 4 systems, official LongMemEval judge rubrics, resumable runs, LLM response cache, CSV reports | `eval/` |
 | Memory layer for other agents: `POST /recall` (no LLM call), `/remember` (whole transcripts, repeats skipped), `/feedback`; account API keys | `backend/app/api/layer.py`, `backend/app/api/keys.py`, `migrations/009_memory_layer.sql` |
+| End users: memory per end user inside a role (`X-Nocturne-User`, RLS on owner, role and end user), recall that also reads the role's shared memory (read only), a per-account cap, and `DELETE /users/{id}` to erase one | `backend/app/api/users.py`, `backend/app/memory/end_users.py`, `migrations/010_end_users.sql` |
 | Python SDK (sync + async) with a runnable agent example | `sdk/python/` |
 
 ## Roles and the memory layer
@@ -146,6 +147,17 @@ mem.feedback(recalled.ref_ids(reply))  # reinforce what the answer cited
 and with a `session_id` exchanges already remembered are skipped, so a client can re-send the
 full history every time. Account API keys (`/keys`, or Settings in the UI) act for one account,
 optionally in one role. See [sdk/python/README.md](sdk/python/README.md).
+
+**End users.** An app with many users keeps one account API key and names the person in
+`X-Nocturne-User` (`mem.for_user(customer_id)` in the SDK). Each end user gets their own
+memory inside the role, kept apart by row-level security. Without the header, a request acts
+on the role's **shared memory**: ingest product docs or a knowledge base there once, and every
+end user's recall reads it next to their own memory. Shared memory is read only from an end
+user's space: their sleep cycles never merge, supersede or archive it. An account may have
+`MAX_END_USERS` (default 50) across its roles. `GET /users` lists a role's end users and
+`DELETE /users/{id}` permanently erases one (the only hard delete in Nocturne, for an app's
+user deleting their account). The UI's end-user picker opens any of them in the explorer.
+The header is trusted from whoever holds the key, so keep account keys on your server.
 
 ## Setup (Windows, PowerShell)
 

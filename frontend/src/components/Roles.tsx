@@ -232,9 +232,10 @@ export function RoleEditor(props: {
   );
 }
 
-/** Ingest a document into the current role's memory, optionally pinned (never forgotten). */
+/** Ingest a document into the current role's shared memory (every end user's recall reads
+ * it), optionally pinned (never forgotten). */
 function AddDocument() {
-  const { api, conn, bump } = useApp();
+  const { roleApi: api, conn, bump } = useApp();
   const [text, setText] = useState("");
   const [source, setSource] = useState("");
   const [pinned, setPinned] = useState(true);

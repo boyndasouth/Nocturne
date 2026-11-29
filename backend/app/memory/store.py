@@ -24,6 +24,7 @@ from app.memory.models import (
     Tier,
     VersionRecord,
 )
+from app.owner import shared_reads
 
 _COLUMNS = (
     "id", "tier", "content", "keywords", "strength", "access_count", "last_accessed",
@@ -188,7 +189,8 @@ class MemoryStore:
                     %s or exists (select 1 from memory_notes e
                                   where e.id = any(%s::uuid[]) and e.pinned),
                     %s, %s)
-            on conflict (owner_id, role_id, ext_key) where ext_key is not null do nothing
+            on conflict (owner_id, role_id, end_user_id, ext_key) where ext_key is not null
+                do nothing
             returning {NOTE_COLUMNS}
             """,
             (
@@ -549,18 +551,20 @@ class MemoryStore:
             rows = await cur.fetchall()
         return [_note(r) for r in rows]
 
-    async def pending_by_space(self) -> dict[tuple[str, str], int]:
-        """Unconsolidated turns per memory space (owner, role), across every account (for
-        the sleep trigger and the cron). Uses an unscoped connection; nothing else should."""
+    async def pending_by_space(self) -> dict[tuple[str, str, str], int]:
+        """Unconsolidated turns per memory space (owner, role, end user), across every
+        account (for the sleep trigger and the cron). Uses an unscoped connection; nothing
+        else should."""
         admin = getattr(self._pool, "admin_connection", self._pool.connection)
         async with admin() as conn:
             cur = await conn.execute(
-                "select owner_id, role_id, count(*) as n from memory_notes"
+                "select owner_id, role_id, end_user_id, count(*) as n from memory_notes"
                 " where tier = 'episode' and consolidated_in is null and status = 'active'"
-                " group by owner_id, role_id order by owner_id, role_id"
+                " group by owner_id, role_id, end_user_id"
+                " order by owner_id, role_id, end_user_id"
             )
             rows = await cur.fetchall()
-        return {(r["owner_id"], r["role_id"]): int(r["n"]) for r in rows}
+        return {(r["owner_id"], r["role_id"], r["end_user_id"]): int(r["n"]) for r in rows}
 
     async def count_pending_episodes(self) -> int:
         async with self._pool.connection() as conn:
@@ -649,28 +653,30 @@ class MemoryStore:
     async def superseded_history(
         self, note_ids: Sequence[UUID], *, depth: int = 3
     ) -> dict[UUID, list[MemoryNote]]:
-        """For each note, the chain of notes it superseded (newest first), up to `depth`."""
+        """For each note, the chain of notes it superseded (newest first), up to `depth`.
+        Read only, for answers: it also sees the role's shared memory, as retrieval does."""
         ids = list(dict.fromkeys(note_ids))
         if not ids:
             return {}
-        async with self._pool.connection() as conn:
-            cur = await conn.execute(
-                f"""
-                with recursive chain(root, id, depth) as (
-                    select l.src_id, l.dst_id, 1 from memory_links l
-                    where l.src_id = any(%(ids)s) and l.link_type = 'supersedes'
-                    union all
-                    select c.root, l.dst_id, c.depth + 1 from chain c
-                    join memory_links l on l.src_id = c.id and l.link_type = 'supersedes'
-                    where c.depth < %(depth)s
+        with shared_reads():
+            async with self._pool.connection() as conn:
+                cur = await conn.execute(
+                    f"""
+                    with recursive chain(root, id, depth) as (
+                        select l.src_id, l.dst_id, 1 from memory_links l
+                        where l.src_id = any(%(ids)s) and l.link_type = 'supersedes'
+                        union all
+                        select c.root, l.dst_id, c.depth + 1 from chain c
+                        join memory_links l on l.src_id = c.id and l.link_type = 'supersedes'
+                        where c.depth < %(depth)s
+                    )
+                    select c.root, c.depth, {_N_COLUMNS}
+                    from chain c join memory_notes n on n.id = c.id
+                    order by c.root, c.depth, n.valid_from desc
+                    """,
+                    {"ids": ids, "depth": depth},
                 )
-                select c.root, c.depth, {_N_COLUMNS}
-                from chain c join memory_notes n on n.id = c.id
-                order by c.root, c.depth, n.valid_from desc
-                """,
-                {"ids": ids, "depth": depth},
-            )
-            rows = await cur.fetchall()
+                rows = await cur.fetchall()
         history: dict[UUID, list[MemoryNote]] = {}
         seen: set[tuple[UUID, UUID]] = set()
         for r in rows:

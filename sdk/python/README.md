@@ -41,7 +41,28 @@ themes built. Your agent adds no LLM calls to its answer path; `recall` is one H
   `archive_role(id)`, and `in_role(id)` for a client acting in another memory space. Each
   role's memory is separate.
 
-`AsyncNocturne` has the same memory-layer methods, awaitable.
+- **End users**: `for_user(id)` for a client acting for one end user of your app
+  (`X-Nocturne-User`). Each one has their own memory inside the role, and their recall also
+  reads the role's shared memory (what you remember or ingest with no end user), read only.
+  `users()` lists the role's end users; `forget_user(id)` permanently erases one (when they
+  delete their account in your app). An account may have `MAX_END_USERS` (default 50).
+
+```python
+app = Nocturne(url, api_key="nk_...", role="support-bot")
+app.ingest(product_manual, pinned=True)  # shared: every customer's recall sees it
+
+
+def handle(customer_id: str, ticket_id: str, message: str) -> str:
+    mem = app.for_user(customer_id)  # cheap: one per request
+    recalled = mem.recall(message)
+    reply = my_llm(system=recalled.system_prompt("You are SupportBot."), user=message)
+    mem.remember([("user", message), ("assistant", reply)], session_id=ticket_id)
+    return reply
+```
+
+Keep the account key on your server: whoever holds it can name any end user.
+
+`AsyncNocturne` has the same memory-layer and end-user methods, awaitable.
 
 ## Credentials
 
