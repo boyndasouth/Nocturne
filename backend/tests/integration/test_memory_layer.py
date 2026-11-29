@@ -240,9 +240,14 @@ def test_remembered_exchanges_have_a_daily_limit_per_account(accounts):
     assert (len(body["episode_ids"]), body["remembered_left"]) == (2, 1)
     again = remember(accounts, {"session_id": "s", "turns": three}, headers=auth(ALICE))
     assert again["remembered_left"] == 1  # repeats don't count
+    two = turns(("user", "e"), ("assistant", "ok"), ("user", "f"))
+    r = accounts.post("/remember", json={"turns": two}, headers=auth(ALICE))
+    assert r.status_code == 429 and "2 new exchanges" in r.json()["detail"]  # all or nothing
     remember(accounts, {"turns": turns(("user", "e"))}, headers=auth(ALICE))
     r = accounts.post("/remember", json={"turns": turns(("user", "f"))}, headers=auth(ALICE))
     assert r.status_code == 429
+    episodes = accounts.get("/memory/notes", params={"tier": "episode"}, headers=auth(ALICE))
+    assert episodes.json()["total"] == 3
     assert remember(accounts, {"turns": turns(("user", "f"))}, headers=auth(BOB))["episode_ids"]
 
 

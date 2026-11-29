@@ -136,6 +136,15 @@ def group_turns(turns: Sequence[Turn], *, now: datetime, session_id: str | None)
     return Grouped(episodes=episodes, skipped=skipped)
 
 
+class TooManyNew(Exception):
+    """More new exchanges than the caller may still write (nothing was written)."""
+
+    def __init__(self, new: int, allowed: int) -> None:
+        super().__init__(f"{new} new exchanges, {allowed} allowed")
+        self.new = new
+        self.allowed = allowed
+
+
 @dataclass(frozen=True)
 class TranscriptResult:
     written: list[MemoryNote]
@@ -169,11 +178,19 @@ class EpisodeWriter:
         return note
 
     async def write_transcript(
-        self, turns: Sequence[Turn], *, session_id: str | None, now: datetime
+        self,
+        turns: Sequence[Turn],
+        *,
+        session_id: str | None,
+        now: datetime,
+        max_new: int | None = None,
     ) -> TranscriptResult:
         """A conversation from another agent (POST /remember), as episodes the sleep agent
         consolidates like /chat turns. With a session id, episodes already written for that
-        session are skipped, so clients can send the whole transcript every time."""
+        session are skipped, so clients can send the whole transcript every time.
+
+        Raises TooManyNew, before embedding or writing anything, if there are more new
+        exchanges than `max_new` (the account's daily allowance)."""
         grouped = group_turns(turns, now=now, session_id=session_id)
         drafts = grouped.episodes
         known = await self._store.existing_ext_keys(
@@ -187,6 +204,8 @@ class EpisodeWriter:
             if d.ext_key is not None:
                 fresh[d.ext_key] = d
             new.append(d)
+        if max_new is not None and len(new) > max_new:
+            raise TooManyNew(len(new), max_new)
         vecs = await aembed_documents(self._embedder, [d.content for d in new]) if new else []
         written = await self._store.insert_new_episodes(
             [

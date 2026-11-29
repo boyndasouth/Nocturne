@@ -22,7 +22,7 @@ from uuid import UUID
 from fastapi import APIRouter, Depends, HTTPException, status
 from pydantic import AwareDatetime, BaseModel, Field, field_validator
 
-from app.agents.episode_writer import Turn, TurnRole
+from app.agents.episode_writer import TooManyNew, Turn, TurnRole
 from app.agents.responder import build_memory_context
 from app.api.deps import ContainerDep, RoleDep, require_user
 from app.llm.prompts import MEMORY_CONTEXT_GUIDE
@@ -175,18 +175,21 @@ async def remember(req: RememberRequest, c: ContainerDep) -> RememberResponse:
     for t in req.turns:
         if t.occurred_at is not None and t.occurred_at > now + FUTURE_SKEW:
             raise HTTPException(422, "occurred_at is in the future")
-    if c.guard is not None and await c.guard.turns_left() == 0:
+    allowed = await c.guard.turns_left() if c.guard is not None else None
+    c.activity.touch()
+    try:
+        result = await c.writer.write_transcript(
+            [Turn(role=t.role, content=t.content, occurred_at=t.occurred_at) for t in req.turns],
+            session_id=req.session_id,
+            now=now,
+            max_new=allowed,
+        )
+    except TooManyNew as exc:
         raise HTTPException(
             status.HTTP_429_TOO_MANY_REQUESTS,
-            f"this account has remembered today's {c.guard.limits.turns_per_day} exchanges "
-            "(the limit resets at midnight UTC)",
-        )
-    c.activity.touch()
-    result = await c.writer.write_transcript(
-        [Turn(role=t.role, content=t.content, occurred_at=t.occurred_at) for t in req.turns],
-        session_id=req.session_id,
-        now=now,
-    )
+            f"this request has {exc.new} new exchanges but the account can remember "
+            f"{exc.allowed} more today (the limit resets at midnight UTC). Nothing was kept",
+        ) from exc
     left: int | None = None
     if c.usage is not None and result.written:
         await c.usage.add_account(turns=len(result.written))  # only new exchanges count
