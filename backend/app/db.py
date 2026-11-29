@@ -105,12 +105,20 @@ async def verify_schema(database_url: str, expected_dim: int) -> None:
             raise SchemaError(
                 "The database is missing migration 006 (accounts). Run `python -m scripts.migrate`."
             )
-        roles = await (
-            await conn.execute("select to_regclass('roles') is not null as ok")
+        layer = await (
+            await conn.execute(
+                "select to_regclass('roles') is not null as roles,"
+                " to_regclass('api_keys') is not null as keys"
+            )
         ).fetchone()
-        if roles is None or not roles["ok"]:
+        if layer is None or not layer["roles"]:
             raise SchemaError(
                 "The database is missing migration 008 (roles). Run `python -m scripts.migrate`."
+            )
+        if not layer["keys"]:
+            raise SchemaError(
+                "The database is missing migration 009 (memory layer). "
+                "Run `python -m scripts.migrate`."
             )
         if row["dim"] != expected_dim:
             raise SchemaError(

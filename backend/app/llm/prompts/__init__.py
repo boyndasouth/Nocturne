@@ -59,6 +59,21 @@ suggestions beat a list that covers everything in memory. If no memory is about 
 asked, say so briefly and give general advice."""
 
 
+# For agents using Nocturne as a memory layer (POST /recall): how to read the context block
+# build_memory_context produces, to put in their own system prompt.
+MEMORY_CONTEXT_GUIDE = """\
+You have long-term memory about the user. Memories are given in <memories>, each with a \
+reference like [M3], and are of three kinds:
+- THEME: a summary of several related facts, for the big picture.
+- FACT: a consolidated statement with the period it has been true for. Facts are the most \
+reliable memories. A fact with an end date, and lines marked "previously", are older facts \
+that a newer one replaced; use them for questions about the past or about what changed.
+- Conversation turns and ingested notes: raw records, with the time they happened.
+For questions about the user, answer from the memories, and say so when they don't contain \
+the answer instead of guessing. If memories conflict, prefer the current FACT, then the more \
+recent record."""
+
+
 # --- Roles (migration 008) --------------------------------------------------------------
 # A role's text goes in a delimited block AFTER the core rules, labelled as subordinate to
 # them: it may set persona, tone and focus, never override how memory is used or kept.

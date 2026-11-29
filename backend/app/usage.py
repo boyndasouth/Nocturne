@@ -30,6 +30,7 @@ def today() -> date:
 class Limits:
     chats_per_day: int | None = None  # per account; None = unlimited
     sleeps_per_day: int | None = None  # per account, manual sleeps only
+    turns_per_day: int | None = None  # per account, conversation turns sent to /remember
     answer_tokens_per_day: int | None = None  # across everyone
     sleep_requests_per_day: int | None = None  # across everyone
 
@@ -38,6 +39,7 @@ class Limits:
 class AccountUsage:
     chats: int
     sleeps: int
+    turns: int = 0
 
 
 @dataclass(frozen=True)
@@ -54,21 +56,24 @@ class UsageStore:
         """The current owner's usage (row-level security picks the owner)."""
         async with self._pool.connection() as conn:
             cur = await conn.execute(
-                "select chats, sleeps from usage_daily where day = %s", (day or today(),)
+                "select chats, sleeps, turns from usage_daily where day = %s", (day or today(),)
             )
             row = await cur.fetchone()
-        return AccountUsage(row["chats"], row["sleeps"]) if row else AccountUsage(0, 0)
+        return (
+            AccountUsage(row["chats"], row["sleeps"], row["turns"]) if row else AccountUsage(0, 0)
+        )
 
-    async def add_account(self, *, chats: int = 0, sleeps: int = 0) -> None:
+    async def add_account(self, *, chats: int = 0, sleeps: int = 0, turns: int = 0) -> None:
         async with self._pool.connection() as conn:
             await conn.execute(
                 """
-                insert into usage_daily (day, chats, sleeps) values (%s, %s, %s)
+                insert into usage_daily (day, chats, sleeps, turns) values (%s, %s, %s, %s)
                 on conflict (owner_id, day) do update
                     set chats = usage_daily.chats + excluded.chats,
-                        sleeps = usage_daily.sleeps + excluded.sleeps
+                        sleeps = usage_daily.sleeps + excluded.sleeps,
+                        turns = usage_daily.turns + excluded.turns
                 """,
-                (today(), chats, sleeps),
+                (today(), chats, sleeps, turns),
             )
 
     def _shared(self):  # type: ignore[no-untyped-def]
@@ -122,6 +127,12 @@ class Guard:
         if not self.per_account or cap is None:
             return None
         return max(0, cap - (await self.usage.account()).chats)
+
+    async def turns_left(self) -> int | None:
+        cap = self.limits.turns_per_day
+        if not self.per_account or cap is None:
+            return None
+        return max(0, cap - (await self.usage.account()).turns)
 
     async def sleeps_left(self) -> int | None:
         cap = self.limits.sleeps_per_day

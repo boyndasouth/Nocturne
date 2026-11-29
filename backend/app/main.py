@@ -27,7 +27,7 @@ from app.agents.sleep.runner import (
     postgres_checkpointer,
 )
 from app.agents.sleep.trigger import ActivityClock, IdleTrigger, TriggerPolicy
-from app.api import account, chat, health, ingest, memory, roles, sleep
+from app.api import account, chat, health, ingest, keys, layer, memory, roles, sleep
 from app.api.deps import Container
 from app.auth import SupabaseVerifier
 from app.config import Settings, get_settings
@@ -37,6 +37,7 @@ from app.llm.client import LLMClient
 from app.llm.embeddings import Embedder, build_embedder
 from app.llm.providers import ConfigError, build_online_client, build_sleep_client
 from app.llm.tracing import Tracer, build_tracer
+from app.memory.apikeys import ApiKeyStore
 from app.memory.cycles import CycleStore
 from app.memory.retriever import HierarchicalRetriever
 from app.memory.roles import RoleStore
@@ -107,6 +108,7 @@ def create_app(
             Limits(
                 chats_per_day=settings.limit_chats_per_day or None,
                 sleeps_per_day=settings.limit_sleeps_per_day or None,
+                turns_per_day=settings.limit_turns_per_day or None,
                 answer_tokens_per_day=settings.answer_tokens_per_day or None,
                 sleep_requests_per_day=settings.sleep_requests_per_day or None,
             ),
@@ -178,6 +180,9 @@ def create_app(
             verifier=verifier if settings.auth_mode == "supabase" else None,
             usage=usage,
             guard=guard,
+            keys=ApiKeyStore(pool, max_keys=settings.max_api_keys)
+            if settings.auth_mode == "supabase"
+            else None,
         )
 
         warmup = getattr(embedder_, "warmup", None)
@@ -212,6 +217,8 @@ def create_app(
     app.include_router(memory.router)
     app.include_router(account.router)
     app.include_router(roles.router)
+    app.include_router(layer.router)
+    app.include_router(keys.router)
     origins = [o.strip().rstrip("/") for o in settings.cors_origins.split(",") if o.strip()]
     if origins:
         app.add_middleware(
