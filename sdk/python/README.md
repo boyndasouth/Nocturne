@@ -51,6 +51,7 @@ themes built. Your agent adds no LLM calls to its answer path; `recall` is one H
 app = Nocturne(url, api_key="nk_...", role="support-bot")
 app.ingest(product_manual, pinned=True)  # shared: every customer's recall sees it
 
+
 def handle(customer_id: str, ticket_id: str, message: str) -> str:
     mem = app.for_user(customer_id)  # cheap: one per request
     recalled = mem.recall(message)
