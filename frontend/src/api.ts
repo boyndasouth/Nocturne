@@ -218,6 +218,22 @@ export type RoleFields = Pick<Role, "name" | "instructions" | "extraction_focus"
 
 export const DEFAULT_ROLE = "default";
 
+/** An account API key, for the user's own agents (POST /recall, /remember). */
+export interface ApiKey {
+  id: string;
+  name: string;
+  role_id: string | null;
+  prefix: string;
+  created_at: string;
+  last_used_at: string | null;
+  revoked: boolean;
+}
+
+export interface ApiKeyCreated extends ApiKey {
+  /** The key itself: shown once. */
+  key: string;
+}
+
 // --- connection settings ------------------------------------------------------------------
 
 const KEY = "nocturne.connection";
@@ -344,6 +360,13 @@ export function client(conn: Connection, onUnauthorized?: () => void, role: stri
     updateRole: (id: string, fields: Partial<RoleFields>) =>
       request<Role>(`/roles/${id}`, { method: "PATCH", body: JSON.stringify(fields) }),
     archiveRole: (id: string) => request<Role>(`/roles/${id}/archive`, { method: "POST" }),
+    keys: () => request<ApiKey[]>("/keys"),
+    createKey: (name: string, roleId: string | null) =>
+      request<ApiKeyCreated>("/keys", {
+        method: "POST",
+        body: JSON.stringify({ name, role_id: roleId }),
+      }),
+    revokeKey: (id: string) => request<ApiKey>(`/keys/${id}/revoke`, { method: "POST" }),
   };
 }
 

@@ -3,6 +3,7 @@ import { authEnabled, demoActive, setDemo, supabase, type Session } from "./auth
 import { SignIn } from "./components/SignIn";
 import { ApiError, client, DEFAULT_ROLE, loadConnection, saveConnection, type Connection } from "./api";
 import { Ctx, plural, store, stored, useHashRoute, useLoad } from "./lib";
+import { Keys } from "./components/Keys";
 import { Settings } from "./components/Settings";
 import { RoleEditor, RoleSwitcher } from "./components/Roles";
 import { Chat } from "./views/Chat";
@@ -228,7 +229,11 @@ function Workspace({ email, demo = false }: { email: string | null; demo?: boole
             store("nocturne.dev", d ? "1" : "0");
             setSettingsOpen(false);
           }}
-        />
+        >
+          {authEnabled && !readOnly && roles.data && (
+            <Keys api={account} conn={conn} roles={roles.data} />
+          )}
+        </Settings>
       )}
     </Ctx.Provider>
   );

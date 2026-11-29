@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, type ReactNode } from "react";
 import type { Connection } from "../api";
 import { authEnabled } from "../auth";
 
@@ -7,6 +7,8 @@ export function Settings(props: {
   dev: boolean;
   onSave: (c: Connection, dev: boolean) => void;
   onClose: () => void;
+  /** More sections below the form (API keys). */
+  children?: ReactNode;
 }) {
   const [url, setUrl] = useState(props.value.url);
   const [apiKey, setApiKey] = useState(props.value.apiKey);
@@ -69,6 +71,7 @@ export function Settings(props: {
           </button>
         </div>
       </form>
+      {props.children}
     </dialog>
   );
 }
