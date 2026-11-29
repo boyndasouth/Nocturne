@@ -1,0 +1,2 @@
+system,dataset,split,conversation_id,question_id,category,question_type,abstention,question,gold,answer,correct,rubric,judge_raw,retrieval_ms,retrieved,retrieved_via,context_chars,answer_tokens,judge_tokens,status,error
+nocturne,longmemeval-s,dev,3a704032,3a704032,multi-session,multi-session,False,How many plants did I acquire in the last month?,3,You acquired one plant in the last month – the snake plant you received from your sister [M8].,False,default,no,140.61,20,episode/search:5 fact/search:13 theme:2,11859,3427,240,ok,

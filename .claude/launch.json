@@ -1,0 +1,29 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "frontend",
+      "runtimeExecutable": "npm",
+      "runtimeArgs": ["--prefix", "frontend", "run", "dev", "--", "--port", "5173", "--strictPort"],
+      "port": 5173
+    },
+    {
+      "name": "backend",
+      "runtimeExecutable": "powershell",
+      "runtimeArgs": ["-NoProfile", "-Command", "cd backend; $env:SLEEP_AUTO='false'; & $HOME\\.venvs\\nocturne\\Scripts\\uvicorn.exe app.main:create_app --factory --port 8000 --loop app.eventloop:loop_factory"],
+      "port": 8000
+    },
+    {
+      "name": "backend-local",
+      "runtimeExecutable": "powershell",
+      "runtimeArgs": ["-NoProfile", "-Command", "cd backend; $env:SLEEP_AUTO='false'; $env:AUTH_MODE='none'; $env:DATABASE_URL='postgresql://nocturne:nocturne@localhost:5432/nocturne'; $env:CORS_ORIGINS='http://localhost:5174'; $env:API_KEY=(Get-Content \"$env:TEMP\\claude\\cc36f2e3344028d5\\bca615bf-00ba-457d-bd9b-578b7803527b\\scratchpad\\apikey.txt\").Trim(); & $HOME\\.venvs\\nocturne\\Scripts\\uvicorn.exe app.main:create_app --factory --port 8001 --loop app.eventloop:loop_factory"],
+      "port": 8001
+    },
+    {
+      "name": "frontend-local",
+      "runtimeExecutable": "npm",
+      "runtimeArgs": ["--prefix", "frontend", "run", "dev", "--", "--mode", "localdev", "--port", "5174", "--strictPort"],
+      "port": 5174
+    }
+  ]
+}

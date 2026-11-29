@@ -1,0 +1,11 @@
+system,dataset,conversation_id,episodes,memory_items,memory_chars,memory_episode,memory_fact,memory_theme,sleep_cycles,facts_created,merges,supersessions,links,archived,audit_score,audit_items,evidence_episodes,evidence_covered,prep_seconds,sleep_tokens,sleep_calls,sleep_cache_hits,sleep_calls_by_stage,truncated_episodes,status,error
+nocturne,longmemeval-s,0ddfec37_abs,225,236,394432,178,55,3,5,59,0,4,19,47,0.9,25,,,104.29,59512,24,21,extract:5 dedup:1 contradiction:5 linker:5 auditor:5 abstractor:3,,ok,
+nocturne,longmemeval-s,1568498a,241,279,485976,241,36,2,5,37,0,1,8,0,0.8636,11,,,122.7,55878,21,20,extract:5 dedup:1 contradiction:5 linker:4 auditor:4 abstractor:2,,ok,
+nocturne,longmemeval-s,1c0ddc50,278,337,499703,278,55,4,6,55,0,0,13,0,0.9688,16,2,0,116.31,64009,26,23,extract:7 dedup:2 contradiction:5 linker:5 auditor:4 abstractor:3,,ok,
+nocturne,longmemeval-s,4f54b7c9,247,287,462834,247,38,2,5,39,1,1,13,0,0.9118,17,2,2,106.0,59681,24,21,extract:6 dedup:2 contradiction:5 linker:4 auditor:4 abstractor:2 contradiction.repair:1,,ok,
+nocturne,longmemeval-s,8a137a7f,259,307,488690,259,47,1,6,48,0,1,11,0,1.0,13,1,1,166.14,59621,28,17,extract:6 dedup:3 contradiction:6 linker:6 auditor:6 abstractor:1,,ok,
+nocturne,longmemeval-s,d7c942c3,262,154,206710,119,34,1,5,37,0,3,13,143,0.9,15,2,0,104.98,56125,15,13,extract:5 dedup:1 contradiction:4 linker:2 auditor:2 abstractor:1,,ok,
+nocturne,longmemeval-s,e61a7584,250,159,237890,115,43,1,5,45,0,2,13,135,0.9286,14,2,2,98.42,57800,21,19,extract:5 dedup:3 contradiction:4 linker:4 auditor:4 abstractor:1,,ok,
+nocturne,longmemeval-s,edced276_abs,272,334,494926,272,58,4,5,61,1,3,34,0,0.8846,26,1,1,114.46,68816,27,24,extract:7 dedup:2 contradiction:5 linker:5 auditor:5 abstractor:3,,ok,
+nocturne,longmemeval-s,gpt4_65aabe59,227,293,492764,227,65,1,5,70,0,5,22,0,0.9474,19,3,3,260.6,62462,25,5,extract:6 dedup:3 contradiction:5 linker:5 auditor:5 abstractor:1,,ok,
+nocturne,longmemeval-s,gpt4_f2262a51,241,305,496612,241,60,4,5,64,1,4,24,0,0.8462,26,5,5,99.77,66718,24,21,extract:6 dedup:1 contradiction:5 linker:5 auditor:5 abstractor:2,,ok,

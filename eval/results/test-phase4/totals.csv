@@ -1,0 +1,4 @@
+system,questions,accuracy,task_avg_accuracy,errors,retrieval_p50_ms,retrieval_p95_ms,answer_tokens,sleep_tokens,sleep_calls,judge_tokens,mean_memory_items,mean_episodes,memory_ratio,audit_score,evidence_coverage
+naive-rag,70,0.6429,0.6429,0,19.0,42.0,229998,0,0,26583,246.8,246.8,1.0,,
+nocturne,70,0.7714,0.7714,0,22.0,80.3,238448,5754944,2482,27554,320.7,246.8,1.299,0.9312,0.8495
+nocturne-no-sleep,70,0.6286,0.6286,0,14.5,50.3,232120,0,0,26582,246.8,246.8,1.0,,

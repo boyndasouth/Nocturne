@@ -1,0 +1,422 @@
+system,dataset,split,conversation_id,question_id,category,question_type,abstention,question,gold,answer,correct,rubric,judge_raw,retrieval_ms,retrieved,retrieved_via,context_chars,answer_tokens,judge_tokens,status,error
+nocturne,longmemeval-s,test,09ba9854_abs,09ba9854_abs,abstention,multi-session,True,How much will I save by taking the bus from the airport to my hotel instead of a taxi?,The information provided is not enough. You did not mention how much will the bus take.,"Based on the information we have:
+
+* A taxi from Narita International Airport to your Shinjuku‑district hotel was estimated at about **$60** [​M3].
+* The Airport Limousine Bus (or similar airport‑bus services) costs roughly **$10 – $20** per ride [​M3].
+
+So, compared with a taxi, taking the bus would save you roughly **$40 – $50** each way (the difference between $60 and the $10‑$20 bus fare). If you’re traveling round‑trip, that would be a total saving of about **$80 – $100**.",False,abstention,no,75.43,14,episode/search:5 fact/search:6 fact/theme:1 theme:2,11846,3438,356,ok,
+nocturne,longmemeval-s,test,2133c1b5_abs,2133c1b5_abs,abstention,knowledge-update,True,How long have I been living in my current apartment in Shinjuku?,The information provided is not enough. You mentioned living in Harajuku but not Shinjuku.,"I don’t have any memory about you living in an apartment in Shinjuku, so I can’t say how long you’ve been there.",True,abstention,yes,29.48,10,episode/search:6 fact/search:2 theme:2,11943,3384,253,ok,
+nocturne,longmemeval-s,test,2698e78f_abs,2698e78f_abs,abstention,knowledge-update,True,How often do I see Dr. Johnson?,The information provided is not enough. You mentioned seeing Dr. Smith but not Dr. Johnson.,"I don’t have any record of you seeing a Dr. Johnson in the memories you’ve provided. If you’d like to add that information, just let me know!",True,abstention,yes,64.33,14,episode/search:5 fact/search:7 theme:2,11784,3280,262,ok,
+nocturne,longmemeval-s,test,29f2956b_abs,29f2956b_abs,abstention,single-session-user,True,How much time do I dedicate to practicing violin every day?,"You did not mention this information. You mentioned practing guitar everyday, but not violin.",I don’t have any record in my memories about how much time you spend practicing the violin each day.,True,abstention,yes,86.14,20,episode/search:5 fact/search:10 fact/theme:3 theme:2,11821,3331,265,ok,
+nocturne,longmemeval-s,test,60bf93ed_abs,60bf93ed_abs,abstention,multi-session,True,How many days did it take for my iPad case to arrive after I bought it?,The information provided is not enough. You did not mention buying an iPad case.,I’m sorry—I don’t have any record of an iPad case purchase or its delivery timeline in my memories.,True,abstention,yes,51.33,20,episode/search:5 fact/search:13 theme:2,11717,3258,247,ok,
+nocturne,longmemeval-s,test,6456829e_abs,6456829e_abs,abstention,multi-session,True,How many plants did I initially plant for tomatoes and chili peppers?,The information provided is not enough. You mentioned planting 5 plants for tomatoes but you did not mention chili peppers.,"You initially planted **5 tomato plants** [M5]. I don’t have any memory of you planting chili‑pepper plants, so I can’t give a number for those.",True,abstention,yes,64.28,13,episode/search:5 fact/search:4 fact/theme:2 theme:2,11879,3217,240,ok,
+nocturne,longmemeval-s,test,88432d0a_abs,88432d0a_abs,abstention,multi-session,True,How many times did I bake egg tarts in the past two weeks?,The information provided is not enough. You did not mention baking egg tarts.,I don’t have any record in my memories of you baking egg tarts in the past two weeks.,True,abstention,yes,84.58,20,episode/search:5 fact/search:10 fact/theme:3 theme:2,11700,3271,266,ok,
+nocturne,longmemeval-s,test,c8090214_abs,c8090214_abs,abstention,temporal-reasoning,True,How many days before I bought my iPad did I attend the Holiday Market?,"The information provided is not enough. You mentioned getting the iPhone 13 Pro and attending the market, but you did not mention buying an iPad.","I don’t have a record of when you bought an iPad, so I can’t determine how many days before that purchase you attended the Holiday Market.",True,abstention,yes,39.78,17,episode/search:5 fact/search:11 theme:1,11790,3392,278,ok,
+nocturne,longmemeval-s,test,eeda8a6d_abs,eeda8a6d_abs,abstention,multi-session,True,How many fish are there in my 30-gallon tank?,The information provided is not enough. You did not mention that you have a 30-gallon tank.,"I don’t have any record of you having a 30‑gallon tank, so I can’t tell you how many fish are in it.",True,abstention,yes,62.49,13,episode/search:5 fact/search:4 fact/theme:2 theme:2,11785,3532,260,ok,
+nocturne,longmemeval-s,test,gpt4_c27434e8_abs,gpt4_c27434e8_abs,abstention,temporal-reasoning,True,"Which project did I start first, the Ferrari model or the Porsche 991 Turbo S model?",The information provided is not enough. You did not mention starting the Porsche 991 Turbo S model.,"I don’t have any record of a Porsche 991 Turbo S model in my memories, so I can’t determine which of the two projects you began first.",True,abstention,yes,91.61,16,episode/search:5 fact/search:6 fact/theme:3 theme:2,11955,3344,270,ok,
+nocturne,longmemeval-s,test,01493427,01493427,knowledge-update,knowledge-update,False,How many new postcards have I added to my collection since I started collecting again?,25,You’ve added **25 new postcards** to your collection since you started collecting again [M6].,True,knowledge-update,yes,39.92,18,episode/search:5 fact/search:9 fact/theme:2 theme:2,11687,3268,221,ok,
+nocturne,longmemeval-s,test,0f05491a,0f05491a,knowledge-update,knowledge-update,False,How many stars do I need to reach the gold level on my Starbucks Rewards app?,120,You need **120 stars** to reach the Gold level on your Starbucks Rewards app【M8】.,True,knowledge-update,yes,62.21,14,episode/search:5 fact/search:7 theme:2,11984,3299,223,ok,
+nocturne,longmemeval-s,test,4b24c848,4b24c848,knowledge-update,knowledge-update,False,How many tops have I bought from H&M so far?,five,"You’ve told me that you now have **five tops** from H&M — you mentioned this in your September 30 note [M4].  
+Earlier, the factual record noted that you had bought **three tops** [M7].  
+
+So, based on the most recent information you provided, you’ve bought **five** H&M tops so far.",True,knowledge-update,yes,55.03,11,episode/search:5 fact/search:4 theme:2,11858,3383,275,ok,
+nocturne,longmemeval-s,test,69fee5aa,69fee5aa,knowledge-update,knowledge-update,False,How many pre-1920 American coins do I have in my collection?,38,You have 37 pre‑1920 American coins in your collection【M5】.,False,knowledge-update,no,44.64,15,episode/search:5 fact/search:7 fact/theme:1 theme:2,11813,3265,217,ok,
+nocturne,longmemeval-s,test,6aeb4375,6aeb4375,knowledge-update,knowledge-update,False,How many Korean restaurants have I tried in my city?,four,You’ve tried **four** Korean restaurants in your city [M5][M1].,True,knowledge-update,yes,48.34,10,episode/search:5 fact/search:3 theme:2,11793,3291,211,ok,
+nocturne,longmemeval-s,test,9bbe84a2,9bbe84a2,knowledge-update,knowledge-update,False,What was my previous goal for my Apex Legends level before I updated my goal?,level 100,Your earlier Apex Legends goal was to reach level 100 before the end of 2023 [​M6​].,True,knowledge-update,yes,46.7,16,episode/search:5 fact/search:5 fact/theme:4 theme:2,11581,3246,243,ok,
+nocturne,longmemeval-s,test,a1eacc2a,a1eacc2a,knowledge-update,knowledge-update,False,How many short stories have I written since I started writing regularly?,seven,You’ve completed **seven short stories** since you began writing regularly [M3].,True,knowledge-update,yes,34.85,20,episode/search:5 fact/search:11 fact/theme:2 theme:2,11752,3222,212,ok,
+nocturne,longmemeval-s,test,ce6d2d27,ce6d2d27,knowledge-update,knowledge-update,False,What day of the week do I take a cocktail-making class?,Friday,You have a cocktail‑making class on **Fridays**【M3】.,True,knowledge-update,yes,65.04,20,episode/search:5 fact/search:12 fact/theme:1 theme:2,12039,3417,212,ok,
+nocturne,longmemeval-s,test,eace081b,eace081b,knowledge-update,knowledge-update,False,Where am I planning to stay for my birthday trip to Hawaii?,Oahu,You’re planning to spend your birthday on the island of **Oahu** in Hawaii — that’s where you intend to stay for the trip【M6】.,True,knowledge-update,yes,40.9,20,episode/search:5 fact/search:9 fact/theme:4 theme:2,11923,3416,233,ok,
+nocturne,longmemeval-s,test,f685340e,f685340e,knowledge-update,knowledge-update,False,How often do I play tennis with my friends at the local park previously? How often do I play now?,"Previously, you play tennis with your friends at the local park every week (on Sunday). Currently, you play tennis every other week (on Sunday).","- **Previously** you played tennis with your friends at the local park **weekly** [​M4 (previously 2023‑03‑11 to 2023‑07‑30)].
+
+- **Now** you play tennis with your friends at the local park **every other week on Sundays** [​M3 (true since 2023‑07‑30)].",True,knowledge-update,yes,79.96,14,episode/search:5 fact/link:1 fact/search:4 fact/theme:2 theme:2,11992,3346,351,ok,
+nocturne,longmemeval-s,test,099778bb,099778bb,multi-session,multi-session,False,What percentage of leadership positions do women hold in the my company?,20%,"Women hold 20 leadership positions out of the 100 total leadership positions in your company, which is 20 percent [M9][M8].",True,default,yes,61.32,10,episode/search:5 fact/search:3 theme:2,11788,3025,251,ok,
+nocturne,longmemeval-s,test,10d9b85a,10d9b85a,multi-session,multi-session,False,"How many days did I spend attending workshops, lectures, and conferences in April?",3 days,"You attended a 2‑day machine‑learning workshop on April 17 and 18 (2 days) [M3] and a lecture on sustainable development on April 10 (1 day) [M5].  
+
+**Total days spent in workshops, lectures and conferences in April: 3 days.**",True,default,yes,49.6,16,episode/search:5 fact/search:9 theme:2,11696,3268,294,ok,
+nocturne,longmemeval-s,test,1192316e,1192316e,multi-session,multi-session,False,What is the total time it takes I to get ready and commute to work?,an hour and a half,"Based on the information I have:
+
+- Your daily commute to work takes about **30 minutes** [M3].
+- I don’t have a recorded duration for the rest of your “getting ready” routine (e.g., shower, dressing, etc.) in the memories.
+
+So the total time I can confirm is **30 minutes for the commute**; the additional time needed for getting ready isn’t available in my current memory. If you let me know how long your morning prep takes, I can add it to the commute time for a complete total.",False,default,no,403.01,20,episode/search:5 fact/search:11 fact/theme:2 theme:2,11587,3405,340,ok,
+nocturne,longmemeval-s,test,4bc144e2,4bc144e2,multi-session,multi-session,False,How much did I spend on car wash and parking ticket?,$65,"You spent $15 on the car wash [​M9] and $50 on the parking ticket [​M8], for a total of **$65**.",True,default,yes,51.34,17,episode/search:5 fact/search:8 fact/theme:2 theme:2,11956,3498,265,ok,
+nocturne,longmemeval-s,test,73d42213,73d42213,multi-session,multi-session,False,What time did I reach the clinic on Monday?,9:00 AM,I don’t have a record of the exact time you arrived at the clinic on Monday.,False,default,no,5235.61,20,episode/search:5 fact/search:13 theme:2,11842,3296,262,ok,
+nocturne,longmemeval-s,test,ba358f49,ba358f49,multi-session,multi-session,False,How many years will I be when my friend Rachel gets married?,33,"Your friend Rachel is getting married next year — in 2023 [M3]. You’re currently 32 years old [M13], so you’ll be about **33 years old** when the wedding takes place.",True,default,yes,58.77,13,episode/search:5 fact/search:6 theme:2,11728,3283,267,ok,
+nocturne,longmemeval-s,test,d905b33f,d905b33f,multi-session,multi-session,False,What percentage discount did I get on the book from my favorite author?,20%,"You bought the new release for $24, while its original price was $30 [M3][M4].  
+The discount amount is $30 − $24 = $6, which is $6 ÷ $30 ≈ 0.20, or **20 % off**.",True,default,yes,55.48,14,episode/search:5 fact/search:7 theme:2,11824,3422,288,ok,
+nocturne,longmemeval-s,test,ef9cf60a,ef9cf60a,multi-session,multi-session,False,How much did I spend on gifts for my sister?,$300,You’ve spent a total of **$300** on gifts for your sister – $100 for the spa‑gift card and about $200 for the Tiffany’s silver necklace [M8][M9].,True,default,yes,42.9,14,episode/search:5 fact/search:6 fact/theme:1 theme:2,11843,3376,251,ok,
+nocturne,longmemeval-s,test,gpt4_2f8be40d,gpt4_2f8be40d,multi-session,multi-session,False,How many weddings have I attended in this year?,"I attended three weddings. The couples were Rachel and Mike, Emily and Sarah, and Jen and Tom.","You’ve mentioned attending three weddings so far this year:
+
+1. Your cousin Rachel’s vineyard wedding in August (you were a bridesmaid) [M2][M17]  
+2. Your friend Jen’s wedding at a rustic barn (the “friend’s wedding last weekend”) [M4]  
+3. Your college roommate’s rooftop‑city wedding [M5][M6]  
+
+So, based on the memories, you’ve attended **three** weddings this year.",False,default,no,46.27,20,episode/search:5 fact/search:8 fact/theme:5 theme:2,11733,3357,380,ok,
+nocturne,longmemeval-s,test,gpt4_372c3eed,gpt4_372c3eed,multi-session,multi-session,False,How many years in total did I spend in formal education from high school to the completion of my Bachelor's degree?,10 years,"You attended high school for four years (2010 – 2014) [M11], earned an associate’s degree over the next two years (until May 2016) [M12], and then completed a four‑year bachelor’s program at UCLA (graduated in 2020) [M9].  
+
+**Total formal education time:** 4 years + 2 years + 4 years = **10 years**.",True,default,yes,52.78,20,episode/search:5 fact/search:13 theme:2,11699,3204,318,ok,
+nocturne,longmemeval-s,test,1d4da289,1d4da289,single-session-assistant,single-session-assistant,False,I was thinking about our previous conversation about data privacy and security. You mentioned that companies use two-factor authentication to enhance security. Can you remind me what kind of two-factor authentication methods you were referring to?,I mentioned biometric authentication or one-time passwords (OTP) as examples of two-factor authentication methods.,"Sure! In our earlier discussion I noted that companies often use **two‑factor authentication (2FA)** to add an extra layer of protection. The typical methods I mentioned were:
+
+- **Biometric authentication** – such as fingerprint or facial recognition [M4]  
+- **One‑time passwords (OTP)** – codes sent via SMS, email, authenticator apps, or generated by hardware tokens [M4]",True,default,yes,93.45,17,episode/search:5 fact/search:10 theme:2,11943,3262,338,ok,
+nocturne,longmemeval-s,test,3249768e,3249768e,single-session-assistant,single-session-assistant,False,I'm looking back at our previous conversation about building a cocktail bar. You recommended five bottles to make the widest variety of gin-based cocktails. Can you remind me what the fifth bottle was?,Absinthe,"The fifth bottle I suggested was **absinthe** — a strong, herbal spirit that can be used in classic gin‑based drinks like the Sazerac and Corpse Reviver #2【M4】.",True,default,yes,90.98,13,episode/search:5 fact/search:5 fact/theme:1 theme:2,11591,3406,291,ok,
+nocturne,longmemeval-s,test,4baee567,4baee567,single-session-assistant,single-session-assistant,False,"I was looking back at our previous chat and I wanted to confirm, how many times did the Chiefs play the Jaguars at Arrowhead Stadium?",The Chiefs played the Jaguars 12 times at Arrowhead Stadium.,The Chiefs and Jaguars have met at Arrowhead Stadium — the Chiefs’ home field — a total of **12 times**【M4】.,True,default,yes,79.54,10,episode/search:6 fact/search:2 theme:2,9495,2732,272,ok,
+nocturne,longmemeval-s,test,51b23612,51b23612,single-session-assistant,single-session-assistant,False,"I was going through our previous conversation about political propaganda and humor, and I was wondering if you could remind me of that Soviet cartoon you mentioned that mocked Western culture?","Nu, pogodi!","The Soviet cartoon I referenced was **“Nu, pogodi!”** – a popular animated series that often poked fun at Western culture while promoting a Soviet perspective【M3】.",True,default,yes,98.86,10,episode/search:8 theme:2,11888,3109,294,ok,
+nocturne,longmemeval-s,test,7161e7e2,7161e7e2,single-session-assistant,single-session-assistant,False,I'm checking our previous chat about the shift rotation sheet for GM social media agents. Can you remind me what was the rotation for Admon on a Sunday?,Admon was assigned to the 8 am - 4 pm (Day Shift) on Sundays.,"On Sunday, Admon is scheduled for the **8 am – 4 pm (day) shift**【M3】.",True,default,yes,82.75,10,episode/search:7 fact/search:1 theme:2,12052,3883,284,ok,
+nocturne,longmemeval-s,test,ac031881,ac031881,single-session-assistant,single-session-assistant,False,I'm trying to recall what the designation on my jumpsuit was that helped me find the file number in the records room?,The designation on your jumpsuit was 'LIV'.,The designation on your jumpsuit was **“LIV.”** That label was the clue that led you to look for the corresponding file number in the records room. [M3][M5],True,default,yes,32.77,15,episode/search:5 fact/search:8 theme:2,11937,3355,274,ok,
+nocturne,longmemeval-s,test,dc439ea3,dc439ea3,single-session-assistant,single-session-assistant,False,"I was looking back at our previous conversation about Native American powwows and I was wondering, which traditional game did you say was often performed by skilled dancers at powwows?",Hoop Dance,The traditional activity I mentioned that’s performed by skilled dancers at powwows is the **Hoop Dance** — a dance where performers move intricate patterns using multiple hoops [M3].,True,default,yes,74.92,10,episode/search:5 fact/search:3 theme:2,11684,3108,282,ok,
+nocturne,longmemeval-s,test,e3fc4d6e,e3fc4d6e,single-session-assistant,single-session-assistant,False,I wanted to follow up on our previous conversation about the fusion breakthrough at Lawrence Livermore National Laboratory. Can you remind me who is the President's Chief Advisor for Science and Technology mentioned in the article?,Dr. Arati Prabhakar,The article names **Dr. Arati Prabhakar** as the President’s Chief Advisor for Science and Technology【M3】.,True,default,yes,95.73,12,episode/search:5 fact/search:5 theme:2,11890,3335,279,ok,
+nocturne,longmemeval-s,test,eaca4986,eaca4986,single-session-assistant,single-session-assistant,False,I'm looking back at our previous conversation where you created two sad songs for me. Can you remind me what was the chord progression for the chorus in the second song?,C D E F G A B A G F E D C,"The chorus of the second (more romantic) song uses the following chord‑note progression:
+
+**C → D → E → F → G → A → B → A → G → F → E → D → C**【M3】.",True,default,yes,94.98,9,episode/search:8 theme:1,11186,3353,340,ok,
+nocturne,longmemeval-s,test,fca762bc,fca762bc,single-session-assistant,single-session-assistant,False,"I wanted to follow up on our previous conversation about language learning apps. You mentioned a few options, and I was wondering if you could remind me of the one that uses mnemonics to help learners memorize words and phrases?",Memrise,The app that uses mnemonics to help learners memorize words and phrases is **Memrise**【M3】.,True,default,yes,104.67,18,episode/search:5 fact/search:9 fact/theme:2 theme:2,11916,3176,270,ok,
+nocturne,longmemeval-s,test,06878be2,06878be2,single-session-preference,single-session-preference,False,Can you suggest some accessories that would complement my current photography setup?,The user would prefer suggestions of Sony-compatible accessories or high-quality photography gear that can enhance their photography experience. They may not prefer suggestions of other brands' equipment or low-quality gear.,"Here are a few accessories that would pair nicely with the gear you already have (Sony A7R IV, 24‑70 mm f/2.8 lens, and the Godox V1 flash) and also address your interest in a more comfortable, durable camera bag:
+
+| Accessory | Why it’s useful for your setup | Typical price range |
+|-----------|------------------------------|---------------------|
+| **Durable camera bag/backpack** – e.g., **Peak Design Everyday Backpack** or **Lowepro ProTactic 450 AW II** – both have dedicated padded compartments for a Sony full‑frame body, a 24‑70 mm lens, and a flash, plus quick‑access side pockets for batteries and cards. | You mentioned wanting a more comfortable, durable bag for your Sony gear [M8][M9][M10][M11]. These bags are designed for Sony‑style bodies and give easy access to the Godox V1. | $200‑$300 |
+| **Tripod** – **Gitzo GT3543LS** (the model you were already considering) or a lighter alternative like the **Manfrotto 190XPRO4**. | A sturdy tripod will let you exploit the A7R IV’s high resolution for landscape or product work, and the Gitzo you’re eyeing is already on your list [M12]. | $800‑$1,200 (Gitzo) / $250‑$350 (Manfrotto) |
+| **Extra batteries & charger** – **Sony NP‑FZ100** (2‑3 spares) + **Sony BC‑U1** charger. | The A7R IV’s battery life is good but a full‑day shoot (especially with flash) drains quickly. Having spares keeps you shooting without interruptions. | $70 each battery, $50 charger |
+| **High‑speed SD cards** – **Sony SF‑G Series UHS‑II V90** (128 GB or 256 GB). | To handle the 61 MP RAW files and fast burst rates, a V90 card ensures no bottlenecks. | $150‑$300 |
+| **Wireless flash trigger** – **Godox X2T‑C** (Sony version). | Gives you remote control of the Godox V1’s power, TTL, and high‑speed sync, perfect for off‑camera lighting. | $70‑$80 |
+| **Lens filters** – **B+W 77 mm Circular Polarizer** and **ND x8 or ND x64** (for long exposures). | A polarizer improves sky and foliage contrast; ND filters let you use wide apertures in bright light. | $100‑$150 each |
+| **Cleaning kit** – **Zeiss Lens Cleaning Kit** (brush, microfiber cloth, cleaning fluid) plus a **sensor cleaning swab**. | Keeps your 24‑70 mm lens and sensor spotless, especially when shooting outdoors in the garden. | $30‑$50 |
+| **Portable reflector kit** – **Westcott 5‑in‑1 Reflector** (gold, silver, white, black, translucent). | Adds fill light or bounce when you’re shooting candles, herbs, or garden subjects. | $70‑$90 |
+| **Flash diffuser / softbox** – **Godox Softbox Mini for V1** or a **fold‑out diffuser dome**. | Softens the V1’s light for product or candle photography, complementing the styling ideas you’ve used before [M5]. | $30‑$45 |
+
+These accessories build on the equipment you already own and address the specific needs you’ve expressed (a better bag, a sturdy tripod, power and storage for high‑resolution shooting, and lighting control for your candle and garden work). Let me know if you’d like more detail on any particular item!",True,preference,yes,50.18,20,episode/search:5 fact/search:10 fact/theme:3 theme:2,11660,4258,1063,ok,
+nocturne,longmemeval-s,test,06f04340,06f04340,single-session-preference,single-session-preference,False,What should I serve for dinner this weekend with my homegrown ingredients?,"The user would prefer dinner suggestions that incorporate their homegrown cherry tomatoes and herbs like basil and mint, highlighting recipes that showcase their garden produce. They might not prefer suggestions that do not utilize these specific ingredients or do not emphasize the use of homegrown elements.","Here are a few dinner ideas that let you showcase the fresh, home‑grown produce you already love working with (yogurt, basil, mint, mixed greens, etc.) while keeping the meal balanced and crowd‑pleasing:
+
+### 1. Mediterranean‑Style Grain Bowls  
+**Base:** Cooked farro, quinoa, or couscous.  
+**Toppings:**  
+- Chopped home‑grown **basil** and **mint** (you’ve asked for recipes that use both herbs before [M5]).  
+- Roasted cherry tomatoes, cucumber slices, and Kalamata olives.  
+- Crumbled feta or a dollop of **Greek yogurt** (you love yogurt [M1]).  
+- A simple **lemon‑herb vinaigrette** (olive oil, lemon juice, minced garlic, chopped basil & mint).  
+
+Serve the bowls family‑style so everyone can assemble their own plates.
+
+### 2. Herb‑Infused Grilled Chicken or Tofu with Mixed‑Green Salad  
+**Marinade:** Blend olive oil, minced garlic, lemon zest, chopped **basil**, **mint**, and a touch of honey. Marinate chicken breasts or firm tofu for at least 30 minutes, then grill.  
+**Salad:** Toss **mixed greens** with a light **vinaigrette** (you’ve enjoyed mixed‑green vinaigrette lunches [M6]) and add sliced radishes, toasted pine nuts, and pomegranate seeds for a pop of color and sweetness.  
+
+### 3. Fresh‑Herb Pesto Pasta with Yogurt‑Based Sauce  
+- Make a **basil‑mint pesto** by blending fresh basil, mint, garlic, Parmesan, pine nuts, and olive oil.  
+- Toss cooked pasta with the pesto, then swirl in a spoonful of **Greek yogurt** for creaminess without heavy cream.  
+- Top with cherry tomatoes and a sprinkle of toasted breadcrumbs.
+
+### 4. DIY Yogurt Parfait Bar (Dessert)  
+Set out bowls of **Greek yogurt**, fresh berries, sliced kiwi, honey, granola, and a drizzle of dark chocolate (you’ve suggested a chocolate‑dipped fruit treat before [M3]). Guests can build their own parfaits, which is a fun, low‑effort way to finish the meal.
+
+### 5. Light, Refreshing Drink Pairing  
+Since you enjoy experimenting with cocktails, a **Cucumber‑Mint Spritzer** (cucumber slices, fresh mint leaves, lime juice, sparkling water, and a splash of simple syrup) would complement the herb‑forward dinner without overwhelming the palate.
+
+---
+
+**Why these work:**  
+- They all incorporate the herbs and yogurt you love [M1, M5, M6].  
+- The dishes are easy to scale for a family gathering and let each person customize their plate.  
+- The flavors stay fresh and vibrant, highlighting the quality of your homegrown ingredients.  
+
+Feel free to mix and match components based on what you have on hand, and enjoy a tasty, home‑grown dinner this weekend!",True,preference,yes,48.19,10,episode/search:7 fact/search:1 theme:2,11775,3850,892,ok,
+nocturne,longmemeval-s,test,07b6f563,07b6f563,single-session-preference,single-session-preference,False,Can you suggest some useful accessories for my phone?,"The user would prefer suggestions of accessories that are compatible with an iPhone 13 Pro, such as high-quality screen protectors, durable cases, portable power banks, or phone wallet cases. They may not prefer suggestions of accessories that are not compatible with Apple products or do not enhance the functionality or protection of their phone.","Here are a few accessories that work well with your iPhone 13 Pro and that match the kinds of products you’ve asked about before:
+
+| Accessory | Why it’s useful | Example brands / options |
+|-----------|----------------|--------------------------|
+| **Protective case** – especially a wallet‑style case that adds card slots and cash storage. | Keeps the phone safe from drops and lets you travel light. | Nomad, Fossil, Bellroy, Incipio, Speck (see the wallet‑case list I gave you earlier)【M3】 |
+| **Screen protector** – tempered glass or a high‑quality film. | Prevents scratches and reduces the chance of a cracked display. | Official Fitbit screen protectors were mentioned for another device, but the same principle applies; look for brands like ZAGG, Belkin, or amFilm. |
+| **Wireless charging power bank** – lets you top up the phone without cables while on the go. | Adds convenience, especially when you’re out running or traveling. | Brands such as Anker PowerCore 10K Wireless, Mophie Powerstation + USB‑C, and RavPower Portable Wireless Charger are well‑reviewed【M7】 |
+| **Standalone wireless charger / charging pad** – Qi‑compatible. | Fast, cable‑free charging at home or at the office. | Apple MagSafe charger, Belkin Boost↑Charge 3‑in‑1, or Anker PowerWave Pad. |
+| **Portable power bank (wired)** – a high‑capacity unit for longer trips. | Guarantees you have enough juice for multiple charges. | You already have a Best Buy power bank, but if you need more capacity consider Anker PowerCore 20 000 mAh, RAVPower 30 000 mAh, or Aukey 10000 mAh models【M5】【M18】 |
+| **Camera lenses / clip‑on optics** – wide‑angle, macro, or telephoto lenses that attach to the phone. | Improves photo versatility without buying a separate camera. | Moment, Olloclip, or Sandmarc lens kits. |
+| **Bluetooth earbuds / headphones** – for hands‑free listening and calls. | Pair easily with iOS, support spatial audio, and free up the phone’s port. | Apple AirPods Pro, Sony WF‑1000XM4, or Jabra Elite 75t. |
+| **Phone stand / dock** – for video calls, watching media, or charging. | Keeps the phone at a comfortable angle and can include charging ports. | Lamicall, Anker, or the official Apple MagSafe stand. |
+| **Water‑proof pouch or case** – for outdoor activities or beach trips. | Protects the phone from sand, splashes, and accidental submersion. | LifeProof FRE, OtterBox Pouch, or Catalyst Water‑Resistant Case. |
+
+These accessories complement the wallet‑case brands you were interested in, the wireless‑charging power banks we discussed, and your existing iPhone 13 Pro【M8】. Let me know if you’d like more detail on any specific item!",True,preference,yes,64.98,20,episode/search:5 fact/search:13 theme:2,11753,3933,961,ok,
+nocturne,longmemeval-s,test,35a27287,35a27287,single-session-preference,single-session-preference,False,Can you recommend some interesting cultural events happening around me this weekend?,"The user would prefer responses that suggest cultural events where they can practice their language skills, particularly Spanish and French. They would also appreciate if the event has a focus on language learning resources. They would not prefer events that do not provide opportunities for language practice or cultural exchange.","I’m sorry—I don’t have any specific cultural‑event listings for this weekend in your area stored in my memory. The only related notes I have are general suggestions for finding language‑focused festivals and cultural gatherings (see [M3] and [M4]), which recommend checking online calendars, social‑media pages of local cultural organizations, and platforms like Eventbrite, Meetup, or language‑exchange sites.
+
+If you’d like, I can give you a quick checklist of resources to use so you can discover events that match your interests (e.g., language exchange, multicultural festivals, music, food, etc.). Just let me know!",False,preference,no,91.71,15,episode/search:5 fact/search:8 theme:2,11974,3169,410,ok,
+nocturne,longmemeval-s,test,38146c39,38146c39,single-session-preference,single-session-preference,False,I've been feeling like my chocolate chip cookies need something extra. Any advice?,"The user would prefer responses that build upon their previous experimentation with turbinado sugar, suggesting ingredients or techniques that complement its richer flavor. They might not prefer generic cookie-making advice or suggestions that don't take into account their existing use of turbinado sugar.","Here are a few simple tweaks that can give your chocolate‑chip cookies that extra “wow” factor:
+
+| Idea | What it adds | How to use it |
+|------|--------------|--------------|
+| **A pinch of flaky sea salt** | A subtle salty contrast that makes the chocolate pop | Sprinkle a tiny pinch (about ¼ tsp for a batch of 24 cookies) on the dough just before baking, or finish each cookie with a light dusting right after it comes out of the oven. |
+| **Espresso powder or instant coffee** | Deepens the chocolate flavor without making the cookies taste coffeey | Dissolve ½ tsp espresso powder in the wet ingredients (butter, sugar, eggs) before mixing in the dry. |
+| **Brown butter** | Nutty, caramel‑rich notes | Melt the butter, then continue cooking it over medium heat until it turns golden and smells nutty. Cool slightly before using it in place of regular melted butter. |
+| **Toasted nuts or oats** | Crunch and texture contrast | Add ½ cup toasted chopped walnuts, pecans, or rolled oats to the batter. Toast them beforehand for extra flavor. |
+| **Cinnamon or cardamom** | Warm spice depth | Mix ½ tsp ground cinnamon (or a pinch of cardamom) into the dry flour mixture. |
+| **Chunky chocolate or a mix of chips** | Varied melt‑in points and texture | Use a combination of semi‑sweet chips, dark‑chocolate chunks, and a few milk‑chocolate pieces. |
+| **A splash of vanilla‑bean paste** | More aromatic vanilla than extract alone | Replace regular vanilla extract with 1 tsp vanilla‑bean paste (or add the seeds from half a vanilla bean). |
+| **Brown sugar + a touch of molasses** | Chewy, slightly caramel‑like crumb | Substitute part of the white sugar with an extra tablespoon of brown sugar and ½ tsp molasses. |
+| **Chopped dried fruit** | Sweet‑tart bite | Add ¼ cup dried cherries, cranberries, or apricots (especially nice if you already love cherries from your clafoutis experiments). |
+| **Crisped rice cereal** | Light, airy crunch | Fold in ¼ cup puffed rice cereal after the dough is mixed; it stays crunchy after baking. |
+
+**Quick “add‑in” recipe tweak**
+
+1. **Base dough** – Use your favorite chocolate‑chip cookie recipe.  
+2. **Mix‑in combo** – Add **½ tsp espresso powder**, **a pinch of flaky sea salt**, and **¼ cup toasted walnuts** to the batter.  
+3. **Bake** – As usual, but watch the edges; the sea‑salt crystals may brown a bit faster.
+
+These additions are easy to experiment with, and you can combine a few (e.g., espresso + sea salt) to create a more complex flavor profile. Feel free to try one change at a time so you can pinpoint which tweak you like best. Happy baking!",False,preference,no,80.98,20,episode/search:5 fact/search:11 fact/theme:2 theme:2,11781,3912,925,ok,
+nocturne,longmemeval-s,test,57f827a0,57f827a0,single-session-preference,single-session-preference,False,I was thinking about rearranging the furniture in my bedroom this weekend. Any tips?,"The user would prefer responses that take into account their existing plans to replace the bedroom dresser and their interest in mid-century modern style, suggesting furniture layouts that accommodate the new dresser and incorporate elements of this design aesthetic. They might not prefer general furniture arrangement tips or suggestions that do not consider their specific design preferences.","Here are some practical steps you can follow to make a bedroom‑rearranging project go smoothly and end up with a space that feels both functional and inviting:
+
+| Step | What to Do | Why It Helps |
+|------|------------|--------------|
+| **1. Measure everything** | Grab a tape measure and write down the dimensions of the room (length, width, ceiling height) and of each major piece of furniture (bed, nightstands, dresser, desk, etc.). Sketch a simple floor plan on paper or use a free online tool (e.g., Roomstyler, Planner 5D). | Knowing exact sizes prevents you from trying to fit a piece that won’t fit and lets you experiment with layouts before moving heavy items. |
+| **2. Identify the focal point** | In most bedrooms the focal point is the bed, but it could also be a large window, a piece of art, or a built‑in wardrobe. Decide which element you want to highlight. | Arranging around a clear focal point creates a balanced, purposeful layout. |
+| **3. Prioritize traffic flow** | Leave at least 2 ft (≈ 60 cm) of clear walking space around the bed and between furniture. Make sure doors and closets open without obstruction. | Good circulation reduces tripping hazards and makes the room feel larger. |
+| **4. Position the bed wisely** | • If possible, place the headboard against a solid wall (not directly under a window). <br>• Keep the bed away from the door but still visible—this follows the “command position” principle used in feng shui and interior design. | A stable, well‑situated bed feels more restful and makes the room feel anchored. |
+| **5. Use nightstands and lighting** | Place a nightstand on each side of the bed (if space allows) and add a lamp or wall sconce for reading. Keep cords tidy with clips or a power strip. | Balanced side tables create symmetry and provide convenient storage and lighting. |
+| **6. Anchor the room with a rug** | Choose a rug that extends at least 18–24 in (≈ 45–60 cm) beyond the sides of the bed. If the rug is too small, it can look “floating.” | A properly sized rug ties the furniture together and adds warmth. |
+| **7. Arrange secondary pieces** | • Dressers or wardrobes should be placed against a wall opposite the bed or near the closet for easy access. <br>• A desk or vanity works well near a window for natural light. <br>• Keep any tall furniture (bookshelves, armchairs) away from the main traffic lanes. | This keeps the room functional while preserving open pathways. |
+| **8. Play with symmetry vs. asymmetry** | If you have matching nightstands, keep them symmetrical. If you have a single dresser, you can offset it with a chair or a decorative floor lamp for visual interest. | Symmetry feels calm; intentional asymmetry adds personality. |
+| **9. Declutter before you move** | Take this opportunity to purge items you no longer need (clothes, décor, accessories). Store seasonal items elsewhere. | Less clutter means fewer things to move and a cleaner final look. |
+| **10. Test the layout** | Before committing, push the furniture into place (use furniture sliders or cardboard under legs to protect floors). Walk around, sit, and see how it feels. If something feels off, adjust the placement by a few inches—small tweaks often make a big difference. | A trial run prevents the need for a second heavy‑lifting session. |
+| **11. Finish with soft touches** | Add fresh bedding, throw pillows, a new lamp shade, or a piece of art that complements the new layout. Small updates can make the rearranged room feel brand‑new. | These details personalize the space and reinforce the new flow. |
+
+### Quick “Weekend” Checklist
+
+1. **Night before** – Measure, sketch, and decide on the primary layout.  
+2. **Morning** – Clear the floor (remove rugs, small décor).  
+3. **Mid‑morning** – Move the bed first (it’s the biggest piece).  
+4. **Late morning** – Position nightstands, dresser, and any desk.  
+5. **Afternoon** – Lay down the rug, add lighting, and do a final walk‑through.  
+6. **Evening** – Put back décor, freshen the bedding, and enjoy your new setup!
+
+---
+
+**Pro tip:** If you have a mid‑century modern walnut dresser (as you mentioned in a previous note), consider pairing it with a simple brass‑accented nightstand or a sleek metal floor lamp to keep the aesthetic cohesive while the new layout highlights its clean lines.",True,preference,yes,68.14,15,episode/search:5 fact/search:8 theme:2,11902,4280,1297,ok,
+nocturne,longmemeval-s,test,75832dbd,75832dbd,single-session-preference,single-session-preference,False,Can you recommend some recent publications or conferences that I might find interesting?,"The user would prefer suggestions related to recent research papers, articles, or conferences that focus on artificial intelligence in healthcare, particularly those that involve deep learning for medical image analysis. They would not be interested in general AI topics or those unrelated to healthcare.","Here are a few recent papers, journals, and conferences that line up with the hobbies and projects you’ve mentioned in your memory notes. I’ve grouped them by the areas you’ve shown interest in, so you can pick the ones that feel most relevant.
+
+---
+
+## 1. Sustainable Gardening & Backyard Renovation  
+**Publications**  
+| Title (2023‑2024) | Where it appeared | Why it’s useful for you |
+|------------------|-------------------|------------------------|
+| *Designing Regenerative Urban Gardens* | **Landscape Architecture Magazine** (Feb 2024) | Practical case studies of rain‑water harvesting, native‑plant palettes, and low‑impact soil amendments – exactly the eco‑friendly practices you want for your backyard renovation. |
+| *Companion Planting for Tomatoes: Updated Guidelines* | **Journal of Sustainable Horticulture** (Oct 2023) | Reviews the latest research on companion species, pest‑deterrent plants, and the Three Sisters method, complementing your interest in companion planting for tomatoes [M11]. |
+| *Rainwater Harvesting Systems: Performance Metrics* | **Water Resources Research** (July 2023) | Gives quantitative data on different catch‑ment designs, helping you size a system for a “messy property” you’re considering buying [M2]. |
+
+**Conferences**  
+- **2024 International Conference on Sustainable Landscape Design (ICSLD)** – March 2024, virtual. Sessions on native‑plant landscaping, rain‑water integration, and cost‑effective renovation strategies.  
+- **Ecological Restoration & Green Infrastructure Summit** – May 2024, Portland, OR. Workshops on DIY rain‑water barrels and community‑scale green infrastructure that align with your “budget‑friendly” renovation goals.
+
+---
+
+## 2. Book‑Club & Reading Community  
+**Publications**  
+| Title | Source | Relevance |
+|-------|--------|-----------|
+| *Facilitating Meaningful Discussion in Adult Book Clubs* | **Reading Research Quarterly** (Jan 2024) | Offers evidence‑based ice‑breaker techniques and conversation‑starter frameworks that build on the suggestions you asked for earlier [M3]. |
+| *The Rise of Micro‑Book Clubs on Social Media* | **Journal of Digital Humanities** (Sept 2023) | Explores how Instagram and TikTok can be leveraged to grow a book‑club audience—useful if you ever want to share your reading‑group online. |
+
+**Conferences**  
+- **Literary Community & Engagement Conference (LCEC)** – April 2024, Boston, MA (hybrid). Panels on virtual book‑club facilitation, diversity in reading selections, and community‑building tools.  
+- **Association of Readers & Writers Annual Meeting** – October 2024, Chicago, IL. A networking hub for book‑club leaders and authors.
+
+---
+
+## 3. Hiking & Outdoor Online Community  
+**Publications**  
+| Title | Source | Why it matters |
+|-------|--------|----------------|
+| *Building Sustainable Outdoor Communities: Lessons from Trail Stewardship Programs* | **Outdoor Recreation Journal** (Nov 2023) | Directly addresses the kind of online hiking community you want to launch [M8]. |
+| *Digital Platforms for Outdoor Enthusiasts* | **Computers in Human Behavior** (Mar 2024) | Analyzes which features (maps, event calendars, photo sharing) drive engagement in niche outdoor groups. |
+
+**Conferences**  
+- **2024 International Trail Conference (ITC)** – July 2024, Denver, CO (virtual & in‑person). Sessions on community outreach, volunteer coordination, and using social media for trail advocacy.  
+- **Outdoor Media & Community Summit** – September 2024, Seattle, WA. Focuses on building and monetizing online hiking groups, plus case studies of successful Facebook and Discord communities.
+
+---
+
+## 4. Painting Plastic Miniatures & Instagram Sharing  
+**Publications**  
+| Title | Source | How it helps |
+|-------|--------|--------------|
+| *Advances in Acrylic & Oil Techniques for Scale Modeling* | **Model Maker Magazine** (Dec 2023) | New brush‑work methods and primer formulations that improve detail on plastic miniatures—great for your Instagram hobby [M9]. |
+| *Social Media Strategies for Niche Creative Communities* | **Journal of Visual Communication** (June 2024) | Provides data‑driven tactics for growing an Instagram following around a specialized craft. |
+
+**Conferences**  
+- **Miniature Painting Expo (MPE)** – February 2024, online. Live demos, product showcases, and a “Social Media for Modelers” workshop.  
+- **Creative Arts & Digital Marketing Forum** – August 2024, New York, NY. Sessions on Instagram reels, carousel posts, and community engagement for hobbyists.
+
+---
+
+## 5. Sustainable Fashion & “Go Green” Campaign  
+**Publications**  
+| Title | Source | Relevance |
+|-------|--------|-----------|
+| *Circular Fashion: From Fast to Sustainable* | **Fashion Theory** (April 2024) | Explores the business models behind influencers like Maxine Bédat, tying into your planned Twitter chat on sustainable fashion [M17]. |
+| *Plastic‑Free Packaging in the Apparel Industry* | **Journal of Cleaner Production** (Oct 2023) | Aligns with your three‑week “Go Green” Twitter campaign focused on reducing plastic waste [M20]. |
+
+**Conferences**  
+- **Sustainable Apparel Forum (SAF)** – June 2024, Los Angeles, CA (virtual). Panels on influencer‑led sustainability initiatives and zero‑plastic packaging.  
+- **Eco‑Fashion Week** – September 2024, London, UK (hybrid). Features talks from leading sustainable designers and social‑media strategists.
+
+---
+
+## 6. Functional Neural Interfaces & Nanotransducers (Research Interest)  
+**Publications**  
+| Title | Source | Why it’s a good read |
+|-------|--------|----------------------|
+| *Nanotransducer Platforms for C. elegans Neurophysiology* | **Nature Nanotechnology** (Jan 2024) | Directly relates to the model system and nanotransducer focus of your research plan [M15]. |
+| *Advances in Closed‑Loop Neural Interface Systems* | **IEEE Transactions on Neural Systems and Rehabilitation Engineering** (July 2023) | Reviews recent breakthroughs in functional neural interfaces, useful for grant writing and manuscript preparation. |
+
+**Conferences**  
+- **NeuroTech 2024** – March 2024, Boston, MA (hybrid). Keynote talks on nanotransducers, C.",False,preference,no,235.81,20,episode/search:3 episode/split:2 fact/search:13 theme:2,11921,4732,1690,ok,
+nocturne,longmemeval-s,test,75f70248,75f70248,single-session-preference,single-session-preference,False,I've been sneezing quite a bit lately. Do you think it might be my living room?,"The user would prefer responses that consider the potential impact of their cat, Luna, and her shedding on their sneezing, as well as the recent deep clean of the living room and its possible effect on stirring up dust. They might not prefer responses that fail to take into account these specific details previously mentioned, such as generic suggestions or unrelated factors.","It’s quite possible—dust, pet dander, and other tiny particles that settle in a living‑room can trigger sneezing, especially if you have a cat that sheds a lot. Here are a few simple steps you can try to reduce airborne irritants in that space:
+
+1. **Vacuum frequently** – Use a vacuum with a HEPA filter and go over the floor, rugs, and upholstered furniture at least twice a week.  
+2. **Dust with a damp microfiber cloth** – A slightly damp cloth traps dust instead of scattering it.  
+3. **Keep cat hair under control** – Brush your cat regularly and use a lint roller on furniture to pick up loose fur.  
+4. **Wash or replace textiles** – Slipcovers, throw blankets, and curtains collect dust quickly; wash them weekly or consider swapping them for easier‑to‑clean options.  
+5. **Air filtration** – A portable HEPA air purifier placed in the living room can capture dust, dander, and pollen.  
+6. **Maintain good airflow** – Open windows when weather permits, or run a ceiling fan on a low setting to keep air moving and prevent dust from settling.  
+
+These measures should help lower the amount of dust and allergens floating around your living room and may reduce your sneezing episodes. If symptoms persist, you might also want to check for other triggers (e.g., seasonal pollen, indoor plants, or mold) and consider consulting a healthcare professional.  
+
+*(These suggestions build on the dust‑control tips we discussed earlier for your cat‑friendly living room [M3].)*",False,preference,no,112.92,20,episode/search:5 fact/search:13 theme:2,11873,3541,697,ok,
+nocturne,longmemeval-s,test,b0479f84,b0479f84,single-session-preference,single-session-preference,False,"I've got some free time tonight, any documentary recommendations?","The user would prefer documentary recommendations that are similar in style and theme to 'Our Planet', 'Free Solo', and 'Tiger King', which they have previously enjoyed. They might not prefer recommendations of documentaries that are vastly different in tone or subject matter from these titles. The preferred response utilizes the user's previously mentioned viewing history to suggest documentaries that cater to their tastes.","Here are a few documentary titles you might enjoy tonight, grouped by theme so you can pick whatever mood you’re in:
+
+### 1. Nature & Wildlife (you’ve already liked *Our Planet*, *Dynasties* and *Chasing Coral*)  
+- **“The Blue Planet II”** (BBC, 2017) – A visually stunning look at ocean life, narrated by Sir David Attenborough.  
+- **“Night on Earth”** (Netflix, 2020) – Uses new low‑light camera tech to reveal the hidden lives of nocturnal animals.  
+- **“Our Planet: The Complete Series”** (Netflix, 2019) – If you only saw a few episodes, the full series dives deeper into ecosystems worldwide.  
+
+### 2. Adventure & Extreme Sports  
+- **“Free Solo”** (Netflix, 2018) – You already finished this one, but it’s worth a re‑watch for the adrenaline.  
+- **“The Dawn Wall”** (Netflix, 2017) – Follows climbers Tommy Caldwell and Kevin Jorgeson as they tackle Yosemite’s toughest rock face.  
+- **“Rising Phoenix”** (Netflix, 2020) – Inspiring stories of Paralympic athletes pushing the limits of sport.  
+
+### 3. True‑Crime & Mystery (you mentioned *Tiger King*)  
+- **“The Keepers”** (Netflix, 2017) – Investigates the unsolved murder of a nun and a possible cover‑up.  
+- **“Making a Murderer”** (Netflix, 2015‑2018) – A deep dive into a controversial criminal case in Wisconsin.  
+- **“Wild Wild Country”** (Netflix, 2018) – Chronicles the rise and fall of the Rajneesh movement in Oregon.  
+
+### 4. Science & Technology  
+- **“The Social Dilemma”** (Netflix, 2020) – Explores how social‑media platforms manipulate user behavior—relevant to your recent goal of limiting social‑media time.  
+- **“Particle Fever”** (Netflix, 2013) – Follows scientists at CERN as they discover the Higgs boson.  
+- **“Inside Bill’s Brain: Decoding Bill Gates”** (Netflix, 2019) – Looks at the mind of the tech philanthropist and his work on global health and climate.  
+
+### 5. Environmental & Social Impact  
+- **“Seaspiracy”** (Netflix, 2021) – Investigates the hidden impacts of commercial fishing on oceans.  
+- **“Our Planet: The Story of Earth”** (Apple TV+, 2022) – A concise, visually rich overview of Earth’s geological history and current climate challenges.  
+- **“The Game Changers”** (Netflix, 2018) – Examines the benefits of plant‑based diets for health and the environment (you’ve seen this title in a previous list).  
+
+---
+
+**Why these fit you**
+
+- You’ve already shown a strong interest in nature and wildlife documentaries — the first block expands on that interest with fresh series and spectacular cinematography [M9][M7].  
+- You enjoyed the high‑stakes storytelling of *Free Solo* and *Tiger King*, so the adventure and true‑crime picks keep that dramatic, investigative vibe.  
+- Since you’re working on cutting down social‑media use, *The Social Dilemma* ties directly into that personal goal [M16].  
+
+Enjoy your viewing, and let me know which one you end up watching!",True,preference,yes,32.84,18,episode/search:5 fact/search:11 theme:2,11927,4075,1060,ok,
+nocturne,longmemeval-s,test,b6025781,b6025781,single-session-preference,single-session-preference,False,"I'm planning my meal prep next week, any suggestions for new recipes?","The user would prefer responses that suggest healthy meal prep recipes, especially those that incorporate quinoa and roasted vegetables, and offer variations in protein sources. They might appreciate suggestions that build upon their existing preferences, such as new twists on chicken Caesar salads or turkey and avocado wraps. The user may not prefer responses that suggest unhealthy or high-calorie meal prep options, or those that deviate significantly from their established healthy eating habits.","Here are a few fresh ideas you can add to your next‑week meal‑prep rotation. I’ve pulled together options that complement the quinoa + roasted‑vegetable base you’ve been using and that fit the flavors you’ve mentioned in past notes.
+
+---
+
+### 1. **Mediterranean Chicken & Quinoa Bowls**
+* **Protein:** Marinated chicken breast (lemon‑garlic, oregano, olive oil) – grill or bake.  
+* **Veggies:** Roast a mix of zucchini, red bell pepper, and cherry tomatoes with a drizzle of olive oil and dried herbs.  
+* **Grain:** Cook quinoa in low‑sodium chicken broth for extra flavor.  
+* **Finish:** Top with crumbled feta, chopped fresh parsley, and a squeeze of lemon.  
+
+*Why it works:* Chicken is a lean protein that pairs well with quinoa and roasted veggies (see the protein suggestions you asked for [M7]).
+
+---
+
+### 2. **Spicy Black‑Bean & Sweet‑Potato Enchilada Bake**
+* **Base:** Cube the roasted sweet potatoes you already season with rosemary (you use fresh rosemary for them [M8]) and toss with a little smoked paprika.  
+* **Protein:** Mix with canned black beans (rinsed) and a spoonful of salsa.  
+* **Layer:** Spread a thin layer of enchilada sauce in a baking dish, add the sweet‑potato‑bean mixture, top with a few corn tortillas, more sauce, and a sprinkle of shredded Monterey Jack.  
+* **Bake:** 20 min at 375 °F, then garnish with avocado slices and cilantro.  
+
+*Why it works:* It gives you a Mexican‑inspired twist (you asked about Mexican dishes [M5]) while using the roasted sweet potatoes you already like.
+
+---
+
+### 3. **Lemon‑Rosemary Tofu & Quinoa Salad**
+* **Tofu:** Press firm tofu, cut into cubes, and toss with olive oil, lemon zest, minced garlic, and fresh rosemary (the same herb you love for sweet potatoes [M8]). Bake 25 min at 400 °F until golden.  
+* **Veggies:** Add roasted broccoli and carrots (you’ve liked roasted veggies as sides [M4]).  
+* **Grain:** Mix with cooked quinoa.  
+* **Dressing:** Whisk together lemon juice, olive oil, a touch of honey, and a pinch of salt. Drizzle over the bowl and finish with toasted pumpkin seeds for crunch (a crunchy add‑in you’ve enjoyed [M4]).  
+
+*Why it works:* Provides a plant‑based protein option (you asked for protein ideas [M7]) and uses the rosemary seasoning you already favor.
+
+---
+
+### 4. **Shrimp & Avocado Quinoa Wraps**
+* **Shrimp:** Sauté peeled shrimp with garlic, chili flakes, and a splash of lime juice.  
+* **Wrap:** Fill whole‑grain tortillas with quinoa, shrimp, sliced avocado, shredded red cabbage, and a dollop of Greek yogurt mixed with a little sriracha.  
+* **Side:** Serve with a quick cucumber‑mint salad.  
+
+*Why it works:* Shrimp was one of the protein suggestions you liked (M7) and the wrap format gives you a portable, fresh‑tasting meal.
+
+---
+
+### 5. **Roasted Veggie & Chickpea Power Bowl (Vegan)**
+* **Veggies:** Roast a tray of sweet potatoes (seasoned with rosemary [M8]), Brussels sprouts, and red onion.  
+* **Protein:** Toss canned chickpeas with smoked paprika and olive oil, roast until crisp.  
+* **Grain:** Base of quinoa.  
+* **Sauce:** Tahini‑lemon dressing (tahini, lemon juice, water, garlic, salt).  
+* **Garnish:** Sprinkle with toasted pumpkin seeds and chopped fresh cilantro.  
+
+*Why it works:* Combines the roasted‑vegetable ideas you’ve explored (M4, M6) with a plant‑based protein (M7) for a balanced, nutrient‑dense bowl.
+
+---
+
+### Quick Tips for Efficient Meal Prep
+| Step | Tip |
+|------|-----|
+| **Batch‑cook quinoa** | Cook a large pot (2 cups dry) and store in airtight containers; it keeps 4‑5 days in the fridge. |
+| **Roast everything together** | Use a single sheet pan (or two) and spread veggies and proteins in a single layer; this saves oven time. |
+| **Portion sauces separately** | Keep dressings and sauces in small jars so you can add them fresh each day and avoid soggy meals. |
+| **Label & date** | Write the prep date on each container; most cooked foods stay safe for 4‑5 days. |
+
+Feel free to mix and match any of the proteins, veggies, or seasonings above to keep things interesting throughout the week. Let me know if you’d like a detailed recipe for any one of these dishes!",True,preference,yes,64.68,20,episode/search:5 fact/search:13 theme:2,11878,4391,1381,ok,
+nocturne,longmemeval-s,test,1e043500,1e043500,single-session-user,single-session-user,False,What is the name of the playlist I created on Spotify?,Summer Vibes,The playlist you created on Spotify is called **“Summer Vibes.”**【M4】,True,default,yes,110.82,12,episode/search:5 fact/search:5 theme:2,11924,3512,237,ok,
+nocturne,longmemeval-s,test,21436231,21436231,single-session-user,single-session-user,False,How many largemouth bass did I catch on my fishing trip to Lake Michigan?,12,You caught 12 largemouth bass on your last Lake Michigan fishing trip [M3].,True,default,yes,45.28,12,episode/search:5 fact/search:5 theme:2,11465,3007,235,ok,
+nocturne,longmemeval-s,test,25e5aa4f,25e5aa4f,single-session-user,single-session-user,False,Where did I complete my Bachelor's degree in Computer Science?,"University of California, Los Angeles (UCLA)",You earned your Bachelor’s degree in Computer Science from UCLA [M4].,True,default,yes,50.56,14,episode/search:5 fact/link:1 fact/search:5 fact/theme:1 theme:2,11809,3076,230,ok,
+nocturne,longmemeval-s,test,36580ce8,36580ce8,single-session-user,single-session-user,False,What health issue did I initially think was just a cold?,bronchitis,"You initially thought you were just coming down with a cold, but it turned out to be a bad case of **bronchitis** [M4].",True,default,yes,51.07,14,episode/search:5 fact/search:7 theme:2,11756,3251,246,ok,
+nocturne,longmemeval-s,test,577d4d32,577d4d32,single-session-user,single-session-user,False,What time do I stop checking work emails and messages?,7 pm,You stop checking work‑related emails and messages by 7 p.m. each evening [M3].,True,default,yes,80.21,20,episode/search:5 fact/search:11 fact/theme:2 theme:2,11705,3202,247,ok,
+nocturne,longmemeval-s,test,86b68151,86b68151,single-session-user,single-session-user,False,Where did I buy my new bookshelf from?,IKEA,You bought your new bookshelf from IKEA [M6].,True,default,yes,43.98,19,episode/search:5 fact/link:1 fact/search:6 fact/theme:5 theme:2,11966,3188,217,ok,
+nocturne,longmemeval-s,test,8ebdbe50,8ebdbe50,single-session-user,single-session-user,False,What certification did I complete last month?,Data Science,You completed a Data Science certification last month — the certification you earned in April 2023 [M5].,True,default,yes,82.93,10,episode/search:5 fact/search:3 theme:2,11873,3170,243,ok,
+nocturne,longmemeval-s,test,b86304ba,b86304ba,single-session-user,single-session-user,False,How much is the painting of a sunset worth in terms of the amount I paid for it?,The painting is worth triple what I paid for it.,"Based on what you told me, the painting you bought at the flea market is now valued at roughly **three times the amount you originally paid for it** [M5][M3].",True,default,yes,57.33,20,episode/search:5 fact/link:1 fact/search:12 theme:2,11851,3321,296,ok,
+nocturne,longmemeval-s,test,d52b4f67,d52b4f67,single-session-user,single-session-user,False,Where did I attend my cousin's wedding?,The Grand Ballroom,You said the wedding was held at the **Grand Ballroom** — that’s where you attended your cousin’s wedding【M4】.,True,default,yes,65.22,20,episode/search:5 fact/search:13 theme:2,11799,3208,234,ok,
+nocturne,longmemeval-s,test,ec81a493,ec81a493,single-session-user,single-session-user,False,How many copies of my favorite artist's debut album were released worldwide?,500,Your favorite artist’s debut album was released in a limited edition of 500 copies worldwide [M3].,True,default,yes,54.34,10,episode/search:5 fact/search:3 theme:2,11974,3304,246,ok,
+nocturne,longmemeval-s,test,4dfccbf8,4dfccbf8,temporal-reasoning,temporal-reasoning,False,What did I do with Rachel on the Wednesday two months ago?,I started taking ukulele lessons with Rachel.,"Two months ago, on Wednesday February 1 2023, you began taking ukulele lessons with your friend Rachel — that was the activity you did together that day [M4][M5].",True,temporal,yes,46.85,20,episode/search:5 fact/link:1 fact/search:12 theme:2,11869,3258,356,ok,
+nocturne,longmemeval-s,test,9a707b81,9a707b81,temporal-reasoning,temporal-reasoning,False,How many days ago did I attend a baking class at a local culinary school when I made my friend's birthday cake?,21 days. 22 days (including the last day) is also acceptable.,"The only information I have about the baking class is that you took a class at a local culinary school starting on 2022‑03‑21 ([M3]). Since today is 2022‑04‑15, that date was **25 days ago**.  
+
+I don’t have a more specific date tied to the birthday‑cake bake, so the best estimate is based on the class’s recorded start date.",False,temporal,no,79.62,20,episode/search:5 fact/search:11 fact/theme:2 theme:2,11606,3594,416,ok,
+nocturne,longmemeval-s,test,e4e14d04,e4e14d04,temporal-reasoning,temporal-reasoning,False,How long had I been a member of 'Book Lovers Unite' when I attended the meetup?,Two weeks,"I don’t have a record of how long you’d been a member of ‘Book Lovers Unite’ before you attended the meetup. The memories note that you attended a meetup organized by that group last week, but they don’t specify when you originally joined.",False,temporal,no,34.82,20,episode/search:4 fact/search:12 fact/theme:2 theme:2,11978,3319,362,ok,
+nocturne,longmemeval-s,test,gpt4_385a5000,gpt4_385a5000,temporal-reasoning,temporal-reasoning,False,"Which seeds were started first, the tomatoes or the marigolds?",Tomatoes,"I’m sorry, but I don’t have any record of your tomato or marigold seed‑starting dates in my memories.",False,temporal,no,63.83,20,episode/search:2 episode/split:3 fact/search:13 theme:2,12035,3360,305,ok,
+nocturne,longmemeval-s,test,gpt4_4ef30696,gpt4_4ef30696,temporal-reasoning,temporal-reasoning,False,How many days passed between the day I finished reading 'The Nightingale' and the day I started reading 'The Hitchhiker's Guide to the Galaxy'?,1 day. 2 days (including the last day) is also acceptable.,"I don’t have the specific dates for when you finished *The Nightingale* or when you started reading *The Hitchhiker’s Guide to the Galaxy* in my memories, so I can’t calculate the number of days between them.",False,temporal,no,102.98,20,episode/search:5 fact/search:13 theme:2,11888,3443,376,ok,
+nocturne,longmemeval-s,test,gpt4_4fc4f797,gpt4_4fc4f797,temporal-reasoning,temporal-reasoning,False,How many days passed between the day I received feedback about my car's suspension and the day I tested my new suspension setup?,38 days. 39 days (including the last day) is also acceptable.,"The feedback from the judges was recorded on 2023‑03‑17 [M9].  
+You were preparing for an open track day “tomorrow” in the note dated 2023‑04‑23, which places the actual test day on 2023‑04‑24 [M6].
+
+Counting the days from 2023‑03‑17 to 2023‑04‑24 gives:
+
+- 14 days remaining in March (17 → 31)  
+- 24 days in April (1 → 24)  
+
+**Total = 38 days**.",True,temporal,yes,166.04,13,episode/search:5 fact/search:6 theme:2,11587,3515,430,ok,
+nocturne,longmemeval-s,test,gpt4_98f46fc6,gpt4_98f46fc6,temporal-reasoning,temporal-reasoning,False,"Which event did I participate in first, the charity gala or the charity bake sale?",I participated in the charity bake sale first.,"The charity bake sale was the earlier event—you helped organize it on March 15, 2023 [​M6]—whereas you attended the charity gala on the evening of March 28, 2023 [​M7].",True,temporal,yes,53.88,16,episode/search:5 fact/search:9 theme:2,11908,3292,394,ok,
+nocturne,longmemeval-s,test,gpt4_d6585ce8,gpt4_d6585ce8,temporal-reasoning,temporal-reasoning,False,"What is the order of the concerts and musical events I attended in the past two months, starting from the earliest?","The order of the concerts I attended is: 1. Billie Eilish concert at the Wells Fargo Center in Philly, 2. Free outdoor concert series in the park, 3. Music festival in Brooklyn, 4. Jazz night at a local bar, 5. Queen + Adam Lambert concert at the Prudential Center in Newark, NJ.","Here’s the chronological list of the concerts and music‑related events you’ve mentioned for the last two months, starting with the earliest one you attended:
+
+1. **Billie Eilish concert – Wells Fargo Center, Philadelphia** (March 18 2023) – you went with your sister. 【M16】
+
+2. **Music festival in Brooklyn (indie‑band lineup)** – you attended this with a group of friends; it’s the festival you referenced as “recent” in early April. 【M11】
+
+3. **Glass Animals live set** – you saw them at the same Brooklyn music festival mentioned above. 【M17】
+
+4. **Billie Eilish concert – Philadelphia (again)** – another Billie Eilish show you attended later in April. 【M10】
+
+5. **Queen + Adam Lambert concert – Prudential Center, Newark, NJ** – you saw them live with your parents. 【M18】
+
+These are the only specific concerts or festival appearances recorded in your memories; no other events from the past two months are documented.",False,temporal,no,64.81,20,episode/search:5 fact/search:10 fact/theme:3 theme:2,11850,3767,706,ok,
+nocturne,longmemeval-s,test,gpt4_d6585ce9,gpt4_d6585ce9,temporal-reasoning,temporal-reasoning,False,Who did I go with to the music event last Saturday?,my parents,I don’t have any record of who you attended the music event with last Saturday.,False,temporal,no,49.12,20,episode/search:5 fact/search:8 fact/theme:5 theme:2,11673,3243,329,ok,
+nocturne,longmemeval-s,test,gpt4_fe651585,gpt4_fe651585,temporal-reasoning,temporal-reasoning,False,"Who became a parent first, Rachel or Alex?",Alex,"Based on the information I have, Alex became a parent first—Alex adopted a baby girl in January 2023 [M10]. I don’t have any record of Rachel (the author you mentioned) having become a parent, so I can’t say she did.",True,temporal,yes,44.48,13,episode/search:3 episode/split:2 fact/link:1 fact/search:5 theme:2,11906,3190,326,ok,

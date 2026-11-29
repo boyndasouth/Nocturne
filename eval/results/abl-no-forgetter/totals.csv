@@ -1,0 +1,2 @@
+system,questions,accuracy,task_avg_accuracy,errors,retrieval_p50_ms,retrieval_p95_ms,answer_tokens,sleep_tokens,sleep_calls,judge_tokens,mean_memory_items,mean_episodes,memory_ratio,audit_score,evidence_coverage
+nocturne,30,0.8333,0.8286,0,43.5,169.0,88727,127929,105,11352,15.6,9.4,1.657,,0.9737

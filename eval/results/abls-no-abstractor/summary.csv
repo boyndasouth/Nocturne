@@ -1,0 +1,8 @@
+system,category,n,correct,accuracy,unjudged
+nocturne,abstention,10,9,0.9,0
+nocturne,knowledge-update,10,8,0.8,0
+nocturne,multi-session,10,7,0.7,0
+nocturne,single-session-assistant,10,10,1.0,0
+nocturne,single-session-preference,10,5,0.5,0
+nocturne,single-session-user,10,10,1.0,0
+nocturne,temporal-reasoning,10,3,0.3,0

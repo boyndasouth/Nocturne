@@ -1,0 +1,80 @@
+system,dataset,split,conversation_id,question_id,category,question_type,abstention,question,gold,answer,correct,rubric,judge_raw,retrieval_ms,retrieved,retrieved_via,context_chars,answer_tokens,judge_tokens,status,error
+nocturne,longmemeval-s,dev,031748ae_abs,031748ae_abs,abstention,knowledge-update,True,How many engineers do I lead when I just started my new role as Software Engineer Manager?,The information provided is not enough. You mentioned starting the role as Senior Software Engineer but not Software Engineer Manager.,You lead a team of five engineers in your new role as Software Engineer Manager【M4】.,False,abstention,no,40.75,9,episode/search:6 fact/search:2 theme:1,11613,2970,256,ok,
+nocturne,longmemeval-s,dev,15745da0_abs,15745da0_abs,abstention,single-session-user,True,How long have I been collecting vintage films?,You did not mention this information. You mentioned collecting vintage cameras but not vintage films.,"I don’t have any record in my memories about you collecting vintage films, so I can’t say how long you’ve been doing that.",True,abstention,yes,37.56,18,episode/search:5 fact/search:10 fact/theme:1 theme:2,11581,3151,254,ok,
+nocturne,longmemeval-s,dev,bc8a6e93_abs,bc8a6e93_abs,abstention,single-session-user,True,What did I bake for my uncle's birthday party?,You did not mention this information. You mentioned baking for your niece's birthday party but not your uncle's,I don’t have any record of what you baked for your uncle’s birthday party.,True,abstention,yes,27.14,20,episode/search:5 fact/search:11 fact/theme:2 theme:2,11994,3346,276,ok,
+nocturne,longmemeval-s,dev,6a1eabeb,6a1eabeb,knowledge-update,knowledge-update,False,What was my personal best time in the charity 5K run?,25 minutes and 50 seconds (or 25:50),Your personal best time for the charity 5K run is 25 minutes 50 seconds [M3].,True,knowledge-update,yes,59.67,17,episode/search:5 fact/search:8 fact/theme:2 theme:2,11824,3308,239,ok,
+nocturne,longmemeval-s,dev,7a87bd0c,7a87bd0c,knowledge-update,knowledge-update,False,How long have I been sticking to my daily tidying routine?,4 weeks,You’ve been keeping up your daily tidying routine for four weeks as of today [ M3 ].,True,knowledge-update,yes,22.41,10,episode/search:5 fact/search:3 theme:2,11960,3263,224,ok,
+nocturne,longmemeval-s,dev,d7c942c3,d7c942c3,knowledge-update,knowledge-update,False,Is my mom using the same grocery list method as me?,Yes.,"Yes—your mom is using the same grocery‑list app as you, so you can share lists and keep track of what you need together [M2][M3].",True,knowledge-update,yes,48.2,10,episode/search:5 fact/search:4 theme:1,11959,3128,256,ok,
+nocturne,longmemeval-s,dev,3a704032,3a704032,multi-session,multi-session,False,How many plants did I acquire in the last month?,3,You acquired one plant in the last month—a snake plant that your sister gave you [M3].,False,default,no,28.84,20,episode/search:5 fact/search:13 theme:2,11847,3410,237,ok,
+nocturne,longmemeval-s,dev,60159905,60159905,multi-session,multi-session,False,How many dinner parties have I attended in the past month?,three,"You’ve mentioned three dinner‑party‑type gatherings in the past month:
+
+1. The Italian feast you attended at Sarah’s place — [​M12]  
+2. The low‑key potluck you went to at Alex’s place — [​M5]  
+3. The BBQ gathering you attended at Mike’s place — [​M5]
+
+So, based on the memories I have, you’ve attended **three** dinner parties in the last month.",True,default,yes,42.25,20,episode/search:5 fact/search:12 fact/theme:1 theme:2,11834,3349,312,ok,
+nocturne,longmemeval-s,dev,e25c3b8d,e25c3b8d,multi-session,multi-session,False,How much did I save on the designer handbag at TK Maxx?,$300,You saved $300 on the designer handbag you got at TK Maxx – you paid $200 for a bag that was originally priced at $500 [M3][M9].,True,default,yes,35.28,14,episode/search:5 fact/search:7 theme:2,11839,3328,262,ok,
+nocturne,longmemeval-s,dev,18dcd5a5,18dcd5a5,single-session-assistant,single-session-assistant,False,I'm going back to our previous chat about the Lost Temple of the Djinn one-shot. Can you remind me how many mummies the party will face in the temple?,4,The party will encounter **four** mummies in the temple [M3].,True,default,yes,66.11,10,episode/search:5 fact/search:3 theme:2,11987,3383,251,ok,
+nocturne,longmemeval-s,dev,28bcfaac,28bcfaac,single-session-assistant,single-session-assistant,False,I'm going back to our previous conversation about music theory. You mentioned some online resources for learning music theory. Can you remind me of the website you recommended for free lessons and exercises?,MusicTheory.net,"The site I suggested for free lessons and exercises is **MusicTheory.net** — it offers a full library of interactive lessons, drills and tools at no cost【M3】.",True,default,yes,41.84,17,episode/search:5 fact/search:7 fact/theme:3 theme:2,12026,3193,286,ok,
+nocturne,longmemeval-s,dev,c7cf7dfd,c7cf7dfd,single-session-assistant,single-session-assistant,False,"I'm going back to our previous conversation about traditional Indian embroidery and tailoring techniques. Can you remind me of the name of that online store based in India that sells traditional Indian fabrics, threads, and embellishments?",Nostalgia,"The online store you’re thinking of is **Nostalgia**, which is based in India and offers a wide range of traditional Indian fabrics, threads, and embellishments【M3】.",True,default,yes,55.02,11,episode/search:5 fact/search:4 theme:2,11601,3107,288,ok,
+nocturne,longmemeval-s,dev,32260d93,32260d93,single-session-preference,single-session-preference,False,Can you recommend a show or movie for me to watch tonight?,"The user would prefer recommendations for stand-up comedy specials on Netflix, especially those that are known for their storytelling. They may not prefer recommendations for other genres or platforms.","Sure! Based on what I know about your interests, here are a few options that should fit the mood for a single‑night watch:
+
+### 1. **“The Pyramid Code” (2015) – Documentary Series (Netflix/YouTube)**
+*Why it fits*: It dives deep into the construction, purpose, and the many alternative theories surrounding the Great Sphinx and the Egyptian pyramids—right up your alley if you love ancient Egypt and want a mix of solid scholarship and intriguing speculation.
+
+### 2. **“Mindhunter” (Season 1, Episode 1) – TV Drama (Netflix)**
+*Why it fits*: You’ve just binge‑watched the true‑crime podcast *Crime Junkie*. *Mindhunter* offers a cinematic, psychological take on criminal profiling that feels like true‑crime storytelling but with strong character development and a gripping plot.
+
+### 3. **“The Tim Ferriss Show” – Live‑Stream Episode (YouTube)**
+*Why it fits*: You enjoy self‑improvement podcasts like *How I Built This*. This particular episode features Ferriss chatting with a productivity guru, giving you actionable tips you can apply during your long commute.
+
+### 4. **“John Mulaney: Kid Gorgeous at Radio City” – Stand‑up Special (Netflix)**
+*Why it fits*: As an aspiring stand‑up comedian, watching a master storyteller in action can be both inspiring and educational. It’s the exact style you asked for when looking for storytelling‑heavy specials.
+
+### 5. **“The Great British Bake Off” (Series 10) – Light‑Hearted Competition (Netflix)**
+*Why it fits*: You mentioned an interest in sustainable food choices. This series showcases seasonal, often locally‑sourced ingredients and offers a relaxed, feel‑good viewing experience.
+
+Pick whichever vibe you’re in tonight—whether you want to explore ancient mysteries, satisfy a true‑crime craving, pick up productivity hacks, study comedy storytelling, or enjoy a low‑stress culinary competition. Happy watching!",False,preference,no,75.47,20,episode/search:4 episode/split:1 fact/search:13 theme:2,11933,3706,802,ok,
+nocturne,longmemeval-s,dev,8a2466db,8a2466db,single-session-preference,single-session-preference,False,Can you recommend some resources where I can learn more about video editing?,"The user would prefer responses that suggest resources specifically tailored to Adobe Premiere Pro, especially those that delve into its advanced settings. They might not prefer general video editing resources or resources related to other video editing software.","Sure! Here are a few solid places to deepen your video‑editing knowledge, especially for Adobe Premiere Pro:
+
+1. **Adobe’s Official Documentation & Tutorials** – The best starting point for learning every feature (including the Lumetri Color, Creative, Curves, and Color Match panels) straight from the source.  
+2. **YouTube Channels** –  
+   * **Premiere Bro** – Short, practical walkthroughs of advanced settings and workflow tricks.  
+   * **Video Copilot** – While focused on visual effects, they often cover color‑grading and media‑management techniques that complement Premiere Pro.  
+   * **Adobe Creative Cloud** – The official channel posts deep‑dive series on everything from proxy media to multi‑camera editing.  
+3. **Online Courses** –  
+   * **Udemy** – Look for courses titled “Advanced Adobe Premiere Pro” or “Premiere Pro Color Grading Masterclass.”  
+   * **LinkedIn Learning** – Offers structured playlists on technical SEO audits for video, proxy workflows, and export settings.  
+   * **Skillshare** – Many project‑based classes that walk you through creating a multi‑camera sequence or batch‑exporting with Media Encoder.  
+4. **Community Forums & Blogs** –  
+   * **Reddit’s r/premierepro** – A very active community where you can ask specific questions about proxy media, ingest settings, or export codecs.  
+   * **Adobe Premiere Pro Forum** – Official support threads and user‑shared presets.  
+   * **PremiumBeat Blog** – Frequently publishes articles on color‑grading workflows, proxy creation, and best export practices.  
+
+These resources cover the advanced topics you mentioned (proxy media, multi‑camera editing, export settings, etc.) and will give you plenty of hands‑on practice to master Premiere Pro. Happy editing!",True,preference,yes,40.57,11,episode/search:5 fact/search:4 theme:2,11946,3641,639,ok,
+nocturne,longmemeval-s,dev,d6233ab6,d6233ab6,single-session-preference,single-session-preference,False,I've been feeling nostalgic lately. Do you think it would be a good idea to attend my high school reunion?,"The user would prefer responses that draw upon their personal experiences and memories, specifically their positive high school experiences such as being part of the debate team and taking advanced placement courses. They would prefer suggestions that highlight the potential benefits of attending the reunion, such as reconnecting with old friends and revisiting favorite subjects like history and economics. The user might not prefer generic or vague responses that do not take into account their individual experiences and interests.","I don’t have any specific notes from our past conversations about your high‑school reunion, so I can’t reference anything we’ve discussed before.  
+
+That said, deciding whether to attend a reunion is a personal choice, and here are a few general things to consider:
+
+1. **What you hope to get out of it** – Are you looking to reconnect with old friends, catch up on where people are now, or simply enjoy a bit of nostalgia? Clarifying your goal can help you decide if the event will be rewarding.  
+
+2. **Emotional readiness** – Reunions can bring up a mix of feelings, from happy memories to unresolved issues. If you think the experience will be uplifting rather than stressful, it’s more likely to be a positive experience.  
+
+3. **Logistics** – Think about the date, location, travel costs, and any other commitments you have. If the practical side feels manageable, it’s easier to say “yes.”  
+
+4. **Social comfort** – If you tend to feel anxious in large gatherings, you might plan a strategy: arrive early, bring a friend, or set a time limit for how long you’ll stay.  
+
+5. **Future connections** – Attending can open doors to new networking opportunities—both personally and professionally—especially if classmates have moved into fields you’re interested in (e.g., economics, tech, or academia).  
+
+If the idea of reconnecting feels appealing and the practicalities work for you, giving it a try could be a rewarding way to honor those nostalgic feelings. If you’re unsure, you could always start by reaching out to a few trusted former classmates beforehand to gauge the vibe and see if you’d feel comfortable attending.  
+
+Ultimately, trust your gut: if the thought of going excites you more than it worries you, it’s probably worth a try. If you have any specific concerns (travel, cost, social anxiety, etc.) feel free to share, and I can help you weigh the pros and cons in more detail.",False,preference,no,56.06,19,episode/search:5 fact/search:13 theme:1,11925,3717,728,ok,
+nocturne,longmemeval-s,dev,51a45a95,51a45a95,single-session-user,single-session-user,False,Where did I redeem a $5 coupon on coffee creamer?,Target,"You redeemed a $5 coupon on coffee creamer last Sunday — that’s what you mentioned in your note [M3]. The memory doesn’t specify a particular store or location, only that the coupon was for coffee creamer.",False,default,no,83.22,10,episode/search:7 fact/search:1 theme:2,11641,3272,260,ok,
+nocturne,longmemeval-s,dev,c14c00dd,c14c00dd,single-session-user,single-session-user,False,What brand of shampoo do I currently use?,Trader Joe's,You’re currently using a lavender‑scented shampoo that you picked up at Trader Joe’s – the store’s own brand shampoo [M8].,True,default,yes,66.54,18,episode/search:5 fact/search:8 fact/theme:3 theme:2,11806,3445,255,ok,
+nocturne,longmemeval-s,dev,caf9ead2,caf9ead2,single-session-user,single-session-user,False,How long did it take to move to the new apartment?,5 hours,It took you and your friends about 5 hours to move everything into the new apartment [M3].,True,default,yes,46.7,13,episode/search:5 fact/search:4 fact/theme:2 theme:2,11445,3209,239,ok,
+nocturne,longmemeval-s,dev,gpt4_1e4a8aec,gpt4_1e4a8aec,temporal-reasoning,temporal-reasoning,False,What gardening-related activity did I do two weeks ago?,planting 12 new tomato saplings,Two weeks ago you planted 12 new tomato saplings in your garden [M11].,True,temporal,yes,39.19,20,episode/search:5 fact/search:9 fact/theme:4 theme:2,11687,3405,318,ok,
+nocturne,longmemeval-s,dev,gpt4_61e13b3c,gpt4_61e13b3c,temporal-reasoning,temporal-reasoning,False,How many weeks passed between the time I sold homemade baked goods at the Farmers' Market for the last time and the time I participated in the Spring Fling Market?,3 weeks,"The last Farmers’ Market sale was on 2023‑02‑26 (the timestamp of your note in [M4]), and the Spring Fling Market you attended was on 2023‑03‑20 (the “yesterday” referenced in [M5] on 2023‑03‑21).  
+
+From 2023‑02‑26 to 2023‑03‑20 is 22 days, which is **3 full weeks** (plus one extra day).  
+
+**So, three weeks passed between those two events.**",True,temporal,yes,132.05,20,episode/search:5 fact/search:11 fact/theme:2 theme:2,11708,3587,423,ok,

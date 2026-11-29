@@ -1,0 +1,41 @@
+system,dataset,split,conversation_id,question_id,category,question_type,abstention,question,gold,answer,correct,rubric,judge_raw,retrieval_ms,retrieved,retrieved_via,context_chars,answer_tokens,judge_tokens,status,error
+nocturne,longmemeval-s,test,0ddfec37_abs,0ddfec37_abs,abstention,knowledge-update,True,How many autographed football have I added to my collection in the first three months of collection?,The information provided is not enough. You mentioned collecting autographed baseball but not football.,"I don’t have any record of you collecting autographed footballs in the memories you provided, so I can’t say how many you added in the first three months.",True,abstention,yes,44.23,10,episode/search:5 fact/search:3 theme:2,11932,2989,266,ok,
+nocturne,longmemeval-s,test,edced276_abs,edced276_abs,abstention,multi-session,True,How many days did I spend in total traveling in Hawaii and in Seattle?,The information provided is not enough. You mentioned traveling for 10 days in Hawaii but did not mention abything about the trip to Seattle.,"You spent 10 days on your family island‑hopping trip to Hawaii [M5][M9]. I don’t have any record of a trip to Seattle, so I can’t tell you how many days you spent there.",True,abstention,yes,126.48,10,episode/search:5 fact/search:3 theme:2,11861,3022,285,ok,
+nocturne,longmemeval-s,dev,d7c942c3,d7c942c3,knowledge-update,knowledge-update,False,Is my mom using the same grocery list method as me?,Yes.,Yes—your mom is using the same grocery‑list app as you and you’re sharing lists with her [M4].,True,knowledge-update,yes,51.83,10,episode/search:5 fact/search:2 fact/theme:1 theme:2,11981,2978,256,ok,
+nocturne,longmemeval-s,test,e61a7584,e61a7584,knowledge-update,knowledge-update,False,"How long have I had my cat, Luna?",9 months,You’ve had Luna for about 9 months [ M4 ].,True,knowledge-update,yes,41.09,10,episode/search:5 fact/search:3 theme:2,11719,2985,215,ok,
+nocturne,longmemeval-s,test,4f54b7c9,4f54b7c9,multi-session,multi-session,False,How many antique items did I inherit or acquire from my family members?,5,"You have five antique items that came from family members:
+
+1. Vintage diamond necklace (inherited from your grandmother)【M9】  
+2. Antique music box (inherited from your great‑aunt)【M8】  
+3. Depression‑era glassware set (inherited from your mom)【M10】  
+4. Antique tea set (received from your cousin Rachel)【M3】  
+5. Vintage typewriter (belonged to your dad)【M3】
+
+So the total is **5** antique pieces.",True,default,yes,37.06,10,episode/search:5 fact/search:3 theme:2,11705,3269,336,ok,
+nocturne,longmemeval-s,test,gpt4_f2262a51,gpt4_f2262a51,multi-session,multi-session,False,How many different doctors did I visit?,"I visited three different doctors: a primary care physician, an ENT specialist, and a dermatologist.","Based on the information in your memories, you’ve visited two different doctors: Dr. Smith (your primary‑care physician) and Dr. Lee (for the biopsy follow‑up) [M1][M4].",False,default,no,92.05,10,episode/search:5 fact/search:3 theme:2,11868,3261,284,ok,
+nocturne,longmemeval-s,test,1568498a,1568498a,single-session-assistant,single-session-assistant,False,"I'm looking back at our previous chess game and I was wondering, what was the move you made after 27. Kg2 Bd5+?",28. Kg3,After 27… Bd5+ I replied with 28. Kg3. [M3],True,default,yes,57.97,10,episode/search:5 fact/search:3 theme:2,11852,3854,288,ok,
+nocturne,longmemeval-s,test,1c0ddc50,1c0ddc50,single-session-preference,single-session-preference,False,Can you suggest some activities I can do during my commute to work?,"The user would prefer suggestions related to listening to new podcasts or audiobooks, especially the genre beyond true crime or self-improvement, such as history. They may not be interested in activities that require visual attention, such as reading or watching videos, as they are commuting. The user would not prefer general podcast topics such as true crime or self-improvement, as the user wants to explore other topics.","Here are a few ideas you can try on your weekday bike‑commute (about 40 minutes each way) to stay productive, entertained, and make the ride feel shorter:
+
+**Learning & Productivity**  
+1. **Audiobooks or educational podcasts** – pick topics you’ve been curious about (history, science, or the “How I Built This” style stories you already enjoy) [M2][M3].  
+2. **Language practice** – use a short‑lesson app (Duolingo, Babbel, etc.) and aim for a 5‑minute “daily bite” each ride.  
+3. **Daily planning** – mentally run through your to‑do list, prioritize tasks, or record quick voice notes for later.
+
+**Entertainment**  
+1. **Story‑driven podcasts** – try “Stuff You Should Know,” “Radiolab,” or other narrative shows that fit the 40‑minute window.  
+2. **Music playlists** – build a high‑energy set for the first half of the ride and a more relaxed mix for the return leg.  
+3. **Comedy or improv podcasts** – a light‑hearted way to start the day.
+
+**Fun & Mini‑Games (solo)**  
+1. **“License Plate Bingo”** – create a simple bingo card with common plate prefixes you might see around town and mark them off as you ride.  
+2. **“Would You Rather”** – keep a list of quick questions on your phone and answer one each minute.  
+3. **Audio trivia** – use a trivia app that works hands‑free and test yourself on random facts.
+
+**Safety & Practical Tips**  
+* Keep the volume low enough to stay aware of traffic.  
+* Use a bike‑mount or armband so your phone stays visible but out of the way.  
+* A waterproof case protects your device in rain.
+
+Mix and match these activities so the commute stays fresh—one day you might focus on a history podcast, the next you’ll play a quick mental game while you ride. Enjoy the ride!",True,preference,yes,32.55,10,episode/search:5 fact/search:3 theme:2,12082,3575,784,ok,
+nocturne,longmemeval-s,test,8a137a7f,8a137a7f,single-session-user,single-session-user,False,What type of bulb did I replace in my bedside lamp?,Philips LED bulb,You’re using a Philips LED bulb in your bedside lamp — that’s the bulb you have there already [M8].,True,default,yes,104.95,10,episode/search:5 fact/search:1 fact/theme:2 theme:2,11604,3011,267,ok,
+nocturne,longmemeval-s,test,gpt4_65aabe59,gpt4_65aabe59,temporal-reasoning,temporal-reasoning,False,"Which device did I set up first, the smart thermostat or the mesh network system?",Smart thermostat,"I don’t have any record of you setting up a smart thermostat, so I can’t determine which of those two devices you installed first.",False,temporal,no,36.12,10,episode/search:5 fact/search:3 theme:2,11811,3064,354,ok,

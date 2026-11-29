@@ -1,0 +1,8 @@
+system,category,n,correct,accuracy,unjudged
+full-context,abstention,10,8,0.8,0
+full-context,knowledge-update,10,8,0.8,0
+full-context,multi-session,10,7,0.7,0
+full-context,single-session-assistant,10,10,1.0,0
+full-context,single-session-preference,10,7,0.7,0
+full-context,single-session-user,10,10,1.0,0
+full-context,temporal-reasoning,10,7,0.7,0

@@ -1,0 +1,11 @@
+system,dataset,conversation_id,episodes,memory_items,memory_chars,memory_episode,memory_fact,memory_theme,sleep_cycles,facts_created,merges,supersessions,links,archived,audit_score,audit_items,evidence_episodes,evidence_covered,prep_seconds,sleep_tokens,sleep_calls,sleep_cache_hits,sleep_calls_by_stage,truncated_episodes,status,error
+nocturne,longmemeval-s,0ddfec37_abs,225,263,397335,178,80,5,5,88,1,8,42,47,0.8939,33,,,396.13,77365,34,0,extract:12 dedup:3 contradiction:5 linker:5 auditor:5 abstractor:3 auditor.repair:1,,ok,
+nocturne,longmemeval-s,1568498a,241,323,489832,241,80,2,5,85,2,5,29,0,0.8333,36,,,361.13,78712,32,0,extract:12 dedup:3 contradiction:5 linker:5 auditor:5 abstractor:2,,ok,
+nocturne,longmemeval-s,1c0ddc50,278,382,503281,278,100,4,6,105,2,5,37,0,0.8974,39,2,2,887.94,88644,41,2,extract:14 dedup:4 contradiction:6 linker:6 auditor:6 abstractor:5,,ok,
+nocturne,longmemeval-s,4f54b7c9,247,327,466563,247,75,5,5,80,2,5,28,0,0.8548,31,2,2,402.03,83712,36,23,extract:13 dedup:4 contradiction:5 linker:5 auditor:5 abstractor:3 extract.repair:1,,ok,
+nocturne,longmemeval-s,8a137a7f,259,343,492957,259,79,5,6,80,1,1,33,0,0.8846,26,1,1,481.06,78917,40,2,extract:13 dedup:6 contradiction:6 linker:6 auditor:6 abstractor:3,,ok,
+nocturne,longmemeval-s,d7c942c3,262,193,209745,119,72,2,5,76,0,4,27,143,0.92,25,2,2,582.94,73907,33,2,extract:13 dedup:3 contradiction:5 linker:5 auditor:5 abstractor:2,,ok,
+nocturne,longmemeval-s,e61a7584,250,202,242024,115,82,5,5,88,1,6,41,136,0.8824,34,2,2,441.34,83338,37,2,extract:13 dedup:5 contradiction:5 linker:5 auditor:5 abstractor:4,,ok,
+nocturne,longmemeval-s,edced276_abs,272,372,497352,272,94,6,5,95,0,1,52,0,1,33,1,1,565.8,85083,38,1,extract:14 dedup:5 contradiction:5 linker:5 auditor:5 abstractor:4,,ok,
+nocturne,longmemeval-s,gpt4_65aabe59,227,325,495596,227,93,5,5,98,1,5,41,1,0.9559,34,3,3,536.81,78749,33,2,extract:12 dedup:2 contradiction:5 linker:5 auditor:5 abstractor:4,,ok,
+nocturne,longmemeval-s,gpt4_f2262a51,241,367,502460,241,118,8,5,127,1,9,69,0,0.85,40,5,5,776.89,93486,36,3,extract:11 dedup:5 contradiction:5 linker:5 auditor:5 abstractor:5,,ok,

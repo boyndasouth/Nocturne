@@ -1,0 +1,11 @@
+system,dataset,conversation_id,episodes,memory_items,memory_chars,memory_episode,memory_fact,memory_theme,sleep_cycles,facts_created,merges,supersessions,links,archived,audit_score,audit_items,evidence_episodes,evidence_covered,prep_seconds,sleep_tokens,sleep_calls,sleep_cache_hits,sleep_calls_by_stage,truncated_episodes,status,error
+nocturne,longmemeval-s,0ddfec37_abs,225,337,404288,178,145,14,5,155,13,10,121,49,0.875,40,,,113.88,199908,85,80,extract:46 dedup:5 contradiction:13 linker:11 abstractor:5 auditor:5,,ok,
+nocturne,longmemeval-s,1568498a,241,368,493934,241,117,10,5,123,12,6,76,0,0.9125,40,,,118.83,188999,81,76,extract:44 dedup:5 contradiction:12 linker:8 abstractor:5 auditor:5 extract.repair:1 linker.repair:1,,ok,
+nocturne,longmemeval-s,1c0ddc50,278,463,511705,278,165,20,6,172,3,7,122,0,0.9146,41,2,2,155.51,211567,90,83,extract:48 dedup:5 contradiction:15 linker:10 abstractor:5 auditor:6 extract.repair:1,,ok,
+nocturne,longmemeval-s,4f54b7c9,247,406,474134,247,142,17,5,147,10,5,98,0,0.9375,40,2,2,124.99,193017,83,78,extract:45 dedup:5 contradiction:12 linker:11 abstractor:5 auditor:5,,ok,
+nocturne,longmemeval-s,8a137a7f,259,423,500731,259,146,18,6,152,11,6,122,0,0.8929,42,1,1,205.5,202281,88,73,extract:46 dedup:5 contradiction:13 linker:12 abstractor:6 auditor:6,,ok,
+nocturne,longmemeval-s,d7c942c3,262,297,220078,119,161,17,5,169,9,8,122,143,0.9125,40,2,2,133.19,209512,90,85,extract:48 dedup:6 contradiction:15 linker:11 abstractor:5 auditor:5,,ok,
+nocturne,longmemeval-s,e61a7584,250,278,249764,115,148,15,5,154,3,6,101,135,0.9,40,2,2,118.55,202503,86,81,extract:47 dedup:5 contradiction:13 linker:11 abstractor:5 auditor:5,,ok,
+nocturne,longmemeval-s,edced276_abs,272,446,504897,272,155,19,5,159,2,4,118,0,0.95,40,1,1,152.89,203231,85,79,extract:47 dedup:5 contradiction:13 linker:10 abstractor:5 auditor:5,,ok,
+nocturne,longmemeval-s,gpt4_65aabe59,227,420,506026,227,176,17,5,183,10,7,144,0,0.8125,40,3,3,418.19,216898,92,49,extract:47 dedup:6 contradiction:15 linker:13 abstractor:6 auditor:5,,ok,
+nocturne,longmemeval-s,gpt4_f2262a51,241,446,510557,241,182,23,5,194,13,12,117,0,0.9,40,5,5,143.04,219278,91,85,extract:46 dedup:5 contradiction:16 linker:13 abstractor:6 auditor:5,,ok,

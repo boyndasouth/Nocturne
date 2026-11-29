@@ -1,0 +1,41 @@
+system,dataset,split,conversation_id,question_id,category,question_type,abstention,question,gold,answer,correct,rubric,judge_raw,retrieval_ms,retrieved,retrieved_via,context_chars,answer_tokens,judge_tokens,status,error
+nocturne,longmemeval-s,test,0ddfec37_abs,0ddfec37_abs,abstention,knowledge-update,True,How many autographed football have I added to my collection in the first three months of collection?,The information provided is not enough. You mentioned collecting autographed baseball but not football.,"I don’t have any record of you collecting autographed footballs—my memories only mention autographed baseballs (15 initially, then 20 added) [M6][M5]. So I can’t tell you how many footballs you’ve added in the first three months.",True,abstention,yes,52.51,10,episode/search:5 fact/search:3 theme:2,11877,3017,284,ok,
+nocturne,longmemeval-s,test,edced276_abs,edced276_abs,abstention,multi-session,True,How many days did I spend in total traveling in Hawaii and in Seattle?,The information provided is not enough. You mentioned traveling for 10 days in Hawaii but did not mention abything about the trip to Seattle.,"I don’t have any information in my memory about how many days you spent traveling in Hawaii or in Seattle, so I can’t calculate the total for you.",True,abstention,yes,35.03,10,episode/search:5 fact/search:3 theme:2,11848,2985,264,ok,
+nocturne,longmemeval-s,dev,d7c942c3,d7c942c3,knowledge-update,knowledge-update,False,Is my mom using the same grocery list method as me?,Yes.,"Yes—your mom is sharing the same grocery‑list app with you, so you both use the same method for managing your lists [M4].",True,knowledge-update,yes,42.96,10,episode/search:6 fact/search:2 theme:2,11780,2978,266,ok,
+nocturne,longmemeval-s,test,e61a7584,e61a7584,knowledge-update,knowledge-update,False,"How long have I had my cat, Luna?",9 months,You’ve had Luna for about 9 months [ M4 ].,True,knowledge-update,yes,25.22,10,episode/search:5 fact/search:3 theme:2,11788,3009,215,ok,
+nocturne,longmemeval-s,test,4f54b7c9,4f54b7c9,multi-session,multi-session,False,How many antique items did I inherit or acquire from my family members?,5,"You have five antique or vintage family pieces:
+
+1. Antique tea set from your cousin Rachel – acquired [M9]  
+2. Vintage typewriter that belonged to your dad – acquired [M9]  
+3. Vintage diamond necklace inherited from your grandmother – inherited [M8]  
+4. Antique music box inherited from your great‑aunt – inherited [M8]  
+5. Depression‑era glassware set inherited from your mom – inherited [M8]  ",True,default,yes,30.77,10,episode/search:5 fact/search:3 theme:2,11697,3229,332,ok,
+nocturne,longmemeval-s,test,gpt4_f2262a51,gpt4_f2262a51,multi-session,multi-session,False,How many different doctors did I visit?,"I visited three different doctors: a primary care physician, an ENT specialist, and a dermatologist.","You have visited three different doctors: an ENT specialist for chronic sinusitis, Dr. Lee (dermatologist) for the mole biopsy, and your primary‑care physician, Dr. Smith [M8][M9].",True,default,yes,40.71,10,episode/search:5 fact/search:3 theme:2,11973,3266,285,ok,
+nocturne,longmemeval-s,test,1568498a,1568498a,single-session-assistant,single-session-assistant,False,"I'm looking back at our previous chess game and I was wondering, what was the move you made after 27. Kg2 Bd5+?",28. Kg3,"After 27. Kg2 I continued with **Bd5+**, moving my bishop to d5 and delivering check. 【M7】",False,default,no,53.99,10,episode/search:5 fact/search:3 theme:2,11845,4037,307,ok,
+nocturne,longmemeval-s,test,1c0ddc50,1c0ddc50,single-session-preference,single-session-preference,False,Can you suggest some activities I can do during my commute to work?,"The user would prefer suggestions related to listening to new podcasts or audiobooks, especially the genre beyond true crime or self-improvement, such as history. They may not be interested in activities that require visual attention, such as reading or watching videos, as they are commuting. The user would not prefer general podcast topics such as true crime or self-improvement, as the user wants to explore other topics.","Here are a few low‑key activities you can fit into your roughly 40‑minute bike commute (the length of your ride is confirmed in your commute facts) [M8]. Since you already enjoy listening to podcasts while you ride [M2], you can build on that habit and add a few more productive or entertaining options that don’t require looking at a screen or taking your hands off the handlebars.
+
+### Productive / Learning‑focused
+| Activity | How to do it while biking | Why it fits |
+|----------|--------------------------|-------------|
+| **Language practice** | Use an audio‑only lesson from Duolingo, Pimsleur, or Babbel. Play at a comfortable volume and repeat phrases aloud (if safe). | Turns idle time into skill‑building without visual distraction. |
+| **Audiobooks** | Pick a short‑to‑medium length nonfiction or fiction title on Audible, Scribd, or your library app. | You can “read” while you ride, and it’s easy to pause/resume. |
+| **Industry news briefings** | Subscribe to a daily 10‑minute news podcast (e.g., “The Daily” or a niche newsletter turned audio). | Keeps you up‑to‑date for work without scrolling email/social media. |
+| **Mind‑mapping / mental planning** | Use the ride to run through your day’s priorities, visualizing tasks or brainstorming ideas. You can record quick voice notes on your phone if something pops up. | No screen needed; it’s a natural “thinking‑while‑moving” exercise. |
+| **Meditative breathing** | Practice a simple breath‑counting technique (e.g., inhale for 4 seconds, exhale for 6) during flat sections. | Helps you start the day calm and focused. |
+
+### Entertainment / Light‑hearted
+| Activity | How to do it while biking | Why it fits |
+|----------|--------------------------|-------------|
+| **Storytelling podcasts** (e.g., “How I Built This”, “Stuff You Should Know”) | Already a favorite; you can queue a few episodes in advance. | Keeps you entertained while staying on theme [M2]. |
+| **Comedy podcasts or stand‑up clips** | Short 10‑minute sets are perfect for a 40‑minute ride. | Gives a quick mood boost. |
+| **Music playlists** | Curate a “Ride‑Boost” playlist with upbeat tracks that stay at a safe volume. | Adds energy without demanding attention. |
+| **Audio quizzes / trivia** | Apps like Trivia Crack or “QuizUp” have audio‑only modes you can answer verbally. | Engages your brain in a fun way. |
+
+### Safety‑first tips
+* Keep the volume low enough to stay aware of traffic and pedestrians.  
+* Use a single‑earbud or bone‑conduction headphones so one ear stays open.  
+* Mount your phone securely (water‑proof case, bike‑mount) so you can pause or answer calls without fumbling.  
+
+Mix and match these ideas to keep each commute fresh—maybe a language lesson on Monday, a business news briefing on Tuesday, and a comedy podcast on Wednesday. That way you stay productive, entertained, and avoid the email/social‑media rabbit hole you mentioned [M3]. Happy riding!",True,preference,yes,31.39,10,episode/search:5 fact/search:3 theme:2,12025,3827,1065,ok,
+nocturne,longmemeval-s,test,8a137a7f,8a137a7f,single-session-user,single-session-user,False,What type of bulb did I replace in my bedside lamp?,Philips LED bulb,You swapped in a Philips LED bulb for your bedside lamp. 【M8】,True,default,yes,66.11,10,episode/search:6 fact/search:2 theme:2,11773,3049,246,ok,
+nocturne,longmemeval-s,test,gpt4_65aabe59,gpt4_65aabe59,temporal-reasoning,temporal-reasoning,False,"Which device did I set up first, the smart thermostat or the mesh network system?",Smart thermostat,"I don’t have any record of you setting up a smart thermostat in the memories you provided, so I can’t determine which of the two you installed first. The only device mentioned is the mesh network system you upgraded in mid‑January [​M9​].",False,temporal,no,68.27,9,episode/search:5 fact/search:3 theme:1,11921,3109,354,ok,

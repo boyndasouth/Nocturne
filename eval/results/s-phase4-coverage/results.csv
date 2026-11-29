@@ -1,0 +1,34 @@
+system,dataset,split,conversation_id,question_id,category,question_type,abstention,question,gold,answer,correct,rubric,judge_raw,retrieval_ms,retrieved,retrieved_via,context_chars,answer_tokens,judge_tokens,status,error
+nocturne,longmemeval-s,test,0ddfec37_abs,0ddfec37_abs,abstention,knowledge-update,True,How many autographed football have I added to my collection in the first three months of collection?,The information provided is not enough. You mentioned collecting autographed baseball but not football.,"I don’t have any record of autographed footballs in the memories you provided, so I can’t tell how many you added in the first three months of collecting.",True,abstention,yes,30.82,10,episode/search:5 fact/search:3 theme:2,11813,2964,259,ok,
+nocturne,longmemeval-s,test,edced276_abs,edced276_abs,abstention,multi-session,True,How many days did I spend in total traveling in Hawaii and in Seattle?,The information provided is not enough. You mentioned traveling for 10 days in Hawaii but did not mention abything about the trip to Seattle.,"I don’t have any information in my memory about how many days you spent traveling in Hawaii or in Seattle, so I can’t calculate a total for you.",True,abstention,yes,38.05,10,episode/search:5 fact/search:3 theme:2,11713,2961,265,ok,
+nocturne,longmemeval-s,dev,d7c942c3,d7c942c3,knowledge-update,knowledge-update,False,Is my mom using the same grocery list method as me?,Yes.,Yes—your mom is now using the same grocery‑list app that you use [M2][M3].,True,knowledge-update,yes,45.97,9,episode/search:7 fact/search:1 theme:1,11709,3027,249,ok,
+nocturne,longmemeval-s,test,e61a7584,e61a7584,knowledge-update,knowledge-update,False,"How long have I had my cat, Luna?",9 months,You’ve had Luna for about 9 months as of today (2023‑11‑30) [M4].,True,knowledge-update,yes,44.26,9,episode/search:5 fact/search:3 theme:1,11626,2999,223,ok,
+nocturne,longmemeval-s,test,4f54b7c9,4f54b7c9,multi-session,multi-session,False,How many antique items did I inherit or acquire from my family members?,5,"You have five family‑related antique items:
+
+1. Antique tea set from your cousin Rachel – [M9]  
+2. Vintage typewriter that belonged to your dad – [M9]  
+3. Vintage diamond necklace inherited from your grandmother – [M8]  
+4. Antique music box inherited from your great‑aunt – [M8]  
+5. Depression‑era glassware inherited from your mom – [M8]",True,default,yes,56.63,10,episode/search:5 fact/search:3 theme:2,11736,3203,315,ok,
+nocturne,longmemeval-s,test,gpt4_f2262a51,gpt4_f2262a51,multi-session,multi-session,False,How many different doctors did I visit?,"I visited three different doctors: a primary care physician, an ENT specialist, and a dermatologist.","You have visited three different doctors: Dr. Patel (the ENT specialist), Dr. Lee (the dermatologist who performed the mole biopsy), and Dr. Smith (your primary‑care physician who prescribed antibiotics for the UTI) [M1][M8][M9].",True,default,yes,62.87,10,episode/search:5 fact/search:3 theme:2,11773,3206,292,ok,
+nocturne,longmemeval-s,test,1568498a,1568498a,single-session-assistant,single-session-assistant,False,"I'm looking back at our previous chess game and I was wondering, what was the move you made after 27. Kg2 Bd5+?",28. Kg3,After 27. Kg2 Bd5+ I replied with 28. Kg3. 【M3】,True,default,yes,77.3,10,episode/search:5 fact/search:3 theme:2,11903,3920,293,ok,
+nocturne,longmemeval-s,test,1c0ddc50,1c0ddc50,single-session-preference,single-session-preference,False,Can you suggest some activities I can do during my commute to work?,"The user would prefer suggestions related to listening to new podcasts or audiobooks, especially the genre beyond true crime or self-improvement, such as history. They may not be interested in activities that require visual attention, such as reading or watching videos, as they are commuting. The user would not prefer general podcast topics such as true crime or self-improvement, as the user wants to explore other topics.","Here are a few ideas you can try on your bike ride to work — all of them easy to do while staying safe and keeping your ears open enough to hear traffic:
+
+**Productive activities**  
+1. **Audiobooks & podcasts** – Pick a title you’ve been meaning to finish or a series that matches your interests (e.g., “How I Built This,” industry‑specific shows, or a language‑learning podcast).  
+2. **Language practice** – Use short‑lesson apps like Duolingo or Babbel; the bite‑size lessons fit nicely into a 30‑45 minute ride.  
+3. **Daily planning** – Mentally run through your to‑do list, prioritize tasks, and set a quick intention for the day.  
+
+**Entertaining activities**  
+1. **Self‑love music playlists** – Curate a mix of upbeat, body‑positive tracks (your favorite “Brave” by Sara Bareilles is a great starter) to boost mood while you pedal.  
+2. **Comedy or storytelling podcasts** – Light‑hearted shows keep you smiling without demanding visual attention.  
+3. **Guided short meditations** – A 5‑minute mindfulness audio can help you start the day centered and focused.  
+
+**Safety‑first tips**  
+* Keep the volume low enough to stay aware of traffic.  
+* Use a single‑earbud or bone‑conduction headphones if possible.  
+* Secure your phone in a waterproof mount or armband so you can glance at it without taking your hands off the handlebars.  
+
+Mix and match these options to keep each commute fresh and productive! (Based on earlier suggestions [M3] and your love of self‑love music [M2].)",False,preference,no,30.42,10,episode/search:5 fact/search:3 theme:2,12081,3537,853,ok,
+nocturne,longmemeval-s,test,8a137a7f,8a137a7f,single-session-user,single-session-user,False,What type of bulb did I replace in my bedside lamp?,Philips LED bulb,You’re using a Philips LED bulb in your bedside lamp【M7】.,True,default,yes,70.11,9,episode/search:5 fact/search:3 theme:1,11582,2997,231,ok,
+nocturne,longmemeval-s,test,gpt4_65aabe59,gpt4_65aabe59,temporal-reasoning,temporal-reasoning,False,"Which device did I set up first, the smart thermostat or the mesh network system?",Smart thermostat,"I don’t have any record of when you set up a smart thermostat, so I can’t tell which of the two you installed first. The only timing I have is that you upgraded to the mesh network system about three weeks before May 25 2023 [M7].",False,temporal,no,53.41,9,episode/search:5 fact/search:3 theme:1,11803,3116,348,ok,

@@ -1,0 +1,253 @@
+system,dataset,split,conversation_id,question_id,category,question_type,abstention,question,gold,answer,correct,rubric,judge_raw,retrieval_ms,retrieved,retrieved_via,context_chars,answer_tokens,judge_tokens,status,error
+full-context,longmemeval-s,test,09ba9854_abs,09ba9854_abs,abstention,multi-session,True,How much will I save by taking the bus from the airport to my hotel instead of a taxi?,The information provided is not enough. You did not mention how much will the bus take.,"To answer your question about how much you will save, let's look at the costs for getting from the airport to your hotel in Tokyo from the memories:
+
+* **Taxi:** Depending on whether you arrive at Narita Airport or Haneda Airport, a daytime taxi costs around ¥6,000–¥10,000 (roughly $55–$90 USD) from Haneda [M26], or around ¥15,000–¥20,000 (roughly $140–$180 USD) from Narita [M26]. Late-night fares are even higher [M26]. 
+* **Airport Bus:** The Airport Limousine Bus costs around ¥1,000–¥2,000 (roughly $10–$20 USD) from Haneda [M24], or around ¥2,000–¥3,000 (roughly $10–$20 USD / ¥3,200) from Narita [M24, M27, M165]. 
+
+By taking the bus instead of a taxi, you can expect to save roughly:
+* **From Haneda Airport:** Around ¥5,000 to ¥8,000 (or about $35 to $80 USD).
+* **From Narita Airport:** Around ¥13,000 to ¥17,000 (or about $120 to $160 USD). 
+
+*(Note: While you mentioned earlier hearing about a $60 taxi estimate [M27] and a friend mentioning a $10 train ride [M166, M167], the official estimates and ranges recorded in memory are detailed above.)*",False,abstention,no,,0,,505789,116299,533,ok,
+full-context,longmemeval-s,test,2133c1b5_abs,2133c1b5_abs,abstention,knowledge-update,True,How long have I been living in my current apartment in Shinjuku?,The information provided is not enough. You mentioned living in Harajuku but not Shinjuku.,"You have been living in your current apartment in Harajuku for 3 months [M164] (since around mid-July 2023, as you mentioned it had been a month on April 11, 2023 [M47], and 3 months on October 15, 2023 [M164]). 
+
+I don't have any record of you living in Shinjuku; my memories only show that you live in Harajuku [M47, M164].",True,abstention,yes,,0,,492120,111577,347,ok,
+full-context,longmemeval-s,test,2698e78f_abs,2698e78f_abs,abstention,knowledge-update,True,How often do I see Dr. Johnson?,The information provided is not enough. You mentioned seeing Dr. Smith but not Dr. Johnson.,"I don't have that in memory. I have records of you seeing Dr. Smith [M13, M14, M134], but I have no record of a Dr. Johnson.",True,abstention,yes,,0,,497824,115499,257,ok,
+full-context,longmemeval-s,test,29f2956b_abs,29f2956b_abs,abstention,single-session-user,True,How much time do I dedicate to practicing violin every day?,"You did not mention this information. You mentioned practing guitar everyday, but not violin.","Based on your memories, I have no record of you playing or practicing the violin. I do have records of you practicing guitar for 30 minutes daily [M50].",True,abstention,yes,,0,,517469,115652,284,ok,
+full-context,longmemeval-s,test,60bf93ed_abs,60bf93ed_abs,abstention,multi-session,True,How many days did it take for my iPad case to arrive after I bought it?,The information provided is not enough. You did not mention buying an iPad case.,I don't have that in memory.,True,abstention,yes,,0,,506510,114152,239,ok,
+full-context,longmemeval-s,test,6456829e_abs,6456829e_abs,abstention,multi-session,True,How many plants did I initially plant for tomatoes and chili peppers?,The information provided is not enough. You mentioned planting 5 plants for tomatoes but you did not mention chili peppers.,"Based on your memories:
+- You planted **5 tomato plants** initially [M68].
+- There is **no record** in memory regarding how many chili pepper plants you planted.",True,abstention,yes,,0,,492793,114311,337,ok,
+full-context,longmemeval-s,test,88432d0a_abs,88432d0a_abs,abstention,multi-session,True,How many times did I bake egg tarts in the past two weeks?,The information provided is not enough. You did not mention baking egg tarts.,"Based on the memories, let's review all mentions of baking or tarts:
+- You baked a chocolate cake last weekend [M13].
+- You considered making a strawberry tart for an upcoming dinner party [M13, M14, M15].
+
+Counting each distinct item:
+- Chocolate cake (mentioned in [M13])
+- Strawberry tart (mentioned in [M13, M14, M15])
+
+Total distinct items mentioned: 2. However, I have no record of you baking egg tarts in the memories.",True,abstention,yes,,0,,496011,116194,335,ok,
+full-context,longmemeval-s,test,c8090214_abs,c8090214_abs,abstention,temporal-reasoning,True,How many days before I bought my iPad did I attend the Holiday Market?,"The information provided is not enough. You mentioned getting the iPhone 13 Pro and attending the market, but you did not mention buying an iPad.","Based on your memories, there is no mention of you buying an iPad. I don't have that in memory.",True,abstention,yes,,0,,504928,114414,269,ok,
+full-context,longmemeval-s,test,eeda8a6d_abs,eeda8a6d_abs,abstention,multi-session,True,How many fish are there in my 30-gallon tank?,The information provided is not enough. You did not mention that you have a 30-gallon tank.,"I don't have that in memory. I have records of you upgrading a 10-gallon tank for your betta fish, Bubbles [M66], and discussing stocking a 20-gallon tank with fish like neon tetras, golden honey gouramis, a pleco catfish, lemon tetras, and zebra danios [M68, M69, M133, M135], but no mention of a 30-gallon tank or how many fish are in it.",True,abstention,yes,,0,,488579,113609,325,ok,
+full-context,longmemeval-s,test,gpt4_c27434e8_abs,gpt4_c27434e8_abs,abstention,temporal-reasoning,True,"Which project did I start first, the Ferrari model or the Porsche 991 Turbo S model?",The information provided is not enough. You did not mention starting the Porsche 991 Turbo S model.,"Based on your memories, you started the Ferrari 288 GTO model about three weeks ago on a Sunday afternoon [M215, M220]. 
+
+However, there is no record of you starting a Porsche 991 Turbo S model in your memories. I have no record of the rest.",False,abstention,no,,0,,504448,115186,328,ok,
+full-context,longmemeval-s,test,01493427,01493427,knowledge-update,knowledge-update,False,How many new postcards have I added to my collection since I started collecting again?,25,"Let's go through the memories that mention the number of new postcards you added to your collection:
+
+1. You added **17** new postcards when you first started collecting again [M4, M5].
+2. You later added **8** more postcards after visiting a local antique shop [M141].
+3. You also mentioned adding **25** new postcards since you started collecting again [M144].
+
+Total distinct items mentioned: 17, 8, and 25.
+
+You have added a total of **25** new postcards to your collection since you started collecting again (17 + 8 = 25) [M4, M5, M141, M144].",True,knowledge-update,yes,,0,,502465,115233,339,ok,
+full-context,longmemeval-s,test,0f05491a,0f05491a,knowledge-update,knowledge-update,False,How many stars do I need to reach the gold level on my Starbucks Rewards app?,120,"Based on our past conversations, you have mentioned a few different numbers for reaching the Gold level on the Starbucks Rewards app:
+- 300 stars [M24]
+- 400 stars [M25]
+- 125 stars [M26]
+- 120 stars [M238]
+
+You have a total of 4 distinct amounts mentioned in memory.",True,knowledge-update,yes,,0,,495506,113764,284,ok,
+full-context,longmemeval-s,test,4b24c848,4b24c848,knowledge-update,knowledge-update,False,How many tops have I bought from H&M so far?,five,"Based on the memories, you have bought a total of **8** tops from H&M:
+1. Three tops mentioned in [M30] (""I've already bought three tops from H&M"")
+2. Five tops mentioned in [M234] (""I've already got five tops from H&M so far"")",False,knowledge-update,no,,0,,507214,115562,256,ok,
+full-context,longmemeval-s,test,69fee5aa,69fee5aa,knowledge-update,knowledge-update,False,How many pre-1920 American coins do I have in my collection?,38,"Based on your memories, you have 37 pre-1920 American coins in your collection [M100]. 
+
+That is a total of **1** distinct item/number mentioned.",False,knowledge-update,no,,0,,496804,115082,237,ok,
+full-context,longmemeval-s,test,6aeb4375,6aeb4375,knowledge-update,knowledge-update,False,How many Korean restaurants have I tried in my city?,four,"Based on your past conversations, you have tried four Korean restaurants [M232].",True,knowledge-update,yes,,0,,485911,112234,221,ok,
+full-context,longmemeval-s,test,9bbe84a2,9bbe84a2,knowledge-update,knowledge-update,False,What was my previous goal for my Apex Legends level before I updated my goal?,level 100,"Based on your memories, your previous goal was to reach **level 100** before the end of the year [M31], and you later updated it to reach **level 150** [M70, M73].",True,knowledge-update,yes,,0,,497600,113761,268,ok,
+full-context,longmemeval-s,test,a1eacc2a,a1eacc2a,knowledge-update,knowledge-update,False,How many short stories have I written since I started writing regularly?,seven,"Based on your memories, you have written 7 short stories since you started writing regularly [M85, M148].",True,knowledge-update,yes,,0,,511946,114727,230,ok,
+full-context,longmemeval-s,test,ce6d2d27,ce6d2d27,knowledge-update,knowledge-update,False,What day of the week do I take a cocktail-making class?,Friday,You take your cocktail-making class on Fridays [M94].,True,knowledge-update,yes,,0,,503827,115754,209,ok,
+full-context,longmemeval-s,test,eace081b,eace081b,knowledge-update,knowledge-update,False,Where am I planning to stay for my birthday trip to Hawaii?,Oahu,"For your birthday trip to Hawaii, you are planning to stay on Oahu [M196].",True,knowledge-update,yes,,0,,509716,116137,218,ok,
+full-context,longmemeval-s,test,f685340e,f685340e,knowledge-update,knowledge-update,False,How often do I play tennis with my friends at the local park previously? How often do I play now?,"Previously, you play tennis with your friends at the local park every week (on Sunday). Currently, you play tennis every other week (on Sunday).","Based on your past conversations, here is how your tennis schedule has changed:
+
+* **Previously:** You played tennis with your friends on a weekly basis [M7, M11].
+* **Now:** You play tennis with your friends every other week [M202].",True,knowledge-update,yes,,0,,501642,113241,299,ok,
+full-context,longmemeval-s,test,099778bb,099778bb,multi-session,multi-session,False,What percentage of leadership positions do women hold in the my company?,20%,"Based on your past queries, you mentioned that women occupy 20 of the leadership positions in your company [M35], and that there is a total of 100 leadership positions across the company [M216]. Based on these numbers, women hold **20%** of the leadership positions.",True,default,yes,,0,,524392,116556,274,ok,
+full-context,longmemeval-s,test,10d9b85a,10d9b85a,multi-session,multi-session,False,"How many days did I spend attending workshops, lectures, and conferences in April?",3 days,"Based on your memories, here is the distinct item of that type mentioned:
+- A 2-day workshop on machine learning, which you attended on the 17th and 18th of April [M214].
+- A lecture on sustainable development at the public library, which you attended on the 10th of April [M161].
+
+Counting each distinct event once, you spent **2** days attending a workshop (over 2 days) [M214], and **1** day attending a lecture [M161]. In total, you attended events on 3 separate calendar days in April.",True,default,yes,,0,,504437,115528,346,ok,
+full-context,longmemeval-s,test,1192316e,1192316e,multi-session,multi-session,False,What is the total time it takes I to get ready and commute to work?,an hour and a half,"Based on your memories, it takes you 1 hour to get ready in the morning [M60]. Your daily commute to work takes about 30 minutes [M17]. Therefore, the total time it takes to get ready and commute to work is approximately 1 hour and 30 minutes.",True,default,yes,,0,,500453,115470,299,ok,
+full-context,longmemeval-s,test,4bc144e2,4bc144e2,multi-session,multi-session,False,How much did I spend on car wash and parking ticket?,$65,"Based on your records, here is what you spent:
+
+* **Car wash:** $15 (on February 3rd) [M22, M23, M26, M27]
+* **Parking ticket:** $50 (on January 5th) [M229]",True,default,yes,,0,,506332,115931,284,ok,
+full-context,longmemeval-s,test,73d42213,73d42213,multi-session,multi-session,False,What time did I reach the clinic on Monday?,9:00 AM,"Based on our records, you mentioned leaving home at 7:00 AM on Monday for your doctor's appointment and getting back to the office around 1:00 PM [M29, M30]. However, the memories do not specify the exact time you arrived at the clinic.",False,default,no,,0,,501795,114017,279,ok,
+full-context,longmemeval-s,test,ba358f49,ba358f49,multi-session,multi-session,False,How many years will I be when my friend Rachel gets married?,33,"To answer your question about how old you will be when your friend Rachel gets married, let's look at the memories for any mentions of your age, your birth date, or your current age, as well as when Rachel is getting married.
+
+From the memories:
+- Rachel is getting married **next year** (relative to the conversation on September 1, 2022) [M31].
+- You mention being **32** years old in a conversation on September 1, 2022 [M136].
+
+Since you are 32 in 2022 and Rachel is getting married next year (2023), you will be **33** years old when she gets married.",True,default,yes,,0,,498288,115398,355,ok,
+full-context,longmemeval-s,test,d905b33f,d905b33f,multi-session,multi-session,False,What percentage discount did I get on the book from my favorite author?,20%,"Based on your memories, the book from your favorite author was originally priced at $30 [M180], and you purchased it for $24 after a discount [M100]. 
+
+To calculate the percentage discount:
+- The discount amount is $30 - $24 = $6.
+- Divide the discount by the original price: $6 / $30 = 0.20.
+- Convert to a percentage: 20%.
+
+You got a **20%** discount on the book.",True,default,yes,,0,,506279,115817,316,ok,
+full-context,longmemeval-s,test,ef9cf60a,ef9cf60a,multi-session,multi-session,False,How much did I spend on gifts for my sister?,$300,"Based on your memories, you spent around $200 on a silver necklace with a small pendant from Tiffany's as a gift for your sister [M60, M63]. You also previously bought her a $100 gift card to her favorite spa [M252, M256]. That totals approximately $300 spent on gifts for your sister.",True,default,yes,,0,,511170,117227,287,ok,
+full-context,longmemeval-s,test,gpt4_2f8be40d,gpt4_2f8be40d,multi-session,multi-session,False,How many weddings have I attended in this year?,"I attended three weddings. The couples were Rachel and Mike, Emily and Sarah, and Jen and Tom.","To answer your question, let's look through every mention of weddings in your memories:
+
+1. Your cousin's wedding at a vineyard in August [M29, M47, M49, M51].
+2. Your college roommate's (or friend Emily's) wedding in the city with a rooftop garden ceremony [M29, M50].
+3. Your sister's wedding, where you were the maid of honor and helped plan it [M120, M121].
+4. Your friend Jen's wedding at a rustic barn in the countryside [M214, M217].
+
+That is a total of **4** weddings mentioned in your memories.",False,default,no,,0,,505342,114229,382,ok,
+full-context,longmemeval-s,test,gpt4_372c3eed,gpt4_372c3eed,multi-session,multi-session,False,How many years in total did I spend in formal education from high school to the completion of my Bachelor's degree?,10 years,"Based on the memories, let's collect the duration of your formal education from high school to the completion of your Bachelor's degree:
+- You attended Arcadia High School from 2010 to 2014, which is 4 years [M199].
+- You graduated with a Bachelor's in Computer Science from UCLA in 2020, which took you 4 years to complete [M20].
+
+In total, that is **8 years** of formal education across those two stages (4 years of high school plus 4 years for your Bachelor's degree) [M20, M199].",False,default,no,,0,,508188,114843,343,ok,
+full-context,longmemeval-s,test,1d4da289,1d4da289,single-session-assistant,single-session-assistant,False,I was thinking about our previous conversation about data privacy and security. You mentioned that companies use two-factor authentication to enhance security. Can you remind me what kind of two-factor authentication methods you were referring to?,I mentioned biometric authentication or one-time passwords (OTP) as examples of two-factor authentication methods.,"Based on our previous conversation, the two-factor authentication methods mentioned are:
+
+1. **Biometric authentication** [M65]
+2. **One-time passwords (OTP)** [M65]",True,default,yes,,0,,520017,116537,304,ok,
+full-context,longmemeval-s,test,3249768e,3249768e,single-session-assistant,single-session-assistant,False,I'm looking back at our previous conversation about building a cocktail bar. You recommended five bottles to make the widest variety of gin-based cocktails. Can you remind me what the fifth bottle was?,Absinthe,"The fifth bottle recommended for making the widest variety of gin-based cocktails is **Absinthe** [M76]. 
+
+For your reference, the full list of five bottles recommended for gin-based cocktails was:
+1. Sweet Vermouth [M76]
+2. Dry Vermouth [M76]
+3. Campari [M76]
+4. Elderflower Liqueur [M76]
+5. Absinthe [M76]",True,default,yes,,0,,503242,116094,331,ok,
+full-context,longmemeval-s,test,4baee567,4baee567,single-session-assistant,single-session-assistant,False,"I was looking back at our previous chat and I wanted to confirm, how many times did the Chiefs play the Jaguars at Arrowhead Stadium?",The Chiefs played the Jaguars 12 times at Arrowhead Stadium.,"Based on our previous conversations, here is the information:
+
+1. The Kansas City Chiefs and the Jacksonville Jaguars have played each other a total of 23 times (regular season games only, excluding playoffs) [M192].
+2. Out of those games, **12 games** were played at Arrowhead Stadium in Kansas City, Missouri [M193]. 
+3. Of those 12 games at Arrowhead Stadium, the Chiefs won **10 games** (and the Jaguars won 2) [M194].",True,default,yes,,0,,493198,113059,352,ok,
+full-context,longmemeval-s,test,51b23612,51b23612,single-session-assistant,single-session-assistant,False,"I was going through our previous conversation about political propaganda and humor, and I was wondering if you could remind me of that Soviet cartoon you mentioned that mocked Western culture?","Nu, pogodi!","Based on our previous conversation, the Soviet cartoon mentioned that mocked Western culture is ""Nu, pogodi!"" [M203].",True,default,yes,,0,,498946,112977,270,ok,
+full-context,longmemeval-s,test,7161e7e2,7161e7e2,single-session-assistant,single-session-assistant,False,I'm checking our previous chat about the shift rotation sheet for GM social media agents. Can you remind me what was the rotation for Admon on a Sunday?,Admon was assigned to the 8 am - 4 pm (Day Shift) on Sundays.,"Based on the shift rotation sheet for the GM social media agents, Admon worked the **8 am - 4 pm (Day Shift)** on Sunday [M68].",True,default,yes,,0,,500903,114824,300,ok,
+full-context,longmemeval-s,test,ac031881,ac031881,single-session-assistant,single-session-assistant,False,I'm trying to recall what the designation on my jumpsuit was that helped me find the file number in the records room?,The designation on your jumpsuit was 'LIV'.,"The designation on your jumpsuit was ""LIV"" [M38, M41].",True,default,yes,,0,,494906,114786,284,ok,
+full-context,longmemeval-s,test,dc439ea3,dc439ea3,single-session-assistant,single-session-assistant,False,"I was looking back at our previous conversation about Native American powwows and I was wondering, which traditional game did you say was often performed by skilled dancers at powwows?",Hoop Dance,"Based on our previous conversation, the traditional game that is often performed by skilled dancers at powwows is the Hoop Dance [M69].",True,default,yes,,0,,504147,115172,274,ok,
+full-context,longmemeval-s,test,e3fc4d6e,e3fc4d6e,single-session-assistant,single-session-assistant,False,I wanted to follow up on our previous conversation about the fusion breakthrough at Lawrence Livermore National Laboratory. Can you remind me who is the President's Chief Advisor for Science and Technology mentioned in the article?,Dr. Arati Prabhakar,The President's Chief Advisor for Science and Technology is Dr. Arati Prabhakar [M163].,True,default,yes,,0,,513367,114435,271,ok,
+full-context,longmemeval-s,test,eaca4986,eaca4986,single-session-assistant,single-session-assistant,False,I'm looking back at our previous conversation where you created two sad songs for me. Can you remind me what was the chord progression for the chorus in the second song?,C D E F G A B A G F E D C,"I don't have that in memory. While we previously discussed two songs—the first with notes in the verses and chorus [M216], and the second one described as more romantic and heartfelt [M217]—my records for the second song only list the individual notes for each section (starting with `C D E F G A B A G F E D C` for the chorus) rather than specific chord progressions [M217].",True,default,yes,,0,,510143,114431,396,ok,
+full-context,longmemeval-s,test,fca762bc,fca762bc,single-session-assistant,single-session-assistant,False,"I wanted to follow up on our previous conversation about language learning apps. You mentioned a few options, and I was wondering if you could remind me of the one that uses mnemonics to help learners memorize words and phrases?",Memrise,"The language learning app that uses mnemonics to help learners memorize words, phrases, and grammatical concepts is Memrise [M94].",True,default,yes,,0,,499333,114774,274,ok,
+full-context,longmemeval-s,test,06878be2,06878be2,single-session-preference,single-session-preference,False,Can you suggest some accessories that would complement my current photography setup?,The user would prefer suggestions of Sony-compatible accessories or high-quality photography gear that can enhance their photography experience. They may not prefer suggestions of other brands' equipment or low-quality gear.,"Based on your current photography setup, which includes a Sony A7R IV camera [M164, M171], a Sony 24-70mm f/2.8 lens [M168], and your recent purchase of a Godox V1 flash [M164, M166], here are some accessory recommendations that would complement your gear:
+
+1. **Protective Case or Pouch for your Flash**: To protect your new Godox V1, you can choose from hard cases like the Godox V1 Hard Case, Nanuk 915, or Pelican 1060, or soft pouches like the Think Tank Photo Flash Pouch, Lowepro Flash Pouch, or Vello Flash Pouch [M166].
+2. **External Battery Pack**: To keep your Sony A7R IV and other devices charged on the go, consider reliable power banks such as the Anker PowerCore 20000 PD, Mophie Powerstation XXL, Jackery Titan S 20000, Anker PowerCore Fusion, EC Technology 22400mAh, or RavPower 20000mAh [M167].
+3. **Lens Cleaning Supplies**: To safely maintain your Sony 24-70mm f/2.8 lens, pick up a soft dry microfiber cloth, a blower bulb, lens cleaning tissues, and a lens cleaning solution specifically designed for camera optics [M168].
+4. **Heavy-Duty Tripod**: If you are looking for rock-solid stability for your high-resolution camera, the Gitzo GT3543LS (part of the Systematic Series 3) is a premium, highly durable option featuring the G-Lock Ultra leg-locking system [M169, M170].",True,preference,yes,,0,,507927,115479,709,ok,
+full-context,longmemeval-s,test,06f04340,06f04340,single-session-preference,single-session-preference,False,What should I serve for dinner this weekend with my homegrown ingredients?,"The user would prefer dinner suggestions that incorporate their homegrown cherry tomatoes and herbs like basil and mint, highlighting recipes that showcase their garden produce. They might not prefer suggestions that do not utilize these specific ingredients or do not emphasize the use of homegrown elements.","Based on your memories, you have harvested **cherry tomatoes** [M72], and you have **fresh basil and mint** growing [M70]. 
+
+Here are some dinner ideas you can make this weekend using your homegrown ingredients:
+
+1. **Caprese Salad**: A classic Italian salad made with fresh mozzarella, juicy tomatoes, and your homegrown basil leaves, dressed with olive oil and balsamic glaze [M70].
+2. **Pesto Pasta**: Blend your homegrown basil with garlic, pine nuts, Parmesan, and olive oil to create a vibrant pesto sauce. Toss with linguine, cherry tomatoes, and grilled chicken [M70].
+3. **Middle Eastern-Style Salad**: Combine chopped basil and mint with bulgur, cherry tomatoes, cucumbers, feta cheese, and a lemon-tahini dressing [M70].
+4. **Basil and Mint Chimichurri**: Blend basil, mint, parsley, garlic, red pepper flakes, red wine vinegar, and olive oil to create a flavorful Argentinean herb sauce to serve over grilled meat or vegetables [M70].
+5. **Fresh Garden Salad**: Toss mixed greens with your homegrown cherry tomatoes and fresh herbs [M124].
+
+*(Note: I don't have any record in memory of what other ingredients or vegetables you might be growing besides cherry tomatoes, basil, and mint!)*",True,preference,yes,,0,,503040,113955,541,ok,
+full-context,longmemeval-s,test,07b6f563,07b6f563,single-session-preference,single-session-preference,False,Can you suggest some useful accessories for my phone?,"The user would prefer suggestions of accessories that are compatible with an iPhone 13 Pro, such as high-quality screen protectors, durable cases, portable power banks, or phone wallet cases. They may not prefer suggestions of accessories that are not compatible with Apple products or do not enhance the functionality or protection of their phone.","Based on what we've discussed, here are some useful phone accessories you might consider:
+
+1. **Screen Protector:** A durable screen protector (like tempered glass) to prevent scratches and cracks [M184, M198].
+2. **Phone Wallet Case:** A protective case that conveniently stores your cards and cash, though keep in mind options like OtterBox add some bulk [M199, M200].
+3. **Wireless Charging Power Bank:** A Qi-certified power bank to charge your phone on-the-go without dealing with cables [M204].
+
+Let me know if you would like more details or recommendations for any of these!",True,preference,yes,,0,,511933,114819,403,ok,
+full-context,longmemeval-s,test,35a27287,35a27287,single-session-preference,single-session-preference,False,Can you recommend some interesting cultural events happening around me this weekend?,"The user would prefer responses that suggest cultural events where they can practice their language skills, particularly Spanish and French. They would also appreciate if the event has a focus on language learning resources. They would not prefer events that do not provide opportunities for language practice or cultural exchange.","I don't have access to your location in memory, so I don't know where you are [M207]. However, you can find local cultural events and festivals by checking online event platforms like Eventbrite using keywords like ""cultural exchange"" or ""diversity celebration,"" browsing local social media groups, or checking with community centers and language schools [M207].",False,preference,no,,0,,499817,112055,357,ok,
+full-context,longmemeval-s,test,38146c39,38146c39,single-session-preference,single-session-preference,False,I've been feeling like my chocolate chip cookies need something extra. Any advice?,"The user would prefer responses that build upon their previous experimentation with turbinado sugar, suggesting ingredients or techniques that complement its richer flavor. They might not prefer generic cookie-making advice or suggestions that don't take into account their existing use of turbinado sugar.","To give your chocolate chip cookies an extra special touch, you can experiment with different types of sugar, flour, mix-ins, and flavorings:
+
+* **Sugars:** Try replacing some or all of the granulated sugar with turbinado, muscovado, or demerara sugar to add a richer flavor and caramel notes [M184, M189].
+* **Nuts:** Add chopped walnuts, pecans, hazelnuts, almonds, or pistachios for a nice crunch and nutty flavor [M191].
+* **Flour:** Experiment with different flours, like using almond flour for a denser, more tender, and crumbly texture [M261]. 
+* **Toppings and Add-ins:** You can also sprinkle sliced almonds, flaky sea salt, or different types of chocolate on top before baking to enhance the texture and flavor [M184, M262].",True,preference,yes,,0,,502190,117653,502,ok,
+full-context,longmemeval-s,test,57f827a0,57f827a0,single-session-preference,single-session-preference,False,I was thinking about rearranging the furniture in my bedroom this weekend. Any tips?,"The user would prefer responses that take into account their existing plans to replace the bedroom dresser and their interest in mid-century modern style, suggesting furniture layouts that accommodate the new dresser and incorporate elements of this design aesthetic. They might not prefer general furniture arrangement tips or suggestions that do not consider their specific design preferences.","Rearranging your bedroom furniture is a great way to refresh your space! Here are some practical tips to help you get started:
+
+1. **Start with a focal point**: Anchor the room around a primary feature, such as your bed or a window, and arrange the other pieces around it. 
+2. **Measure your space**: Measure both your room and your furniture beforehand to ensure everything fits comfortably and leaves enough clearance to walk around easily.
+3. **Clear the room**: Take everything out or push items to the center if possible. Starting with a blank slate makes it much easier to visualize new layouts.
+4. **Consider traffic flow**: Make sure pathways from the door to the bed, closet, and any other furniture are open and unobstructed.
+5. **Balance the layout**: Distribute visual weight evenly across the room so one side doesn't feel too heavy or cluttered.
+6. **Focus on functionality**: Place items where they make the most sense for your daily routine—for example, keeping nightstands within arm's reach of the bed.
+7. **Test before you lift heavy items**: Use painter's tape on the floor or sketch a quick layout on paper to test ideas before doing the heavy lifting.
+
+Good luck with your bedroom makeover this weekend!",False,preference,no,,0,,510513,116462,550,ok,
+full-context,longmemeval-s,test,75832dbd,75832dbd,single-session-preference,single-session-preference,False,Can you recommend some recent publications or conferences that I might find interesting?,"The user would prefer suggestions related to recent research papers, articles, or conferences that focus on artificial intelligence in healthcare, particularly those that involve deep learning for medical image analysis. They would not be interested in general AI topics or those unrelated to healthcare.","Based on your background and interests in **deep learning for medical image analysis**, particularly advanced topics like **explainable AI (XAI)**, **multi-modal image fusion**, **transfer learning**, and **domain adaptation** [M40, M42, M44, M45], here are some key conferences and recent survey/review publications you might find interesting:
+
+### Key Conferences in the Field
+1. **MICCAI (Medical Image Computing and Computer Assisted Intervention)**: The premier annual conference for research in medical image computing and computer-assisted intervention.
+2. **ISBI (International Symposium on Biomedical Imaging)**: A major joint initiative from the IEEE Signal Processing Society and the IEEE Engineering in Medicine and Biology Society, focusing on biomedical imaging.
+3. **CVPR / ICCV / NeurIPS**: While general computer vision and machine learning conferences, they frequently feature top-tier workshops and tracks dedicated to medical computer vision, XAI, and domain adaptation.
+
+### Recent Review and Survey Publications
+1. **""Explainable AI in Medical Imaging: A Survey""** by Rajpurkar et al. (2020) [M43] – A comprehensive look at XAI techniques across various medical imaging modalities [M43].
+2. **""Domain Adaptation for Medical Image Analysis: A Survey""** by Dou et al. (2020) [M44] – Covers key techniques and applications for making models generalize better across different imaging domains [M44].
+3. **""Multi-Modal Fusion with Deep Neural Networks for Medical Image Analysis""** by Wang et al. (2019) [M44] – Explores advanced integration methods for combining imaging modalities like MRI, CT, and PET [M40, M44].
+4. **""Transfer Learning for Medical Image Analysis: A Review""** by Rajpurkar et al. (2020) [M44] – Examines strategies for leveraging pretrained models when labeled medical datasets are scarce [M40, M44].",True,preference,yes,,0,,495562,112585,703,ok,
+full-context,longmemeval-s,test,75f70248,75f70248,single-session-preference,single-session-preference,False,I've been sneezing quite a bit lately. Do you think it might be my living room?,"The user would prefer responses that consider the potential impact of their cat, Luna, and her shedding on their sneezing, as well as the recent deep clean of the living room and its possible effect on stirring up dust. They might not prefer responses that fail to take into account these specific details previously mentioned, such as generic suggestions or unrelated factors.","Based on our previous conversation, you mentioned having a cat that sheds a lot [M142, M143]. Pet dander and the dust it collects can often trigger sneezing. To help with this, we discussed adding a spider plant or a snake plant to your living room to help purify the air [M144, M145, M146], as well as using a vacuum cleaner with a HEPA filter to trap allergens [M142, M143].",False,preference,no,,0,,518796,115009,389,ok,
+full-context,longmemeval-s,test,b0479f84,b0479f84,single-session-preference,single-session-preference,False,"I've got some free time tonight, any documentary recommendations?","The user would prefer documentary recommendations that are similar in style and theme to 'Our Planet', 'Free Solo', and 'Tiger King', which they have previously enjoyed. They might not prefer recommendations of documentaries that are vastly different in tone or subject matter from these titles. The preferred response utilizes the user's previously mentioned viewing history to suggest documentaries that cater to their tastes.","Since you enjoyed *Tiger King*, *Our Planet*, and *Free Solo* [M196], here are some documentary recommendations on Netflix and other platforms tailored to those interests:
+
+**Nature and Wildlife:**
+1. **Planet Earth** (Netflix) [M196] – Another incredible BBC series similar to *Our Planet* [M196], showcasing stunning natural history footage.
+2. **Blue Planet** (Netflix) [M196] – Explores the marine world with David Attenborough.
+3. **Dynasties** (Netflix) [M196] – Follows the complex family dynamics and social structures of five animal groups, offering a more character-driven, intimate storytelling approach [M197].
+4. **Chasing Coral** (Netflix) [M196] – A personal, urgent, and visually stunning documentary that documents the decline of coral reefs and the impact of climate change [M197].
+
+**True Crime and Mystery:**
+1. **The Keepers** (Netflix) [M196] – A true-crime series investigating a nun's murder in Baltimore.
+2. **The Staircase** (Netflix) [M196] – A classic true-crime documentary series about a murder trial.
+3. **The Jinx: The Life and Deaths of Robert Durst** (HBO Max) [M196] – Follows a real-estate heir accused of multiple murders.
+4. **Abducted in Plain Sight** (Netflix) [M196] – A shocking true story of a family's dark secrets.",True,preference,yes,,0,,504963,114321,610,ok,
+full-context,longmemeval-s,test,b6025781,b6025781,single-session-preference,single-session-preference,False,"I'm planning my meal prep next week, any suggestions for new recipes?","The user would prefer responses that suggest healthy meal prep recipes, especially those that incorporate quinoa and roasted vegetables, and offer variations in protein sources. They might appreciate suggestions that build upon their existing preferences, such as new twists on chicken Caesar salads or turkey and avocado wraps. The user may not prefer responses that suggest unhealthy or high-calorie meal prep options, or those that deviate significantly from their established healthy eating habits.","Here are some new meal prep recipe suggestions you can try:
+
+1. **Lentil Bolognese**: A heart-healthy, plant-based protein dish made with lentils, mixed mushrooms, onion, garlic, carrot, celery, crushed tomatoes, and spices, which pairs wonderfully with quinoa and roasted vegetables [M95].
+2. **Roasted Sweet Potatoes with Fresh Rosemary**: A simple and delicious side or meal prep addition made by tossing cubed sweet potatoes with olive oil, fresh rosemary, salt, and pepper before roasting [M98].
+3. **Chicken Fajitas**: Sautéed chicken breast seasoned with lime juice, olive oil, garlic, and spices, served with bell peppers, onions, and whole-grain tortillas [M122].
+4. **Roasted Vegetable Quesadillas**: Tortillas filled with roasted vegetables like zucchini, bell peppers, and onions, topped with salsa, avocado, and sour cream [M122].
+5. **Grilled Chicken Tacos with Mango Salsa**: Marinated grilled chicken served with fresh mango salsa, mixed greens, and whole-grain tortillas [M122].
+6. **Vegan Black Bean and Sweet Potato Enchiladas**: Tortillas filled with roasted sweet potatoes and black beans, topped with dairy-free enchilada sauce and avocado sour cream [M122].",True,preference,yes,,0,,506085,116557,668,ok,
+full-context,longmemeval-s,test,1e043500,1e043500,single-session-user,single-session-user,False,What is the name of the playlist I created on Spotify?,Summer Vibes,"The name of the playlist you created on Spotify is ""Summer Vibes"" [M66].",True,default,yes,,0,,512899,115188,237,ok,
+full-context,longmemeval-s,test,21436231,21436231,single-session-user,single-session-user,False,How many largemouth bass did I catch on my fishing trip to Lake Michigan?,12,"Based on the memories, you caught 12 largemouth bass on your last trip to Lake Michigan [M37]. 
+
+That is a total of **1** distinct item/number mentioned.",True,default,yes,,0,,495087,114151,269,ok,
+full-context,longmemeval-s,test,25e5aa4f,25e5aa4f,single-session-user,single-session-user,False,Where did I complete my Bachelor's degree in Computer Science?,"University of California, Los Angeles (UCLA)",You completed your Bachelor's degree in Computer Science at UCLA [M196].,True,default,yes,,0,,506078,115811,229,ok,
+full-context,longmemeval-s,test,36580ce8,36580ce8,single-session-user,single-session-user,False,What health issue did I initially think was just a cold?,bronchitis,"Based on your memories, you initially thought you just had a cold, but it turned out to be a bad case of bronchitis [M236].",True,default,yes,,0,,498920,113391,253,ok,
+full-context,longmemeval-s,test,577d4d32,577d4d32,single-session-user,single-session-user,False,What time do I stop checking work emails and messages?,7 pm,You stop checking work emails and messages by 7 pm [M221].,True,default,yes,,0,,515341,114870,251,ok,
+full-context,longmemeval-s,test,86b68151,86b68151,single-session-user,single-session-user,False,Where did I buy my new bookshelf from?,IKEA,You bought your new bookshelf from IKEA [M182].,True,default,yes,,0,,509090,114120,219,ok,
+full-context,longmemeval-s,test,8ebdbe50,8ebdbe50,single-session-user,single-session-user,False,What certification did I complete last month?,Data Science,"Based on your memories, you completed your certification in Data Science last month [M205, M208].",True,default,yes,,0,,504824,116459,232,ok,
+full-context,longmemeval-s,test,b86304ba,b86304ba,single-session-user,single-session-user,False,How much is the painting of a sunset worth in terms of the amount I paid for it?,The painting is worth triple what I paid for it.,"Based on your memories, you mentioned that your flea market find—which you noted is a painting [M222] of a sunset [implied context from the conversation about finding a valuable piece of art at a flea market]—is actually worth triple what you paid for it [M222]. Beyond stating that it is worth three times your purchase price, the memories do not contain the specific monetary amount you paid for it.",True,default,yes,,0,,474961,113049,344,ok,
+full-context,longmemeval-s,test,d52b4f67,d52b4f67,single-session-user,single-session-user,False,Where did I attend my cousin's wedding?,The Grand Ballroom,You attended your cousin's wedding at the **Grand Ballroom** [M221].,True,default,yes,,0,,507533,115237,232,ok,
+full-context,longmemeval-s,test,ec81a493,ec81a493,single-session-user,single-session-user,False,How many copies of my favorite artist's debut album were released worldwide?,500,"Based on your memories, the limited edition signed poster from your favorite artist's debut album was released in **500** copies worldwide [M197]. 
+
+Total distinct item count: 1 (the 500 copies mentioned).",True,default,yes,,0,,528294,116084,264,ok,
+full-context,longmemeval-s,test,4dfccbf8,4dfccbf8,temporal-reasoning,temporal-reasoning,False,What did I do with Rachel on the Wednesday two months ago?,I started taking ukulele lessons with Rachel.,"Based on your memories, two months ago on Wednesday, February 1, 2023, you started taking ukulele lessons with your friend Rachel [M210].",True,temporal,yes,,0,,509514,115243,346,ok,
+full-context,longmemeval-s,test,9a707b81,9a707b81,temporal-reasoning,temporal-reasoning,False,How many days ago did I attend a baking class at a local culinary school when I made my friend's birthday cake?,21 days. 22 days (including the last day) is also acceptable.,"Based on your memories, you took a baking class at a local culinary school on 2022-03-21 [M100]. You baked a chocolate cake for your friend's birthday on 2022-04-10 [M260]. 
+
+The memories do not record you baking that birthday cake at the culinary school on the same day you took the class.",False,temporal,no,,0,,495503,118249,467,ok,
+full-context,longmemeval-s,test,e4e14d04,e4e14d04,temporal-reasoning,temporal-reasoning,False,How long had I been a member of 'Book Lovers Unite' when I attended the meetup?,Two weeks,"Based on your memories, you joined the Facebook group ""Book Lovers Unite"" 3 weeks before May 28, 2023 [P216], and you attended the meetup ""last week"" [M43]. Therefore, you had been a member for about **2 weeks** when you attended the meetup.",True,temporal,yes,,0,,507452,115250,361,ok,
+full-context,longmemeval-s,test,gpt4_385a5000,gpt4_385a5000,temporal-reasoning,temporal-reasoning,False,"Which seeds were started first, the tomatoes or the marigolds?",Tomatoes,"Based on your memories, the tomatoes (along with peppers and cucumbers) were started first on **February 20th** [M172], and the marigold seeds were started later, arriving and being started on **March 3rd** [M177]. Therefore, the tomatoes came first.",True,temporal,yes,,0,,496453,113482,347,ok,
+full-context,longmemeval-s,test,gpt4_4ef30696,gpt4_4ef30696,temporal-reasoning,temporal-reasoning,False,How many days passed between the day I finished reading 'The Nightingale' and the day I started reading 'The Hitchhiker's Guide to the Galaxy'?,1 day. 2 days (including the last day) is also acceptable.,"To answer your question, let's find the dates for both events in the memories:
+
+- You finished reading *The Nightingale* on **2022-01-15** [M46].
+- You started reading *The Hitchhiker's Guide to the Galaxy* on **2022-01-16** [M191].
+
+There is **1 day** (or less than 24 hours) between those two days.",True,temporal,yes,,0,,504154,115290,418,ok,
+full-context,longmemeval-s,test,gpt4_4fc4f797,gpt4_4fc4f797,temporal-reasoning,temporal-reasoning,False,How many days passed between the day I received feedback about my car's suspension and the day I tested my new suspension setup?,38 days. 39 days (including the last day) is also acceptable.,"To answer your question, let's look at the relevant dates in your memories:
+
+1. **Feedback about your car's suspension**: Mentioned on **2023-03-17** (Friday), where you noted getting feedback from judges that your car's suspension was too soft [M110, M115].
+2. **Testing your new suspension setup**: Mentioned on **2023-04-23** (Sunday), where you stated you were preparing for an open track day the next day (April 24th) to test your car's new suspension setup [M196, M200].
+
+Counting the days between March 17, 2023, and April 23, 2023, **37 days** passed.",False,temporal,no,,0,,498344,116361,472,ok,
+full-context,longmemeval-s,test,gpt4_98f46fc6,gpt4_98f46fc6,temporal-reasoning,temporal-reasoning,False,"Which event did I participate in first, the charity gala or the charity bake sale?",I participated in the charity bake sale first.,"Based on your memories:
+- You organized a charity bake sale at your office on **March 15, 2023** [M34].
+- You attended a charity gala on **March 28, 2023** [M199].
+
+Therefore, you participated in the charity bake sale first [M34, M199].",True,temporal,yes,,0,,513964,115662,350,ok,
+full-context,longmemeval-s,test,gpt4_d6585ce8,gpt4_d6585ce8,temporal-reasoning,temporal-reasoning,False,"What is the order of the concerts and musical events I attended in the past two months, starting from the earliest?","The order of the concerts I attended is: 1. Billie Eilish concert at the Wells Fargo Center in Philly, 2. Free outdoor concert series in the park, 3. Music festival in Brooklyn, 4. Jazz night at a local bar, 5. Queen + Adam Lambert concert at the Prudential Center in Newark, NJ.","Based on your memories, here are the concerts and musical events you attended in the past two months (from February 22, 2023, to April 22, 2023), in chronological order starting from the earliest:
+
+1. **Billie Eilish concert at the Wells Fargo Center in Philly** (attended on March 18, 2023) [M6]
+2. **Free outdoor concert series in the park** (attended on March 25, 2023) [M87]
+3. **Music festival in Brooklyn** featuring your favorite indie bands (attended before April 1, 2023) [M110, M114]
+4. **Jazz night at a local bar** (attended on April 8, 2023) [M131]",False,temporal,no,,0,,494585,113529,558,ok,
+full-context,longmemeval-s,test,gpt4_d6585ce9,gpt4_d6585ce9,temporal-reasoning,temporal-reasoning,False,Who did I go with to the music event last Saturday?,my parents,"Based on your memories, you went to the Billie Eilish concert at the Wells Fargo Center in Philly with your sister [M1], and you attended a concert with your parents to see Queen with Adam Lambert at the Prudential Center in Newark, NJ [M119]. 
+
+Which music event are you thinking of? If it's another one, I don't have a record of who you went with.",True,temporal,yes,,0,,495418,112729,423,ok,
+full-context,longmemeval-s,test,gpt4_fe651585,gpt4_fe651585,temporal-reasoning,temporal-reasoning,False,"Who became a parent first, Rachel or Alex?",Alex,"Based on the memories, your cousin **Alex** became a parent first in January [M150] (when they adopted a baby girl from China [M154]), while **Rachel** is your sister-in-law who has twins named Jackson and Julia [M204].",True,temporal,yes,,0,,487689,113874,334,ok,

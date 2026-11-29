@@ -1,0 +1,100 @@
+system,dataset,split,conversation_id,question_id,category,question_type,abstention,question,gold,answer,correct,rubric,judge_raw,retrieval_ms,retrieved,retrieved_via,context_chars,answer_tokens,judge_tokens,status,error
+nocturne,longmemeval-s,dev,031748ae_abs,031748ae_abs,abstention,knowledge-update,True,How many engineers do I lead when I just started my new role as Software Engineer Manager?,The information provided is not enough. You mentioned starting the role as Senior Software Engineer but not Software Engineer Manager.,You lead a team of five engineers in your new role as Software Engineer Manager【M4】.,False,abstention,no,38.18,9,episode/search:6 fact/search:2 theme:1,11613,2814,256,ok,
+nocturne,longmemeval-s,dev,15745da0_abs,15745da0_abs,abstention,single-session-user,True,How long have I been collecting vintage films?,You did not mention this information. You mentioned collecting vintage cameras but not vintage films.,I don’t have any information in my memory about you collecting vintage films.,True,abstention,yes,20.92,10,episode/search:5 fact/search:2 fact/theme:1 theme:2,11845,2984,267,ok,
+nocturne,longmemeval-s,dev,bc8a6e93_abs,bc8a6e93_abs,abstention,single-session-user,True,What did I bake for my uncle's birthday party?,You did not mention this information. You mentioned baking for your niece's birthday party but not your uncle's,I don’t have any record of what you baked for your uncle’s birthday party in the memories you provided.,True,abstention,yes,42.95,10,episode/search:5 fact/search:3 theme:2,12051,3131,270,ok,
+nocturne,longmemeval-s,dev,6a1eabeb,6a1eabeb,knowledge-update,knowledge-update,False,What was my personal best time in the charity 5K run?,25 minutes and 50 seconds (or 25:50),Your personal best time for the charity 5K run is 25 minutes 50 seconds [M3].,True,knowledge-update,yes,27.67,10,episode/search:5 fact/search:3 theme:2,11757,3095,239,ok,
+nocturne,longmemeval-s,dev,7a87bd0c,7a87bd0c,knowledge-update,knowledge-update,False,How long have I been sticking to my daily tidying routine?,4 weeks,You’ve been keeping up with your daily tidying routine for **four weeks** [​M3].,True,knowledge-update,yes,23.43,10,episode/search:5 fact/search:3 theme:2,11978,3090,221,ok,
+nocturne,longmemeval-s,dev,d7c942c3,d7c942c3,knowledge-update,knowledge-update,False,Is my mom using the same grocery list method as me?,Yes.,"Yes—your mom is using the same grocery‑list app as you do, so you can share lists and keep track of what you need together [M2][M3].",True,knowledge-update,yes,43.05,9,episode/search:5 fact/search:3 theme:1,11918,2960,258,ok,
+nocturne,longmemeval-s,dev,3a704032,3a704032,multi-session,multi-session,False,How many plants did I acquire in the last month?,3,You acquired one new plant in the past month – the snake plant you received from your sister [M3].,False,default,no,30.33,10,episode/search:5 fact/search:3 theme:2,11801,3233,239,ok,
+nocturne,longmemeval-s,dev,60159905,60159905,multi-session,multi-session,False,How many dinner parties have I attended in the past month?,three,"Based on the recent conversation records, you’ve mentioned attending three dinner‑party‑type gatherings in the past month:
+
+* Sarah’s place (an Italian feast) — mentioned on 2023‑05‑22 [M7]  
+* Alex’s place (a low‑key potluck) — mentioned on 2023‑05‑21 [M5]  
+* Mike’s place (a BBQ with a football game) — also mentioned on 2023‑05‑21 [M5]
+
+So you’ve attended **three** dinner parties in the last month.",True,default,yes,26.82,10,episode/search:5 fact/search:2 fact/theme:1 theme:2,11915,3159,336,ok,
+nocturne,longmemeval-s,dev,e25c3b8d,e25c3b8d,multi-session,multi-session,False,How much did I save on the designer handbag at TK Maxx?,$300,"You bought the designer handbag at TK Maxx for $200, even though its original price was $500, so you saved about **$300** on the purchase【M3】【M9】.",True,default,yes,41.63,10,episode/search:5 fact/search:3 theme:2,11810,3186,261,ok,
+nocturne,longmemeval-s,dev,18dcd5a5,18dcd5a5,single-session-assistant,single-session-assistant,False,I'm going back to our previous chat about the Lost Temple of the Djinn one-shot. Can you remind me how many mummies the party will face in the temple?,4,The party will encounter **four mummies** in the temple [M3].,True,default,yes,47.8,10,episode/search:5 fact/search:3 theme:2,11987,3219,251,ok,
+nocturne,longmemeval-s,dev,28bcfaac,28bcfaac,single-session-assistant,single-session-assistant,False,I'm going back to our previous conversation about music theory. You mentioned some online resources for learning music theory. Can you remind me of the website you recommended for free lessons and exercises?,MusicTheory.net,"Sure! The site I recommended for free music‑theory lessons and interactive exercises is **MusicTheory.net** — it offers a wide range of tutorials, drills and tools at no cost【M3】【M8】.",True,default,yes,56.84,10,episode/search:5 fact/search:3 theme:2,11433,2891,291,ok,
+nocturne,longmemeval-s,dev,c7cf7dfd,c7cf7dfd,single-session-assistant,single-session-assistant,False,"I'm going back to our previous conversation about traditional Indian embroidery and tailoring techniques. Can you remind me of the name of that online store based in India that sells traditional Indian fabrics, threads, and embellishments?",Nostalgia,"The online store based in India that offers a wide range of traditional Indian fabrics, threads, and embellishments is **Nostalgia**【M3】.",True,default,yes,63.61,10,episode/search:5 fact/search:3 theme:2,11530,2928,274,ok,
+nocturne,longmemeval-s,dev,32260d93,32260d93,single-session-preference,single-session-preference,False,Can you recommend a show or movie for me to watch tonight?,"The user would prefer recommendations for stand-up comedy specials on Netflix, especially those that are known for their storytelling. They may not prefer recommendations for other genres or platforms.","Sure! Based on what you’ve shared, here are a few options that line up with your interests:
+
+### 1. **“The Pyramid Code” (TV Documentary Series)**
+- **Why it fits:** You love ancient Egypt and the mysteries of the pyramids [M1]. This six‑part series dives deep into the archaeology, engineering, and possible hidden meanings behind the Great Pyramids, mixing stunning visuals with scholarly interviews. It’s both entertaining and intellectually satisfying.
+
+### 2. **“The Staircase” (Netflix True‑Crime Documentary)**
+- **Why it fits:** You’ve been binge‑listening to true‑crime podcasts like *Crime Junkie* [M9]. This gripping, multi‑season documentary follows the murder trial of Michael Peterson and offers the same slow‑burn, detail‑rich storytelling that keeps true‑crime fans hooked.
+
+### 3. **“The Comedy Store: Live from the Comedy Store” (Netflix Stand‑Up Special)**
+- **Why it fits:** As an aspiring stand‑up comedian interested in storytelling specials [M10], this collection showcases a variety of comedians (including up‑and‑comers) performing at the iconic Comedy Store. You’ll pick up different pacing, narrative arcs, and stagecraft techniques you can apply to your own act.
+
+### 4. **“The Great British Bake Off” (Netflix/Prime) – Light‑Hearted Productivity Boost**
+- **Why it fits:** You’re looking to improve productivity and make the most of a long commute [M6]. While not a traditional “productivity” show, the gentle pacing, clear step‑by‑step baking processes, and focus on incremental improvement can be surprisingly motivating and a pleasant way to unwind after a busy day.
+
+### 5. **“The Secret of Kells” (Animated Film)**
+- **Why it fits:** If you want something a bit different but still steeped in history, this beautifully animated film explores medieval manuscript creation (a nod to your recent interest in the Voynich Manuscript interview). It’s visually stunning and offers a quick, 75‑minute escape.
+
+Pick whichever vibe you’re in the mood for—mystery, true crime, comedy craft, productivity‑friendly, or historical animation. Enjoy your night!",False,preference,no,52.69,10,episode/search:5 fact/search:3 theme:2,11918,3567,713,ok,
+nocturne,longmemeval-s,dev,8a2466db,8a2466db,single-session-preference,single-session-preference,False,Can you recommend some resources where I can learn more about video editing?,"The user would prefer responses that suggest resources specifically tailored to Adobe Premiere Pro, especially those that delve into its advanced settings. They might not prefer general video editing resources or resources related to other video editing software.","Here are a handful of reliable resources you can use to deepen your video‑editing knowledge—especially if you’re working with Adobe Premiere Pro, which you’ve mentioned you already enjoy using [M8][M9].
+
+### 1. Official Adobe Learning Hub  
+* **Adobe Help Center & Tutorials** – Step‑by‑step guides for everything from basic cuts to the Lumetri Color panels, Creative panel, Curves, and Color Match.  
+* **Adobe Creative Cloud YouTube Channel** – Short videos that walk through specific features (e.g., proxy workflow, multi‑camera editing).  
+
+### 2. Structured Online Courses  
+| Platform | Course (free/paid) | Focus |
+|----------|-------------------|-------|
+| **LinkedIn Learning** | *Premiere Pro Essential Training* (paid, often free trial) | End‑to‑end workflow, advanced color grading, export settings. |
+| **Udemy** | *Adobe Premiere Pro – Video Editing in 2024* (paid) | Practical projects, proxy media, multi‑camera editing. |
+| **Skillshare** | *Mastering Premiere Pro: From Basics to Pro* (subscription) | Creative effects, motion graphics integration. |
+
+### 3. Community‑Driven Learning  
+* **r/premierepro (Reddit)** – Real‑world questions, workflow tips, and user‑generated presets.  
+* **Adobe Support Community** – Searchable archives of troubleshooting threads; great for niche settings.  
+* **YouTube Channels** –  
+  * **Premiere Bro** – Concise tutorials on specific tools (e.g., Lumetri Color Match).  
+  * **Video Copilot** – Advanced effects and integration with After Effects.  
+
+### 4. Books & Reference Guides  
+* **“Adobe Premiere Pro Classroom in a Book (2024 Edition)”** – Official training workbook with downloadable project files.  
+* **“The Art of Color Grading”** – Covers color theory and practical use of the Lumetri panels (useful alongside your current workflow).  
+
+### 5. Practice‑Oriented Resources  
+* **Adobe Media Encoder Preset Packs** – Download free preset collections to experiment with different export codecs and bitrates.  
+* **“Premiere Pro Project Files” on Envato Elements** – Study how professional editors structure timelines, use nested sequences, and apply effects.  
+
+### 6. Specialized Topics (based on your interests)  
+* **Proxy Media & Ingest Settings** – Learn how to create low‑resolution proxies for smoother editing of high‑resolution footage (see my earlier tip list [M3]).  
+* **Multi‑Camera Editing** – Guides on syncing angles and using the Multi‑Camera Monitor.  
+* **Advanced Export Settings** – Deep dive into Media Encoder batch‑export workflows.  
+
+---
+
+**How to get the most out of these resources**
+
+1. **Start with the official tutorials** to solidify the basics of the Lumetri Color Panel you’re already using.  
+2. **Pick one structured course** that matches your current skill level and follow along with a personal project.  
+3. **Join a community forum** (e.g., r/premierepro) and post a short clip you’re working on; ask for feedback on color grading or workflow.  
+4. **Apply what you learn** by recreating a short sequence from a favorite music video or film scene—this forces you to experiment with proxies, multi‑camera setups, and export presets.  
+
+These resources should give you a clear path from beginner techniques to the more advanced settings you’re interested in. Happy editing!",True,preference,yes,29.53,10,episode/search:5 fact/search:3 theme:2,11818,3834,1001,ok,
+nocturne,longmemeval-s,dev,d6233ab6,d6233ab6,single-session-preference,single-session-preference,False,I've been feeling nostalgic lately. Do you think it would be a good idea to attend my high school reunion?,"The user would prefer responses that draw upon their personal experiences and memories, specifically their positive high school experiences such as being part of the debate team and taking advanced placement courses. They would prefer suggestions that highlight the potential benefits of attending the reunion, such as reconnecting with old friends and revisiting favorite subjects like history and economics. The user might not prefer generic or vague responses that do not take into account their individual experiences and interests.","Feeling nostalgic can be a great cue to reconnect with people and parts of your past that shaped who you are today. Attending a high‑school reunion often offers several benefits:
+
+1. **Re‑establishing old connections** – You might run into classmates you’ve lost touch with, and a reunion gives a natural, low‑pressure setting to catch up and maybe revive friendships that could become meaningful again.  
+2. **Gaining perspective** – Seeing where everyone ended up (careers, families, hobbies) can be both inspiring and reassuring, reminding you that life takes many different paths and that you’re not alone in navigating change.  
+3. **Celebrating personal growth** – Reflecting on how far you’ve come since graduation can boost confidence and highlight the skills or interests you’ve developed (for example, your recent focus on antiques and restoration or your academic plans).  
+4. **Creating new memories** – Even though the event is about the past, the experience itself becomes a fresh memory you can look back on fondly.
+
+A few things to consider before deciding:
+
+- **Emotional readiness** – If you think the event might trigger negative feelings (e.g., comparing yourself to others), set a personal boundary: you can stay for a short period or leave whenever you need.  
+- **Logistics** – Check the date, location, and any costs involved. If travel or expenses feel stressful, see if there’s a way to join virtually or meet a smaller group of classmates separately.  
+- **Goals** – Ask yourself what you hope to get out of it. Whether it’s simply “seeing familiar faces,” “networking,” or “sharing your recent projects” (like your antique‑restoration work), having a purpose can make the night feel more rewarding.
+
+If the idea feels appealing and you can manage the practical side, giving it a try could turn that nostalgic feeling into a positive, connecting experience. If you decide to go, consider bringing a small conversation starter—perhaps a photo of a recent restoration project or a story about your upcoming studies in economics—to make it easier to engage with old friends.",False,preference,no,36.16,9,episode/search:5 fact/search:3 theme:1,11930,3514,744,ok,
+nocturne,longmemeval-s,dev,51a45a95,51a45a95,single-session-user,single-session-user,False,Where did I redeem a $5 coupon on coffee creamer?,Target,You redeemed the $5 coupon on coffee creamer last Sunday — that’s what you mentioned in your recent note [M3].,False,default,no,160.49,10,episode/search:7 fact/search:1 theme:2,11641,3117,282,ok,
+nocturne,longmemeval-s,dev,c14c00dd,c14c00dd,single-session-user,single-session-user,False,What brand of shampoo do I currently use?,Trader Joe's,You’re currently using a lavender‑scented shampoo from Trader Joe’s [​M8].,True,default,yes,23.58,10,episode/search:5 fact/search:3 theme:2,11746,3210,234,ok,
+nocturne,longmemeval-s,dev,caf9ead2,caf9ead2,single-session-user,single-session-user,False,How long did it take to move to the new apartment?,5 hours,It took you and your friends about 5 hours to move everything into the new apartment [​M3].,True,default,yes,119.82,10,episode/search:5 fact/search:3 theme:2,11113,2962,238,ok,
+nocturne,longmemeval-s,dev,gpt4_1e4a8aec,gpt4_1e4a8aec,temporal-reasoning,temporal-reasoning,False,What gardening-related activity did I do two weeks ago?,planting 12 new tomato saplings,"Two weeks ago you attended a gardening workshop in your neighborhood, where you learned about companion planting and crop rotation to help plan your garden layout【M6】.",False,temporal,no,29.34,10,episode/search:5 fact/search:2 fact/theme:1 theme:2,11793,3273,336,ok,
+nocturne,longmemeval-s,dev,gpt4_61e13b3c,gpt4_61e13b3c,temporal-reasoning,temporal-reasoning,False,How many weeks passed between the time I sold homemade baked goods at the Farmers' Market for the last time and the time I participated in the Spring Fling Market?,3 weeks,"The Farmers’ Market sale was on 2023‑02‑26 (see [M4]), and the Spring Fling Market visit was on 2023‑03‑20 (the “yesterday” referenced in [M5] dated 2023‑03‑21).  
+The interval between those dates is 22 days, which is a little over 3 weeks (3 weeks + 1 day).",True,temporal,yes,41.42,10,episode/search:5 fact/search:3 theme:2,11754,3304,417,ok,

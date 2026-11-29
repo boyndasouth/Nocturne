@@ -1,0 +1,2 @@
+system,dataset,conversation_id,episodes,memory_items,memory_chars,memory_episode,memory_fact,memory_theme,sleep_cycles,facts_created,merges,supersessions,links,archived,audit_score,audit_items,evidence_episodes,evidence_covered,prep_seconds,sleep_tokens,sleep_calls,sleep_cache_hits,sleep_calls_by_stage,truncated_episodes,status,error
+nocturne,longmemeval-s,3a704032,241,336,503995,241,89,6,5,90,0,1,35,0,,0,2,2,187.68,76289,27,27,extract:11 contradiction:5 linker:5 abstractor:3 dedup:3,,ok,
