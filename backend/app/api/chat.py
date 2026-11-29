@@ -6,7 +6,7 @@ from uuid import UUID
 from fastapi import APIRouter, Depends, HTTPException, status
 from pydantic import AwareDatetime, BaseModel, Field
 
-from app.api.deps import ContainerDep, RoleDep, require_user
+from app.api.deps import ContainerDep, RoleDep, register_end_user, require_user
 from app.llm.client import LLMError, QuotaExhaustedError
 from app.memory.models import Status, Tier
 from app.usage import ANSWER, SLEEP
@@ -85,7 +85,7 @@ class ChatResponse(BaseModel):
     chats_left: int | None = Field(None, description="Messages this account has left today")
 
 
-@router.post("/chat", response_model=ChatResponse)
+@router.post("/chat", response_model=ChatResponse, dependencies=[Depends(register_end_user)])
 async def chat(req: ChatRequest, c: ContainerDep, role: RoleDep) -> ChatResponse:
     c.activity.touch()
     prefer_fallback = False

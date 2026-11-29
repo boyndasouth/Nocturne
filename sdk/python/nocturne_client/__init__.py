@@ -7,10 +7,11 @@ conversation into facts while you're idle: duplicates merged, outdated facts sup
 """
 
 from nocturne_client.client import AsyncNocturne, Nocturne, NocturneError, NotFound, RateLimited
-from nocturne_client.types import Memory, Recall, Remembered, Role, Turn
+from nocturne_client.types import EndUser, Memory, Recall, Remembered, Role, Turn
 
 __all__ = [
     "AsyncNocturne",
+    "EndUser",
     "Memory",
     "NotFound",
     "Nocturne",

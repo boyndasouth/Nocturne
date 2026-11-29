@@ -143,7 +143,7 @@ service_router = APIRouter(tags=["sleep"])
 
 class SleepAllResponse(BaseModel):
     waiting: int = Field(
-        0, description="Memory spaces (account and role) with turns waiting for sleep"
+        0, description="Memory spaces (account, role, end user) with turns waiting"
     )
     started: int = Field(description="Spaces whose sleep cycle ran (wait=true)")
     busy: int = Field(description="Spaces already sleeping")
@@ -186,10 +186,10 @@ async def sleep_all(
     response: Response,
     wait: bool = Query(False, description="Run every cycle before responding (tests)."),
 ) -> SleepAllResponse:
-    """Sleep every memory space (each account's roles) that has conversation turns waiting,
-    one after another. For the scheduled job, with the service key (X-API-Key). By default
-    it starts in the background and answers 202 at once, so a host's request timeout can't
-    cut it short."""
+    """Sleep every memory space (each account's roles and their end users) that has
+    conversation turns waiting, one after another. For the scheduled job, with the service
+    key (X-API-Key). By default it starts in the background and answers 202 at once, so a
+    host's request timeout can't cut it short."""
     if c.guard is not None and await c.guard.sleep_spent():
         return SleepAllResponse(waiting=0, started=0, busy=0, failed=0)
     spaces = sorted(await c.store.pending_by_space())

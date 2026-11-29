@@ -48,6 +48,9 @@ class Settings(BaseSettings):
     # is consolidated by the sleep model later. Repeats of a session's turns don't count.
     limit_turns_per_day: int = Field(300, ge=0)
     max_api_keys: int = Field(10, ge=0)  # active account API keys (0 = no limit)
+    # End users (X-Nocturne-User) per account, across its roles (0 = no limit). Each one's
+    # memory gets sleep cycles of its own, all drawn from the sleep budget below.
+    max_end_users: int = Field(50, ge=0)
     # Across everyone, per UTC day. Keep them under the providers' free quotas (Groq's is a
     # rolling 24h, so leave a margin). Past the answer budget, the sleep model answers.
     answer_tokens_per_day: int = Field(180_000, ge=0)

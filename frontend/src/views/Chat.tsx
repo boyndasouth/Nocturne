@@ -13,12 +13,14 @@ type Msg =
   | { role: "assistant"; res: ChatResponse }
   | { role: "error"; text: string };
 
-/** Each role keeps its own conversation on screen, like its own memory. */
-const storeKey = (role: string) => (role === DEFAULT_ROLE ? "nocturne.chat" : `nocturne.chat.${role}`);
+/** Each role (and end user) keeps its own conversation on screen, like its own memory. */
+const storeKey = (role: string, endUser = "") =>
+  (role === DEFAULT_ROLE ? "nocturne.chat" : `nocturne.chat.${role}`) +
+  (endUser ? `.user.${endUser}` : "");
 
-function loadMsgs(role: string): Msg[] {
+function loadMsgs(role: string, endUser: string): Msg[] {
   try {
-    return JSON.parse(sessionStorage.getItem(storeKey(role)) ?? "[]") as Msg[];
+    return JSON.parse(sessionStorage.getItem(storeKey(role, endUser)) ?? "[]") as Msg[];
   } catch {
     return [];
   }
@@ -27,11 +29,11 @@ function loadMsgs(role: string): Msg[] {
 const SUGGESTIONS = ["Where do I live?", "What am I training for?", "What did I get on my midterm?"];
 
 export function Chat() {
-  const { api, conn, bump, me, readOnly, go, role } = useApp();
+  const { api, conn, bump, me, readOnly, go, role, endUser } = useApp();
   const [chatsLeft, setChatsLeft] = useState<number | null>(null);
   useEffect(() => setChatsLeft(me?.chats_left ?? null), [me]);
   const outOfMessages = chatsLeft === 0;
-  const [msgs, setMsgs] = useState<Msg[]>(() => loadMsgs(role));
+  const [msgs, setMsgs] = useState<Msg[]>(() => loadMsgs(role, endUser));
   const [draft, setDraft] = useState("");
   const [busy, setBusy] = useState(false);
   const [open, setOpen] = useState<string | null>(null);
@@ -39,12 +41,12 @@ export function Chat() {
 
   useEffect(() => {
     try {
-      sessionStorage.setItem(storeKey(role), JSON.stringify(msgs.slice(-60)));
+      sessionStorage.setItem(storeKey(role, endUser), JSON.stringify(msgs.slice(-60)));
     } catch {
       // not kept across reloads
     }
     end.current?.scrollIntoView({ block: "end" });
-  }, [msgs, role]);
+  }, [msgs, role, endUser]);
 
   async function send(text: string) {
     const t = text.trim();

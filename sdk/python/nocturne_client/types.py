@@ -148,3 +148,29 @@ class Role:
             decay_multiplier=float(d.get("decay_multiplier", 1.0)),
             archived=bool(d.get("archived", False)),
         )
+
+
+@dataclass(frozen=True)
+class EndUser:
+    """An end user of your app, with their own memory inside a role."""
+
+    id: str
+    notes: int  # active notes (episodes, facts and themes)
+    facts: int
+    pending: int  # turns waiting for the next sleep cycle
+    created_at: datetime | None = None
+    last_at: datetime | None = None  # when their latest note was recorded
+
+    @classmethod
+    def from_json(cls, d: dict[str, Any]) -> EndUser:
+        def when(v: str | None) -> datetime | None:
+            return datetime.fromisoformat(v) if v else None
+
+        return cls(
+            id=d["id"],
+            notes=int(d.get("notes", 0)),
+            facts=int(d.get("facts", 0)),
+            pending=int(d.get("pending", 0)),
+            created_at=when(d.get("created_at")),
+            last_at=when(d.get("last_at")),
+        )

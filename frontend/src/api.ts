@@ -218,6 +218,16 @@ export type RoleFields = Pick<Role, "name" | "instructions" | "extraction_focus"
 
 export const DEFAULT_ROLE = "default";
 
+/** An end user of an app built on a role, with their own memory (X-Nocturne-User). */
+export interface EndUser {
+  id: string;
+  created_at: string | null;
+  notes: number;
+  facts: number;
+  pending: number;
+  last_at: string | null;
+}
+
 /** An account API key, for the user's own agents (POST /recall, /remember). */
 export interface ApiKey {
   id: string;
@@ -293,8 +303,15 @@ export function explain(err: unknown, conn: Connection): string {
   return `Can't reach the backend at ${conn.url}. Check the URL in Settings, that the server is running, and that CORS_ORIGINS includes ${window.location.origin}.`;
 }
 
-/** `role`: whose memory every call reads and writes (the X-Nocturne-Role header). */
-export function client(conn: Connection, onUnauthorized?: () => void, role: string = DEFAULT_ROLE) {
+/** `role`: whose memory every call reads and writes (the X-Nocturne-Role header).
+ * `endUser`: one end user's memory inside the role (X-Nocturne-User); "" is the role's
+ * shared memory. */
+export function client(
+  conn: Connection,
+  onUnauthorized?: () => void,
+  role: string = DEFAULT_ROLE,
+  endUser = "",
+) {
   const base = conn.url.replace(/\/+$/, "");
 
   async function request<T>(path: string, init?: RequestInit): Promise<T> {
@@ -305,6 +322,7 @@ export function client(conn: Connection, onUnauthorized?: () => void, role: stri
       else if (demoActive()) headers["X-Nocturne-Demo"] = "1";
     } else if (conn.apiKey) headers["X-API-Key"] = conn.apiKey;
     if (role !== DEFAULT_ROLE) headers["X-Nocturne-Role"] = role;
+    if (endUser) headers["X-Nocturne-User"] = endUser;
     if (init?.body) headers["Content-Type"] = "application/json";
     const res = await fetch(base + path, { ...init, headers });
     if (!res.ok) {
@@ -367,6 +385,11 @@ export function client(conn: Connection, onUnauthorized?: () => void, role: stri
         body: JSON.stringify({ name, role_id: roleId }),
       }),
     revokeKey: (id: string) => request<ApiKey>(`/keys/${id}/revoke`, { method: "POST" }),
+    users: () => request<{ users: EndUser[]; limit: number | null }>("/users"),
+    forgetUser: (id: string) =>
+      request<{ id: string; deleted_notes: number }>(`/users/${encodeURIComponent(id)}`, {
+        method: "DELETE",
+      }),
   };
 }
 

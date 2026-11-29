@@ -96,7 +96,7 @@ class SleepRunner:
 
     @property
     def busy(self) -> bool:
-        """Whether the current memory space (owner, role) has a cycle running here."""
+        """Whether the current memory space (owner, role, end user) has a cycle running here."""
         return current_space() in self._busy
 
     def _get_llm(self) -> LLMClient:

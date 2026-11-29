@@ -24,7 +24,7 @@ from pydantic import AwareDatetime, BaseModel, Field, field_validator
 
 from app.agents.episode_writer import TooManyNew, Turn, TurnRole
 from app.agents.responder import build_memory_context
-from app.api.deps import ContainerDep, RoleDep, require_user
+from app.api.deps import ContainerDep, RoleDep, register_end_user, require_user
 from app.llm.prompts import MEMORY_CONTEXT_GUIDE
 from app.memory.models import Status, Tier
 
@@ -168,7 +168,9 @@ class RememberResponse(BaseModel):
     )
 
 
-@router.post("/remember", response_model=RememberResponse)
+@router.post(
+    "/remember", response_model=RememberResponse, dependencies=[Depends(register_end_user)]
+)
 async def remember(req: RememberRequest, c: ContainerDep) -> RememberResponse:
     """Keep conversation turns. Each user turn and the assistant replies after it become
     one episode, like a /chat turn; the next sleep cycle turns them into facts. Only what

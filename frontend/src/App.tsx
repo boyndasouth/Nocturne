@@ -6,6 +6,7 @@ import { Ctx, plural, store, stored, useHashRoute, useLoad } from "./lib";
 import { Keys } from "./components/Keys";
 import { Settings } from "./components/Settings";
 import { RoleEditor, RoleSwitcher } from "./components/Roles";
+import { EndUserPicker } from "./components/EndUsers";
 import { Chat } from "./views/Chat";
 import { MemoryView } from "./views/Memory";
 import { Nights } from "./views/Nights";
@@ -66,13 +67,21 @@ function Workspace({ email, demo = false }: { email: string | null; demo?: boole
   const [dev, setDev] = useState(() => stored("nocturne.dev") === "1");
   const [role, setRoleState] = useState(() => (demo ? DEFAULT_ROLE : stored(ROLE_KEY) || DEFAULT_ROLE));
   const [rolesOpen, setRolesOpen] = useState(false);
+  // Whose memory inside the role: "" is the role's shared memory. Not stored: an end
+  // user's memory is someone else's, so each visit starts on the shared memory.
+  const [endUser, setEndUser] = useState("");
   const [parts, go] = useHashRoute();
   const account = useMemo(() => client(conn, () => void signOut()), [conn]);
-  const api = useMemo(() => client(conn, () => void signOut(), role), [conn, role]);
+  const roleApi = useMemo(() => client(conn, () => void signOut(), role), [conn, role]);
+  const api = useMemo(
+    () => client(conn, () => void signOut(), role, endUser),
+    [conn, role, endUser],
+  );
   const section = parts[0] ?? "chat";
   const setRole = useCallback(
     (id: string) => {
       setRoleState(id);
+      setEndUser(""); // end users belong to one role
       if (!demo) store(ROLE_KEY, id);
     },
     [demo],
@@ -84,9 +93,16 @@ function Workspace({ email, demo = false }: { email: string | null; demo?: boole
   const readOnly = demo || (me.data?.demo ?? false);
   const [rolesKey, setRolesKey] = useState(0);
   const roles = useLoad(() => account.roles(), [account, rolesKey]);
+  const [usersKey, setUsersKey] = useState(0);
+  const users = useLoad(
+    () => (readOnly ? Promise.resolve(null) : roleApi.users()),
+    [roleApi, readOnly, usersKey, refreshKey],
+  );
   const ctx = useMemo(
-    () => ({ api, conn, go, openNote, refreshKey, bump, dev, me: me.data, readOnly, role }),
-    [api, conn, go, openNote, refreshKey, bump, dev, me.data, readOnly, role],
+    () => ({
+      api, conn, go, openNote, refreshKey, bump, dev, me: me.data, readOnly, role, endUser, roleApi,
+    }),
+    [api, conn, go, openNote, refreshKey, bump, dev, me.data, readOnly, role, endUser, roleApi],
   );
 
   const stats = useLoad(() => api.stats(), [api, refreshKey]);
@@ -115,6 +131,20 @@ function Workspace({ email, demo = false }: { email: string | null; demo?: boole
               current={role}
               onChange={setRole}
               onManage={() => setRolesOpen(true)}
+              readOnly={readOnly}
+            />
+          )}
+          {users.data && (
+            <EndUserPicker
+              users={users.data.users}
+              current={endUser}
+              onChange={setEndUser}
+              onForgotten={() => {
+                setUsersKey((k) => k + 1);
+                bump();
+              }}
+              api={roleApi}
+              conn={conn}
               readOnly={readOnly}
             />
           )}
@@ -194,8 +224,8 @@ function Workspace({ email, demo = false }: { email: string | null; demo?: boole
               </button>
             </div>
           )}
-          {/* Remount per role: nothing on screen carries over from another role's memory. */}
-          <div className="stage-view" key={role}>
+          {/* Remount per memory space: nothing on screen carries over from another's. */}
+          <div className="stage-view" key={`${role}/${endUser}`}>
             {section === "memory" ? (
               <MemoryView selected={parts[1] ?? null} />
             ) : section === "nights" ? (

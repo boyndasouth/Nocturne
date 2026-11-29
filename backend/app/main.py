@@ -27,7 +27,7 @@ from app.agents.sleep.runner import (
     postgres_checkpointer,
 )
 from app.agents.sleep.trigger import ActivityClock, IdleTrigger, TriggerPolicy
-from app.api import account, chat, health, ingest, keys, layer, memory, roles, sleep
+from app.api import account, chat, health, ingest, keys, layer, memory, roles, sleep, users
 from app.api.deps import Container
 from app.auth import SupabaseVerifier
 from app.config import Settings, get_settings
@@ -39,6 +39,7 @@ from app.llm.providers import ConfigError, build_online_client, build_sleep_clie
 from app.llm.tracing import Tracer, build_tracer
 from app.memory.apikeys import ApiKeyStore
 from app.memory.cycles import CycleStore
+from app.memory.end_users import EndUserStore
 from app.memory.retriever import HierarchicalRetriever
 from app.memory.roles import RoleStore
 from app.memory.store import MemoryStore
@@ -177,6 +178,7 @@ def create_app(
             sleep_runner=runner,
             activity=activity,
             roles=role_store,
+            end_users=EndUserStore(pool, max_end_users=settings.max_end_users),
             verifier=verifier if settings.auth_mode == "supabase" else None,
             usage=usage,
             guard=guard,
@@ -219,12 +221,13 @@ def create_app(
     app.include_router(roles.router)
     app.include_router(layer.router)
     app.include_router(keys.router)
+    app.include_router(users.router)
     origins = [o.strip().rstrip("/") for o in settings.cors_origins.split(",") if o.strip()]
     if origins:
         app.add_middleware(
             CORSMiddleware,
             allow_origins=origins,
-            allow_methods=["GET", "POST", "PATCH"],
+            allow_methods=["GET", "POST", "PATCH", "DELETE"],
             # Every header the frontend sends; a missing one fails the browser's preflight.
             allow_headers=[
                 "Content-Type",
@@ -232,6 +235,7 @@ def create_app(
                 "Authorization",
                 "X-Nocturne-Demo",
                 "X-Nocturne-Role",
+                "X-Nocturne-User",
             ],  # fmt: skip
             max_age=600,
         )

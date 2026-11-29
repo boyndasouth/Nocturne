@@ -19,6 +19,10 @@ export interface AppCtx {
   readOnly: boolean;
   /** The selected role's id: every call reads and writes that role's memory. */
   role: string;
+  /** The selected end user inside the role ("" = the role's shared memory). */
+  endUser: string;
+  /** Like `api`, but always the role's shared memory (documents for the whole role). */
+  roleApi: Client;
 }
 
 export const Ctx = createContext<AppCtx | null>(null);

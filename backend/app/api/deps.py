@@ -19,10 +19,11 @@ from app.llm.embeddings import Embedder
 from app.llm.tracing import Tracer
 from app.memory.apikeys import ApiKeyStore, is_api_key
 from app.memory.cycles import CycleStore
+from app.memory.end_users import END_USER_RE, EndUserStore, TooManyEndUsers
 from app.memory.retriever import HierarchicalRetriever
 from app.memory.roles import ROLE_ID_RE, Role, RoleStore
 from app.memory.store import MemoryStore
-from app.owner import DEFAULT_ROLE, LOCAL_OWNER, set_owner, set_role
+from app.owner import DEFAULT_ROLE, LOCAL_OWNER, set_end_user, set_owner, set_role
 from app.usage import Guard, UsageStore
 
 
@@ -41,6 +42,7 @@ class Container:
     sleep_runner: SleepRunner
     activity: ActivityClock
     roles: RoleStore
+    end_users: EndUserStore
     verifier: SupabaseVerifier | None = None  # set when AUTH_MODE=supabase
     usage: UsageStore | None = None
     guard: Guard | None = None
@@ -137,11 +139,17 @@ async def require_user(
     container: ContainerDep,
     principal: Annotated[Principal, Depends(require_account)],
     x_nocturne_role: Annotated[str | None, Header()] = None,
+    x_nocturne_user: Annotated[str | None, Header()] = None,
 ) -> Principal:
     """A person's memory in one role: `X-Nocturne-Role` picks it (default 'default'). The
     role must exist and not be archived; every connection this request uses then sees only
     that role's memory. An API key made for one role works only there, and picks it
-    without the header."""
+    without the header.
+
+    `X-Nocturne-User` narrows it to one end user of the app calling (their own memory,
+    plus the role's shared memory when retrieving). Without it, the request acts on the
+    role's shared memory. Endpoints that add memory register a new end user (see
+    register_end_user)."""
     role_id = (x_nocturne_role or "").strip() or principal.key_role or DEFAULT_ROLE
     if principal.key_role is not None and role_id != principal.key_role:
         raise HTTPException(
@@ -156,6 +164,42 @@ async def require_user(
     if role.archived:
         raise HTTPException(status.HTTP_410_GONE, f"role {role_id!r} is archived")
     request.state.role = role
+    end_user = (x_nocturne_user or "").strip()
+    if end_user:
+        if not END_USER_RE.match(end_user):
+            raise HTTPException(
+                status.HTTP_400_BAD_REQUEST,
+                "invalid X-Nocturne-User: 1-128 letters, digits or . _ : @ -",
+            )
+        if not getattr(container.pool, "scoped", False):
+            raise HTTPException(
+                status.HTTP_400_BAD_REQUEST,
+                "X-Nocturne-User needs MEMORY_ISOLATION=true (end users are kept apart by "
+                "row-level security)",
+            )
+        set_end_user(end_user)
+    request.state.end_user = end_user
+    return principal
+
+
+async def register_end_user(
+    request: Request,
+    container: ContainerDep,
+    principal: Annotated[Principal, Depends(require_user)],
+) -> Principal:
+    """For the endpoints that add memory (/remember, /chat, /ingest): a new end user is
+    registered, up to the account's MAX_END_USERS, before anything is written for them.
+    Reads, recall and feedback never register anyone."""
+    end_user = request.state.end_user
+    if end_user:
+        try:
+            await container.end_users.register(end_user)
+        except TooManyEndUsers as exc:
+            raise HTTPException(
+                status.HTTP_429_TOO_MANY_REQUESTS,
+                f"this account has reached its limit of {exc.limit} end users "
+                "(MAX_END_USERS). Forget one (DELETE /users/{id}) or raise the limit",
+            ) from exc
     return principal
 
 

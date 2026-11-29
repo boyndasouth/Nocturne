@@ -82,3 +82,34 @@ def test_agent_loop_through_the_sdk(make_client):
     assert bot.feedback(r.ref_ids(answer)) == 1
     # the default role knows nothing of it
     assert mem.recall("Where do I live?").memories == []
+
+
+def test_an_app_with_many_users_through_the_sdk(make_client):
+    server = make_client(sleep_llm=FakeLLM(sleep_brain), enable_auditor=False)
+    app = nocturne_client.Nocturne(http=server)
+    app.remember([nocturne_client.Turn("user", "My exam is on Friday", occurred_at=JAN)])
+    app.sleep(wait=True)  # the role's shared memory
+
+    ana, ben = app.for_user("ana"), app.for_user("ben")
+    ana.remember([nocturne_client.Turn("user", "I live in Austin", occurred_at=JAN)])
+    ben.remember([nocturne_client.Turn("user", "I moved to Dallas", occurred_at=JAN)])
+    ana.sleep(wait=True)
+    ben.sleep(wait=True)
+
+    def facts(mem) -> list[str]:
+        r = mem.recall("exam? where do I live?", now=JAN_SLEEP + timedelta(days=1))
+        return sorted(m.content for m in r.memories if m.tier == "fact")
+
+    assert facts(ana) == [
+        "The user lives in Austin.",
+        "The user's linear algebra exam is on Friday.",
+    ]
+    assert facts(ben) == [
+        "The user lives in Dallas.",
+        "The user's linear algebra exam is on Friday.",
+    ]
+    assert sorted(u.id for u in app.users()) == ["ana", "ben"]
+
+    assert app.forget_user("ana") > 0
+    assert facts(ana) == ["The user's linear algebra exam is on Friday."]
+    assert [u.id for u in app.users()] == ["ben"]
